@@ -10,8 +10,11 @@
 <helmet>
 <script src="assets/js/paletas.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&family=Roboto:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal;font-display:block}
 @font-face{font-family:"Faible Black";src:url("assets/fonts/Faible-Black.woff2") format("woff2"),url("assets/fonts/Faible-Black.woff") format("woff"),url("assets/fonts/Faible-Black.otf") format("opentype"),url("assets/fonts/Faible-Black.ttf") format("truetype");font-weight:100 900;font-display:block}
 body{margin:0;background:#181D24;color:#E7EEF6;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif}
 a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
@@ -79,7 +82,8 @@ class Component extends DCLogic {
   SRC = "assets/videos/portada-unidad-base.mp4";
   W = 2520; H = 1260;
   RRHH = ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"];
-  WHEEL = { x: 1906, y: 276, r: 90, dx: -11, dy: 31 };
+  // aro de colores del render: centro (1907,5; 278). Se lo corre al lugar del After Effects (1890; 305,5) y el texto "Unidad N" gira alrededor del MISMO punto (radio 97,5 ≈ 99 medido en el original)
+  WHEEL = { x: 1907.5, y: 278, r: 97.5, dx: -17.5, dy: 27.5 };
   state = {
     area: "Recursos Humanos",
     custom: ["#0B4F4A", "#0E6B5F", "#14897A", "#2AA493", "#62C3B3", "#9ADCD0"],
@@ -197,7 +201,7 @@ class Component extends DCLogic {
     gl.uniform1f(gl.getUniformLocation(pr, "on"), on ? 1 : 0);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
-    const c = cv.getContext("2d"), t = v.currentTime, W = this.W, H = this.H, cx = W / 2, cy = H * 0.508;
+    const c = cv.getContext("2d"), t = v.currentTime, W = this.W, H = this.H, cx = W / 2, cy = 628; // centro común de título y ruedas de título: el centro de las mayúsculas del título. After Effects: ruedas ≈ 624, base del título ≈ 677
     const titulo = this.state.titulo || " ", font = (s, w, fam) => (w || 700) + " " + s + "px " + (fam || "'Faible Black', Raleway") + ", sans-serif";
     const cl = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - cl(x), 3);
     c.drawImage(this.glc, 0, 0);
@@ -212,9 +216,7 @@ class Component extends DCLogic {
       if (this.bgArea !== bgk || !this.bgc) { const p = c.getImageData(w0.x - 140, w0.y + 120, 1, 1).data; if (p[0] + p[1] + p[2] > 30) { this.bgc = p; this.bgArea = bgk; } }
       const bgc = this.bgc || c.getImageData(w0.x - 140, w0.y + 120, 1, 1).data;
       c.fillStyle = "rgb(" + bgc[0] + "," + bgc[1] + "," + bgc[2] + ")";
-      c.beginPath(); c.arc(w0.x, w0.y, R + 1, 0, 7); c.fill();
-      c.save(); c.beginPath(); c.arc(w0.x + w0.dx, w0.y + w0.dy, R, 0, 7); c.clip();
-      c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, w0.x + w0.dx - R, w0.y + w0.dy - R, 2 * R, 2 * R); c.restore(); }
+      c.beginPath(); c.arc(w0.x, w0.y, R + 1, 0, 7); c.fill(); }
     c.textAlign = "center"; c.textBaseline = "middle";
 
     // ruedas de título: 36 copias del título en rayos (RUEDA DE TÍTULO 1 y 2)
@@ -225,8 +227,8 @@ class Component extends DCLogic {
       const m = document.createElement("canvas").getContext("2d"); m.font = font(tSize);
       const w = Math.ceil(m.measureText(titulo).width) + 12, h = Math.ceil(tSize * 1.5);
       const sp = document.createElement("canvas"); sp.width = w; sp.height = h;
-      const g = sp.getContext("2d"); g.font = font(tSize); g.textAlign = "center"; g.textBaseline = "middle";
-      g.strokeStyle = tn.wheel; g.lineWidth = 2.5; g.lineJoin = "round"; g.strokeText(titulo, w / 2, h / 2);
+      const g = sp.getContext("2d"); g.font = font(tSize); g.textAlign = "center"; g.textBaseline = "alphabetic"; this.capSp = g.measureText("H").actualBoundingBoxAscent;
+      g.strokeStyle = tn.wheel; g.lineWidth = 2.5; g.lineJoin = "round"; g.strokeText(titulo, w / 2, h / 2 + this.capSp / 2);
       this.sp = sp; this.spKey = key;
     }
     const sp = this.sp;
@@ -250,7 +252,7 @@ class Component extends DCLogic {
         const s = 0.1 + 0.9 * ease(t / 0.2), x0 = 420 + (cx - R1 - 420) * ease(t / 0.2);
         for (let j = 0; j < 2; j++) spokes(x0, cy, R1 * s * (1 - 0.07 * j), tSize * s, rot1, 0.22 * (1 - j * 0.3), N1);
       } else {
-        spokes(cx - R1, cy + 4, R1, tSize, rot1, 0.3, N1);
+        spokes(cx - R1, cy, R1, tSize, rot1, 0.3, N1);
       }
     }
     // RUEDA 2 (alrededor del título): 36 copias al 56 % del título, radio 385; crece con rebote y se asienta a 3,0 s; gira 0,28 rad/s
@@ -263,6 +265,10 @@ class Component extends DCLogic {
       spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, 0.3, 36);
     }
 
+    // aro de colores en su lugar nuevo: queda POR ENCIMA de las ruedas de título (que pasan por debajo)
+    { const w0 = this.WHEEL, R = 76;
+      c.save(); c.beginPath(); c.arc(w0.x + w0.dx, w0.y + w0.dy, R, 0, 7); c.clip();
+      c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, w0.x + w0.dx - R, w0.y + w0.dy - R, 2 * R, 2 * R); c.restore(); }
     // rueda de unidad
     const wr = this.WHEEL, we = ease(t / 0.5);
     if (we > 0 && !this.state.sin0) {
@@ -281,7 +287,8 @@ class Component extends DCLogic {
       const chars = Array.from(titulo), base = this.tSize, n = chars.length, step = 0.083;
       const sc = chars.map((ch, i) => { const d = t - (2.066 + i * step), s = d < 0 ? 0.03 : 0.07; return 1 + 1.3 * Math.exp(-(d / s) * (d / s)); });
       const gs = chars.map(ch => this.glyph(ch, base, 700, "#fff", glow));
-      const ws = gs.map((g, i) => g.w * sc[i]), my = base * 0.36, cyy = cy + 4 - my;
+      c.font = font(base); c.textBaseline = "alphabetic"; const capH = c.measureText("H").actualBoundingBoxAscent; c.textBaseline = "middle"; // la altura se mide desde la línea base
+      const ws = gs.map((g, i) => g.w * sc[i]), my = capH / 2, cyy = cy;
       let x = cx - ws.reduce((p, q) => p + q, 0) / 2;
       c.save(); c.globalAlpha = a;
       gs.forEach((g, i) => { const s = sc[i], k = s / g.Z; x += ws[i] / 2; c.drawImage(g.cv, x - g.ox * s, cyy - (g.oy - my) * s, g.cv.width * k, g.cv.height * k); x += ws[i] / 2; });
