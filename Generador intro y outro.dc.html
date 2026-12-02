@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="assets/js/paletas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#181D24;color:#E7EEF6;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif}
+a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid #2A323D;flex-wrap:wrap">
+    <a href="{{ backHref }}" style="display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:99px;border:1px solid #3A4554;background:#212932;color:#E7EEF6;font-size:15px;font-weight:600" style-hover="border-color:#5FA8D3;background:#26303B;color:#E7EEF6"><span style="font-size:18px;line-height:1">←</span>Volver a la ficha</a>
+    <a href="index.html#/panorama" style="padding:10px 14px;border-radius:99px;color:#93A4B8;font-size:14px" style-hover="color:#E7EEF6">Todos los elementos</a>
+    <span style="color:#333C49">/</span>
+    <strong style="font-size:15px">Generar intro y outro</strong>
+    <span style="margin-left:auto;font-size:12px;color:#93A4B8;border:1px solid #333C49;border-radius:99px;padding:3px 10px">Prototipo</span>
+  </header>
+  <main style="flex:1;display:flex;flex-wrap:wrap;gap:32px;padding:clamp(18px,3vw,32px) clamp(16px,3vw,28px);align-items:flex-start">
+    <aside style="flex:1 1 300px;max-width:100%;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font-size:26px;line-height:1.1;letter-spacing:-.01em">{{ heading }}</h1>
+        <p style="margin:0;color:#93A4B8;font-size:14px;line-height:1.5;text-wrap:pretty">{{ intro }}</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;padding:4px;border-radius:99px;background:#212932;border:1px solid #333C49">
+        <button type="button" onClick="{{ onIntro }}" style="padding:9px 10px;border-radius:99px;border:none;background:{{ introBg }};color:{{ introFg }};font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">Intro</button>
+        <button type="button" onClick="{{ onOutro }}" style="padding:9px 10px;border-radius:99px;border:none;background:{{ outroBg }};color:{{ outroFg }};font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">Outro</button>
+        <button type="button" onClick="{{ onFondo }}" style="padding:9px 10px;border-radius:99px;border:none;background:{{ fondoBg }};color:{{ fondoFg }};font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">Fondo animado</button>
+      </div>
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Área</label>
+        <select value="{{ area }}" onChange="{{ onArea }}" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:15px;outline:none;cursor:pointer">
+          <sc-for list="{{ areas }}" as="a" hint-placeholder-count="1"><option value="{{ a.nombre }}">{{ a.nombre }}</option></sc-for>
+        </select>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">
+          <sc-for list="{{ swatches }}" as="c" hint-placeholder-count="6"><span style="height:26px;border-radius:5px;background:{{ c }}"></span></sc-for>
+        </div>
+      </section>
+      <sc-if value="{{ esIntro }}" hint-placeholder-val="{{ true }}">
+        <section style="display:flex;flex-direction:column;gap:10px">
+          <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Título</label>
+          <input type="text" value="{{ titulo }}" onChange="{{ onTitulo }}" maxlength="60" placeholder="Escribí el título acá" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:16px;outline:none;min-width:0">
+          <p style="margin:0;font-size:12px;color:{{ noteColor }};line-height:1.5">{{ note }}</p>
+        </section>
+      </sc-if>
+    </aside>
+    <section style="flex:999 1 460px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #333C49;background:#0E1218;aspect-ratio:16/9">
+        <canvas ref="{{ canvasRef }}" width="1920" height="1080" style="display:block;width:100%;height:100%"></canvas>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button type="button" onClick="{{ onToggle }}" style="padding:8px 16px;border-radius:99px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0">{{ playLabel }}</button>
+        <button type="button" onClick="{{ onSound }}" style="padding:8px 16px;border-radius:99px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0">{{ soundLabel }}</button>
+        <input type="range" min="0" max="{{ dur }}" step="0.01" value="{{ time }}" onChange="{{ onScrub }}" style="flex:1;min-width:0;accent-color:#5FA8D3">
+        <span style="font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#93A4B8;min-width:72px;text-align:right">{{ timeLabel }}</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:8px">
+        <span style="flex:1 1 220px;font-size:14px;color:#93A4B8;line-height:1.45">{{ status }}</span>
+        <button type="button" onClick="{{ onExport }}" disabled="{{ exportDisabled }}" style="display:inline-flex;align-items:center;gap:12px;margin-left:auto;padding:8px 22px 8px 8px;border-radius:999px;border:none;background:#fff;color:#0E1620;font:inherit;font-size:16px;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 0 0 1px rgba(95,168,211,.3),0 0 12px 0 rgba(95,168,211,.4),0 0 28px 2px rgba(95,168,211,.14);transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1px rgba(95,168,211,.5),0 0 16px 1px rgba(95,168,211,.5),0 0 36px 4px rgba(95,168,211,.2)" style-active="transform:scale(.98)"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0E1620;color:#fff;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></span><span>{{ exportLabel }}</span></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:#1C232B;border:1px solid #2A323D;font-size:13px;color:#93A4B8;line-height:1.55">
+        <strong style="color:#E7EEF6;font-size:13px">Límites del prototipo</strong>
+        <span>{{ limites }}</span>
+        <span>Funciona en Chrome o Edge. La exportación se graba en tiempo real ({{ durTxt }} s): no cambies de pestaña.</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  W = 1920; H = 1080;
+  // colores reales del render (oscuro → claro), medidos cuadro a cuadro
+  SRCPAL = ["#28006D", "#410A9F", "#5A14D1", "#783CDB", "#9678E6", "#BCA5F1"];
+  SRC = { intro: "assets/videos/intro-base.mp4", outro: "assets/videos/outro-base.mp4", fondo: "assets/videos/fondo-animado-base.mp4" };
+  FICHA = { intro: "intro", outro: "outro", fondo: "fondo-animado" };
+  DEF = "Escribí el título acá";
+  state = {
+    tipo: /fondo/.test(location.hash + location.search) ? "fondo" : /outro/.test(location.hash + location.search) ? "outro" : "intro",
+    area: "Recursos Humanos", titulo: "", sound: false, time: 0, dur: 10, playing: true, ready: false, exporting: false, progress: 0, status: "Cargando video…"
+  };
+  canvasRef = React.createRef();
+
+  hex(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  palette() { const p = (window.PALETAS || []).find(x => x.area === this.state.area); return p ? p.colores : this.SRCPAL; }
+  line(pal) { return pal.map(h => this.hex(h).map(v => v / 255)).concat([[1, 1, 1]]); }
+  tit() { return this.state.titulo.trim() || this.DEF; }
+
+  initGL() {
+    const c = document.createElement("canvas"); c.width = this.W; c.height = this.H;
+    const gl = c.getContext("webgl", { preserveDrawingBuffer: true, premultipliedAlpha: false });
+    if (!gl) throw new Error("WebGL no disponible.");
+    const vs = "attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}";
+    const fs = `precision highp float;varying vec2 uv;uniform sampler2D tex;uniform vec3 S[7];uniform vec3 T[7];
+      void main(){vec3 c=texture2D(tex,uv).rgb;
+      float best=1e9;vec3 o=c;
+      for(int s=0;s<6;s++){vec3 a=S[s];vec3 d=S[s+1]-a;float u=clamp(dot(c-a,d)/dot(d,d),0.,1.);vec3 e=c-a-u*d;float k=dot(e,e);
+        if(k<best){best=k;o=mix(T[s],T[s+1],u)+(c-mix(S[s],S[s+1],u));}}
+      float ch=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
+      gl_FragColor=vec4(mix(c,clamp(o,0.,1.),smoothstep(.06,.18,ch)),1);}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, this.W, this.H);
+    this.gl = gl; this.glc = c; this.pr = pr;
+  }
+
+  async componentDidMount() {
+    try {
+      this.initGL();
+      try { await document.fonts.load("700 60px Raleway"); } catch (e) {}
+      await this.load(this.state.tipo);
+      this.loop();
+    } catch (e) { this.setState({ status: e.message }); }
+  }
+  async load(tipo) {
+    if (this.v) { this.v.pause(); this.v.removeAttribute("src"); this.v.load(); }
+    if (this.actx) { try { this.actx.close(); } catch (e) {} this.actx = null; }
+    const v = document.createElement("video");
+    if (this.blobUrl) URL.revokeObjectURL(this.blobUrl);
+    this.setState({ ready: false, status: "Cargando video…" });
+    this.blobUrl = URL.createObjectURL(await (await fetch(this.SRC[tipo])).blob());
+    v.src = this.blobUrl; v.muted = true; v.playsInline = true; v.loop = true; v.crossOrigin = "anonymous";
+    this.v = v;
+    await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error("No se pudo cargar el video.")); });
+    v.onseeked = () => this.draw();
+    this.watch(v); this.warm();
+    this.setState({ ready: true, status: "", dur: v.duration, playing: true, sound: false }, () => v.play().catch(() => {}));
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); this.v && this.v.pause(); }
+  // se dibuja una vez por cuadro real del video (requestVideoFrameCallback): sin cuadros repetidos ni salteados
+  loop() {
+    const rvfc = "requestVideoFrameCallback" in HTMLVideoElement.prototype;
+    const tick = () => {
+      if (this.dead) return;
+      if (this.v && !this.v.paused) {
+        if (!rvfc) this.draw();
+        const n = performance.now(); if (!this.state.exporting && n - (this.lastUi || 0) > 150) { this.lastUi = n; this.setState({ time: this.v.currentTime }); }
+      }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  watch(v) {
+    if (!("requestVideoFrameCallback" in v)) return;
+    const onF = (now, meta) => {
+      if (this.dead || v !== this.v) return;
+      this.draw(meta.mediaTime);
+      if (this.track) this.track.requestFrame();
+      v.requestVideoFrameCallback(onF);
+    };
+    v.requestVideoFrameCallback(onF);
+  }
+  warm() { const T = this.tit(); [[200, 0], [118, 0], [200, 2], [240, 2.5], [126, 0]].forEach(([S, b]) => this.sprite(T, S, b)); const z = this.titleSize(T); this.sprite(T, Math.round(z * 1.18), 0); }
+  audio() {
+    if (!this.actx) {
+      this.actx = new AudioContext(); this.adst = this.actx.createMediaStreamDestination();
+      this.gain = this.actx.createGain(); this.gain.connect(this.actx.destination);
+      const src = this.actx.createMediaElementSource(this.v); src.connect(this.adst); src.connect(this.gain);
+    }
+    this.gain.gain.value = this.state.sound ? 1 : 0;
+    return this.actx.resume();
+  }
+  toggleSound() {
+    const on = !this.state.sound;
+    this.setState({ sound: on }, async () => { await this.audio(); this.v.muted = false; if (!on && !this.state.exporting) this.v.muted = true; });
+  }
+  set(patch) { this.setState(patch, () => this.state.ready && this.draw()); }
+
+  // parpadeo medido (25 cps): 40 % con destellos de 2 cuadros cada 5, después 65 % → 87 % → fijo
+  flick(g) { return g < 0 ? 0 : g < 15 ? (g % 5 >= 3 ? 1 : 0.4) : g === 15 ? 0.4 : g === 16 ? 0.65 : g === 17 ? 0.87 : 1; }
+  // titileo del título final a los 8,8 s (cuadros 220–232)
+  glitch(f) { const G = { 220: .4, 221: .43, 222: .5, 225: .72, 226: .78, 227: .84, 230: .95, 231: .97, 232: .99 }; return G[f] ?? 1; }
+
+  // sprite del texto con brillo blanco; tamaño de fuente S, desenfoque opcional
+  sprite(txt, S, blur) {
+    const key = txt + "|" + S + "|" + blur;
+    this.sc = this.sc || new Map(); let s = this.sc.get(key); if (s) return s;
+    if (this.sc.size > 12) this.sc.clear();
+    const m = this.mc || (this.mc = document.createElement("canvas").getContext("2d"));
+    m.font = "700 " + S + "px Raleway, sans-serif"; const mt = m.measureText(txt);
+    const pad = Math.ceil(S * 0.35), w = Math.ceil(mt.width) + pad * 2, asc = S * 0.78, h = Math.ceil(S * 1.05) + pad * 2;
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const x = cv.getContext("2d"); x.font = m.font; x.textBaseline = "alphabetic"; x.fillStyle = "#fff";
+    if (blur) x.filter = "blur(" + blur + "px)";
+    x.shadowColor = "rgba(255,255,255,.8)"; x.shadowBlur = Math.max(8, S * 0.09);
+    x.fillText(txt, pad, pad + asc); x.shadowBlur = 0; x.fillText(txt, pad, pad + asc);
+    s = { cv, pad, asc, tw: mt.width, inkA: mt.actualBoundingBoxAscent, inkD: mt.actualBoundingBoxDescent };
+    this.sc.set(key, s); return s;
+  }
+  // mosaico de filas: separación 1,425 × S, espacio entre repeticiones 0,88 × S, filas alternas corridas medio período
+  tile(c, txt, S, ang, x0, y0, alpha, blur) {
+    const sp = this.sprite(txt, S, blur), P = sp.tw + 0.88 * S, rs = 1.425 * S, cx = this.W / 2, cy = this.H / 2;
+    const ext = ang ? 1150 : 0;
+    c.save(); c.globalAlpha = alpha;
+    if (ang) { c.translate(cx, cy); c.rotate(ang); }
+    const yMin = ang ? -ext : 0, yMax = ang ? ext : this.H, xMin = ang ? -ext : 0, xMax = ang ? ext : this.W;
+    const k0 = Math.floor((yMin - y0) / rs) - 1, k1 = Math.ceil((yMax - y0) / rs) + 1;
+    for (let k = k0; k <= k1; k++) {
+      const by = y0 + k * rs; if (by - S < yMin - S || by - S > yMax + S) continue;
+      let sx = x0 + ((k % 2 + 2) % 2) * P / 2; sx = ((sx - xMin) % P + P) % P + xMin - P;
+      for (let x = sx; x < xMax + P; x += P) c.drawImage(sp.cv, x - sp.pad, by - sp.pad - sp.asc);
+    }
+    c.restore();
+  }
+  // tamaño del título final: 96 px (120 en el comp de After); 80 / 64 si no entra al terminar el zoom
+  titleSize(txt) {
+    const m = this.mc || (this.mc = document.createElement("canvas").getContext("2d"));
+    for (const z of [96, 80, 64]) { m.font = "700 " + z + "px Raleway, sans-serif"; if (m.measureText(txt).width * 1.17 <= 1520) return z; }
+    return 64;
+  }
+
+  draw(mt) {
+    const cv = this.canvasRef.current, v = this.v; if (!cv || !v || !this.gl) return;
+    const gl = this.gl, pr = this.pr;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+    const pk = this.state.area;
+    if (this.uKey !== pk) {
+      this.uS = this.uS || gl.getUniformLocation(pr, "S"); this.uT = this.uT || gl.getUniformLocation(pr, "T");
+      gl.uniform3fv(this.uS, this.line(this.SRCPAL).flat()); gl.uniform3fv(this.uT, this.line(this.palette()).flat()); this.uKey = pk;
+    }
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const c = this.ctx || (this.ctx = cv.getContext("2d")), t = mt ?? v.currentTime, f = Math.floor(t * 25 + 1e-4);
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.glc, 0, 0);
+    if (this.state.tipo !== "intro") return;
+    const T = this.tit(), R = 20 * Math.PI / 180;
+    // fases medidas en el original (25 cps); velocidad = 2,5 × tamaño de letra por segundo, hacia la derecha
+    if (f < 37) this.tile(c, T, 200, 0, 800 + 500 * (t - 0.72), 320, this.flick(f), 0);
+    else if (f < 72) this.tile(c, T, 118, 0, 184 + 295 * (t - 2.0), 240, 1, 0);
+    else if (f < 100) this.tile(c, T, 200, R, -400 + 500 * (t - 2.88), 0, 1, 2);
+    else if (f < 126) this.tile(c, T, 240, R, -300 + 600 * (t - 4.0), 100, 1, 2.5);
+    else if (f < 149) this.tile(c, T, 126, R, 315 * (t - 5.04), 0, 1, 0);
+    else {
+      // título final al centro con zoom lento (+7,8 px de letra por segundo, 96 px a los 8 s)
+      const base = this.titleSize(T), k = 1 + (t - 8) * 7.8 / 96, sp = this.sprite(T, Math.round(base * 1.18), 0), z = base * k / Math.round(base * 1.18);
+      const a = this.flick(f - 149) * this.glitch(f);
+      const by = 546 + (sp.inkA - sp.inkD) / 2 * z;
+      c.save(); c.globalAlpha = a; c.translate(this.W / 2, by); c.scale(z, z);
+      c.drawImage(sp.cv, -sp.pad - sp.tw / 2, -sp.pad - sp.asc); c.restore();
+    }
+  }
+
+  async exportVideo() {
+    const cv = this.canvasRef.current, v = this.v;
+    const types = ["video/mp4;codecs=avc1.640033,mp4a.40.2", "video/mp4;codecs=avc1.640033", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+    const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+    if (!mime) { this.setState({ status: "Este navegador no puede grabar video." }); return; }
+    this.setState({ exporting: true, status: "Generando… no cambies de pestaña." });
+    this.warm();
+    v.pause(); v.loop = false; v.currentTime = 0; await new Promise(r => v.addEventListener("seeked", r, { once: true }));
+    const rvfc = "requestVideoFrameCallback" in v, stream = cv.captureStream(rvfc ? 0 : 30);
+    if (rvfc) this.track = stream.getVideoTracks()[0];
+    try { this.audio(); await this.actx.resume(); this.adst.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); } catch (e) {}
+    v.muted = false;
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 40e6 }), chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    const prog = setInterval(() => this.setState({ progress: Math.round(v.currentTime / v.duration * 100) }), 300);
+    rec.start(); await v.play();
+    await new Promise(r => v.addEventListener("ended", r, { once: true }));
+    rec.stop(); await done; clearInterval(prog); this.track = null;
+    v.muted = !this.state.sound; v.loop = true; v.currentTime = 0; v.play().catch(() => {});
+    const ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+    const url = URL.createObjectURL(new Blob(chunks, { type: mime.split(";")[0] }));
+    const link = document.createElement("a"); link.href = url;
+    link.download = (this.state.tipo === "intro" ? "intro-" + this.slug(this.tit()) : (this.state.tipo === "fondo" ? "fondo-animado-" : "outro-") + this.slug(this.state.area)) + "." + ext; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    this.setState({ exporting: false, playing: true, status: "Listo: " + ext.toUpperCase() + " descargado." + (ext === "webm" ? " Este navegador no graba MP4; Premiere puede necesitar convertirlo." : "") });
+  }
+
+  slug(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "video"; }
+  setTipo(tipo) { if (tipo === this.state.tipo || this.state.exporting) return; history.replaceState(null, "", "#" + tipo); this.setState({ tipo }, () => this.load(tipo)); }
+
+  renderVals() {
+    const s = this.state, intro = s.tipo === "intro", fondo = s.tipo === "fondo", T = this.tit();
+    const on = k => s.tipo === k ? "#5FA8D3" : "transparent", fg = k => s.tipo === k ? "#0E1620" : "#93A4B8";
+    const size = this.titleSize(T);
+    const m = this.mc || (this.mc = document.createElement("canvas").getContext("2d")); m.font = "700 64px Raleway, sans-serif";
+    const over = m.measureText(T).width * 1.17 > 1520;
+    return {
+      heading: intro ? "Intro" : fondo ? "Fondo animado" : "Outro",
+      intro: intro ? "Elegí el área y escribí el título. La vista previa se actualiza sola." : fondo ? "Elegí el área: el fondo animado sólo cambia de colores. El fondo blanco y el logo no cambian." : "Elegí el área: el outro sólo cambia de colores. El logo queda blanco.",
+      backHref: "index.html#/e/" + this.FICHA[s.tipo],
+      onIntro: () => this.setTipo("intro"), onOutro: () => this.setTipo("outro"), onFondo: () => this.setTipo("fondo"),
+      introBg: on("intro"), introFg: fg("intro"), outroBg: on("outro"), outroFg: fg("outro"), fondoBg: on("fondo"), fondoFg: fg("fondo"),
+      esIntro: intro,
+      areas: (window.PALETAS || [{ area: "Recursos Humanos" }]).map(p => ({ nombre: p.area, sel: p.area === s.area })),
+      area: s.area, onArea: e => this.set({ area: e.target.value }),
+      swatches: this.palette(),
+      titulo: s.titulo, onTitulo: e => this.set({ titulo: e.target.value }),
+      note: (s.titulo.trim() ? "" : "Título vacío: se usa «" + this.DEF + "». ") + "Título final a " + size + " px" + (size < 96 ? " (achicado por largo)." : ".") + (over ? " Aun así pasa el margen: acortalo." : ""),
+      noteColor: over ? "#F2A3A3" : size < 96 ? "#F2C48D" : "#93A4B8",
+      canvasRef: this.canvasRef,
+      onToggle: () => { const v = this.v; if (!v) return; v.paused ? v.play() : v.pause(); this.setState({ playing: !v.paused }); },
+      playLabel: s.playing ? "Pausa" : "Reproducir",
+      onSound: () => this.toggleSound(), soundLabel: s.sound ? "Sonido: sí" : "Sonido: no",
+      dur: s.dur, time: s.time,
+      onScrub: e => { const v = this.v; if (!v) return; v.pause(); v.currentTime = +e.target.value; this.setState({ time: +e.target.value, playing: false }); },
+      timeLabel: s.time.toFixed(1) + " / " + s.dur.toFixed(1) + " s",
+      onExport: () => this.exportVideo(), exportDisabled: !s.ready || s.exporting,
+      exportLabel: s.exporting ? "Generando " + s.progress + "%" : "Descargar video",
+      status: s.status,
+      limites: intro ? "El fondo es el render sin textos (1920 × 1080, con música). El título (Raleway Bold) se repite en mosaico con las cinco fases medidas del original y termina al centro con zoom y parpadeo." : fondo ? "Es el render del fondo animado (1920 × 1080, 60 s). Sólo se cambian los colores de líneas, círculos y rueda al área elegida." : "El fondo es el render del outro (1920 × 1080, con logo y música). Sólo se cambian los colores al área elegida.",
+      durTxt: Math.round(s.dur)
+    };
+  }
+}
+</script>
+</body>
+</html>

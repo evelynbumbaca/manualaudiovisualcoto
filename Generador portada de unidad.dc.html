@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="assets/js/paletas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&family=Roboto:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Faible Black";src:url("assets/fonts/Faible-Black.woff2") format("woff2"),url("assets/fonts/Faible-Black.woff") format("woff"),url("assets/fonts/Faible-Black.otf") format("opentype"),url("assets/fonts/Faible-Black.ttf") format("truetype");font-weight:100 900;font-display:block}
+body{margin:0;background:#181D24;color:#E7EEF6;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif}
+a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
+input[type=color]{-webkit-appearance:none;border:none;padding:0;background:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:none;border-radius:6px}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid #2A323D;flex-wrap:wrap">
+    <a href="{{ backHref }}" style="display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:99px;border:1px solid #3A4554;background:#212932;color:#E7EEF6;font-size:15px;font-weight:600" style-hover="border-color:#5FA8D3;background:#26303B;color:#E7EEF6"><span style="font-size:18px;line-height:1">←</span>Volver a la ficha</a>
+    <a href="index.html#/panorama" style="padding:10px 14px;border-radius:99px;color:#93A4B8;font-size:14px" style-hover="color:#E7EEF6">Todos los elementos</a>
+    <span style="color:#333C49">/</span>
+    <strong style="font-size:15px">{{ crumb }}</strong>
+    <span style="margin-left:auto;font-size:12px;color:#93A4B8;border:1px solid #333C49;border-radius:99px;padding:3px 10px">Prototipo</span>
+  </header>
+  <main style="flex:1;display:flex;flex-wrap:wrap;gap:32px;padding:clamp(18px,3vw,32px) clamp(16px,3vw,28px);align-items:flex-start">
+    <aside style="flex:1 1 300px;max-width:100%;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font-size:26px;line-height:1.1;letter-spacing:-.01em">{{ heading }}</h1>
+        <p style="margin:0;color:#93A4B8;font-size:14px;line-height:1.5;text-wrap:pretty">Elegí el área, el número de unidad y el título. La vista previa se actualiza sola.</p>
+      </div>
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Área</label>
+        <select value="{{ area }}" onChange="{{ onArea }}" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:15px;outline:none;cursor:pointer">
+          <sc-for list="{{ areas }}" as="a" hint-placeholder-count="1"><option value="{{ a.nombre }}" selected="{{ a.sel }}">{{ a.nombre }}</option></sc-for>
+        </select>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">
+          <sc-for list="{{ swatches }}" as="c" hint-placeholder-count="6"><span style="height:26px;border-radius:5px;background:{{ c }}"></span></sc-for>
+        </div>
+      </section>
+      <sc-if value="{{ sin0 }}" hint-placeholder-val="{{ false }}"><section style="display:flex;flex-direction:column;gap:10px"><label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Título</label><input type="text" value="{{ titulo }}" onChange="{{ onTitulo }}" maxlength="60" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:16px;outline:none;min-width:0"></section></sc-if>
+      <sc-if value="{{ conUnidad }}" hint-placeholder-val="{{ true }}"><section style="display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px 12px">
+        <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Unidad</label>
+        <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Título</label>
+        <input type="number" min="1" max="99" value="{{ unidad }}" onChange="{{ onUnidad }}" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:16px;outline:none;min-width:0">
+        <input type="text" value="{{ titulo }}" onChange="{{ onTitulo }}" maxlength="60" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:16px;outline:none;min-width:0">
+      </section></sc-if>
+      <p style="margin:-18px 0 0;font-size:12px;color:{{ sizeColor }};line-height:1.5">{{ sizeNote }}</p>
+    </aside>
+    <section style="flex:999 1 460px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #333C49;background:#0E1218;aspect-ratio:2/1">
+        <canvas ref="{{ canvasRef }}" width="2520" height="1260" style="display:block;width:100%;height:100%"></canvas>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button type="button" onClick="{{ onToggle }}" style="padding:8px 16px;border-radius:99px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0">{{ playLabel }}</button>
+        <button type="button" onClick="{{ onSound }}" style="padding:8px 16px;border-radius:99px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0">{{ soundLabel }}</button>
+        <input type="range" min="0" max="{{ dur }}" step="0.01" value="{{ time }}" onChange="{{ onScrub }}" style="flex:1;min-width:0;accent-color:#5FA8D3">
+        <span style="font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#93A4B8;min-width:72px;text-align:right">{{ timeLabel }}</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:8px">
+        <span style="flex:1 1 220px;font-size:14px;color:#93A4B8;line-height:1.45">{{ status }}</span>
+        <button type="button" onClick="{{ onExport }}" disabled="{{ exportDisabled }}" style="display:inline-flex;align-items:center;gap:12px;margin-left:auto;padding:8px 22px 8px 8px;border-radius:999px;border:none;background:#fff;color:#0E1620;font:inherit;font-size:16px;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 0 0 1px rgba(95,168,211,.3),0 0 12px 0 rgba(95,168,211,.4),0 0 28px 2px rgba(95,168,211,.14);transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1px rgba(95,168,211,.5),0 0 16px 1px rgba(95,168,211,.5),0 0 36px 4px rgba(95,168,211,.2)" style-active="transform:scale(.98)"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0E1620;color:#fff;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></span><span>{{ exportLabel }}</span></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:#1C232B;border:1px solid #2A323D;font-size:13px;color:#93A4B8;line-height:1.55">
+        <strong style="color:#E7EEF6;font-size:13px">Límites del prototipo</strong>
+        <span>El fondo es el render sin textos (2520 × 1260). El título (Faible Black), la rueda de unidad (Roboto Bold) y las dos ruedas de título se dibujan encima; la animación es una aproximación a la de After Effects.</span>
+        <span>El video descargado incluye la música y los sonidos del render. Funciona en Chrome o Edge. La exportación se graba en tiempo real (8 s).</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  SRC = "assets/videos/portada-unidad-base.mp4";
+  W = 2520; H = 1260;
+  RRHH = ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"];
+  WHEEL = { x: 1906, y: 276, r: 90, dx: -11, dy: 31 };
+  state = {
+    area: "Recursos Humanos",
+    custom: ["#0B4F4A", "#0E6B5F", "#14897A", "#2AA493", "#62C3B3", "#9ADCD0"],
+    sin0: /unidad-0/.test(location.hash + location.search),
+    titulo: "Título", unidad: 1, sound: false, time: 0, dur: 8, playing: true, ready: false, exporting: false, progress: 0, status: "Cargando video…"
+  };
+  canvasRef = React.createRef();
+
+  hex(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  palette() { const p = (window.PALETAS || []).find(x => x.area === this.state.area); return p ? p.colores : this.RRHH; }
+  line(pal) { return pal.map(h => this.hex(h).map(v => v / 255)).concat([[1, 1, 1]]); }
+
+  initGL() {
+    const c = document.createElement("canvas"); c.width = this.W; c.height = this.H;
+    const gl = c.getContext("webgl", { preserveDrawingBuffer: true, premultipliedAlpha: false });
+    if (!gl) throw new Error("WebGL no disponible.");
+    const vs = "attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}";
+    const fs = `precision highp float;varying vec2 uv;uniform sampler2D tex;uniform vec3 S[7];uniform vec3 T[7];uniform float on;
+      void main(){vec3 c=texture2D(tex,uv).rgb;if(on<.5){gl_FragColor=vec4(c,1);return;}
+      float best=1e9;vec3 o=c;
+      for(int s=0;s<6;s++){vec3 a=S[s];vec3 d=S[s+1]-a;float u=clamp(dot(c-a,d)/dot(d,d),0.,1.);vec3 e=c-a-u*d;float k=dot(e,e);
+        if(k<best){best=k;o=mix(T[s],T[s+1],u)+(c-mix(S[s],S[s+1],u));}}
+      gl_FragColor=vec4(clamp(o,0.,1.),1);}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, this.W, this.H);
+    this.gl = gl; this.glc = c; this.pr = pr;
+  }
+
+  async componentDidMount() {
+    const v = document.createElement("video");
+    v.src = this.SRC; v.muted = true; v.playsInline = true; v.loop = true; v.crossOrigin = "anonymous";
+    this.v = v;
+    try {
+      this.initGL();
+      await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error("No se pudo cargar el video.")); });
+      try { await document.fonts.load('900 60px "Faible Black"').catch(() => {}); await document.fonts.load('700 60px Raleway'); await document.fonts.load('700 60px Roboto'); } catch (e) {}
+      v.onseeked = () => this.draw();
+      this.setState({ ready: true, status: "", dur: v.duration }, () => { v.play().catch(() => {}); this.loop(); });
+    } catch (e) { this.setState({ status: e.message }); }
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); this.v && this.v.pause(); }
+
+  loop() {
+    const tick = () => {
+      if (this.dead) return;
+      if (!this.v.paused) { this.draw(); const n = performance.now(); if (!this.state.exporting && n - (this.lastUi || 0) > 150) { this.lastUi = n; this.setState({ time: this.v.currentTime }); } }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  audio() {
+    if (!this.actx) {
+      this.actx = new AudioContext(); this.adst = this.actx.createMediaStreamDestination();
+      this.gain = this.actx.createGain(); this.gain.connect(this.actx.destination);
+      const src = this.actx.createMediaElementSource(this.v); src.connect(this.adst); src.connect(this.gain);
+    }
+    this.gain.gain.value = this.state.sound ? 1 : 0;
+    return this.actx.resume();
+  }
+  toggleSound() {
+    const on = !this.state.sound;
+    this.setState({ sound: on }, async () => { await this.audio(); this.v.muted = false; if (!on && !this.state.exporting) this.v.muted = true; });
+  }
+  set(patch) { this.setState(patch, () => this.state.ready && this.draw()); }
+
+  glyph(ch, size, wt, color, glow) {
+    const key = ch + "|" + size.toFixed(1) + "|" + wt + "|" + color + "|" + (glow ? 1 : 0), Z = 2.2;
+    this.gc = this.gc || new Map(); let g = this.gc.get(key); if (g) return g;
+    if (this.gc.size > 600) this.gc.clear();
+    const m = this.mc || (this.mc = document.createElement("canvas").getContext("2d"));
+    m.font = wt + " " + size + "px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; const w = m.measureText(ch).width, pad = 40;
+    const cv = document.createElement("canvas"); cv.width = Math.ceil((w + pad * 2) * Z); cv.height = Math.ceil((size * 1.6 + pad * 2) * Z);
+    const x = cv.getContext("2d"); x.scale(Z, Z); x.font = m.font; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = color;
+    const bx = w / 2 + pad, by = pad + size * 1.15;
+    if (glow) { x.shadowColor = "rgba(255,255,255,.7)"; x.shadowBlur = 30 * Z; x.fillText(ch, bx, by); x.shadowBlur = 0; }
+    x.fillText(ch, bx, by);
+    g = { cv, w, ox: bx, oy: by, Z }; this.gc.set(key, g); return g;
+  }
+  ringText(c, text, cx, cy, r, rot, n) {
+    const slot = 2 * Math.PI * r / n;
+    for (let k = 0; k < n; k++) {
+      let a = rot + k * slot / r;
+      for (const ch of text) {
+        const cw = c.measureText(ch).width;
+        a += cw / 2 / r;
+        c.save(); c.translate(cx + Math.cos(a - Math.PI / 2) * r, cy + Math.sin(a - Math.PI / 2) * r); c.rotate(a); c.fillText(ch, 0, 0); c.restore();
+        a += cw / 2 / r;
+      }
+    }
+  }
+
+  // colores según el número de unidad (reglas documentadas en la ficha):
+  // fondo = tono de la unidad (1 → tono 1 … 6 → tono 6, después se repite; unidad 0 = tono 1).
+  // Fondos oscuros (tonos 1–3): las líneas mantienen su tono salvo que queden a menos de 2 posiciones del fondo (pasan a fondo + 2).
+  // Fondos claros (tonos 4–6): líneas claras → tono 1, el resto → tono 2. Rueda de título: tono 5 en fondos oscuros, tono 1 en claros.
+  tonos() {
+    const pal = this.palette(), n = this.state.sin0 ? 1 : Math.max(1, parseInt(this.state.unidad, 10) || 1), b = (n - 1) % 6;
+    const T = pal.map((h, i) => i === 0 ? pal[b] : b <= 2 ? pal[b > 0 && i < b + 2 ? Math.min(b + 2, 5) : i] : pal[i >= 4 ? 0 : 1]);
+    return { T, b, wheel: b <= 2 ? pal[4] : pal[0] };
+  }
+  slug(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "unidad"; }
+  draw() {
+    const cv = this.canvasRef.current, v = this.v; if (!cv || !v || !this.gl) return;
+    const tn = this.tonos(), gl = this.gl, pr = this.pr, on = this.state.area !== "Recursos Humanos" || tn.b > 0;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+    gl.uniform3fv(gl.getUniformLocation(pr, "S"), this.line(this.RRHH).flat());
+    gl.uniform3fv(gl.getUniformLocation(pr, "T"), this.line(tn.T).flat());
+    gl.uniform1f(gl.getUniformLocation(pr, "on"), on ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+    const c = cv.getContext("2d"), t = v.currentTime, W = this.W, H = this.H, cx = W / 2, cy = H * 0.508;
+    const titulo = this.state.titulo || " ", font = (s, w, fam) => (w || 700) + " " + s + "px " + (fam || "'Faible Black', Raleway") + ", sans-serif";
+    const cl = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - cl(x), 3);
+    c.drawImage(this.glc, 0, 0);
+    // tamaño pautado del título: 129 px; si es muy largo 100 y después 80 (ancho útil = 2520 − 2 × 328 de margen)
+    const maxW = W - 2 * 328, sizes = [129, 100, 80];
+    let tSize = 80; for (const z of sizes) { c.font = font(z); if (c.measureText(titulo).width <= maxW) { tSize = z; break; } }
+    this.tSize = tSize; this.tOver = (c.font = font(80), c.measureText(titulo).width > maxW);
+    if (this.state.tSize !== tSize || this.state.tOver !== this.tOver) setTimeout(() => this.setState({ tSize, tOver: this.tOver }), 0);
+    // la rueda del render queda más cerca de los círculos que en el original: se corre a su lugar
+    { const w0 = this.WHEEL, R = 96;
+      const bgk = this.state.area + "|" + tn.b;
+      if (this.bgArea !== bgk || !this.bgc) { const p = c.getImageData(w0.x - 140, w0.y + 120, 1, 1).data; if (p[0] + p[1] + p[2] > 30) { this.bgc = p; this.bgArea = bgk; } }
+      const bgc = this.bgc || c.getImageData(w0.x - 140, w0.y + 120, 1, 1).data;
+      c.fillStyle = "rgb(" + bgc[0] + "," + bgc[1] + "," + bgc[2] + ")";
+      c.beginPath(); c.arc(w0.x, w0.y, R + 1, 0, 7); c.fill();
+      c.save(); c.beginPath(); c.arc(w0.x + w0.dx, w0.y + w0.dy, R, 0, 7); c.clip();
+      c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, w0.x + w0.dx - R, w0.y + w0.dy - R, 2 * R, 2 * R); c.restore(); }
+    c.textAlign = "center"; c.textBaseline = "middle";
+
+    // ruedas de título: 36 copias del título en rayos (RUEDA DE TÍTULO 1 y 2)
+    // copias huecas (contorno) en rayos, sin voltear: las del lado izquierdo quedan cabeza abajo como en el original
+    // el contorno se dibuja una sola vez en un sprite y se reutiliza (strokeText por copia era lo que trababa)
+    const key = titulo + "|" + tSize + "|" + tn.wheel;
+    if (this.spKey !== key) {
+      const m = document.createElement("canvas").getContext("2d"); m.font = font(tSize);
+      const w = Math.ceil(m.measureText(titulo).width) + 12, h = Math.ceil(tSize * 1.5);
+      const sp = document.createElement("canvas"); sp.width = w; sp.height = h;
+      const g = sp.getContext("2d"); g.font = font(tSize); g.textAlign = "center"; g.textBaseline = "middle";
+      g.strokeStyle = tn.wheel; g.lineWidth = 2.5; g.lineJoin = "round"; g.strokeText(titulo, w / 2, h / 2);
+      this.sp = sp; this.spKey = key;
+    }
+    const sp = this.sp;
+    const spokes = (x0, y0, rm, size, rot, alpha, n) => {
+      if (alpha <= 0 || size < 2) return;
+      const k0 = size / tSize, w = sp.width * k0, h = sp.height * k0;
+      c.save(); c.globalAlpha = alpha;
+      for (let k = 0; k < n; k++) {
+        const th = rot + k * 2 * Math.PI / n, px = x0 + Math.cos(th) * rm, py = y0 + Math.sin(th) * rm;
+        if (px < -w || px > W + w || py < -w || py > H + w) continue;
+        c.setTransform(Math.cos(th), Math.sin(th), -Math.sin(th), Math.cos(th), px, py);
+        c.drawImage(sp, -w / 2, -h / 2, w, h);
+      }
+      c.setTransform(1, 0, 0, 1, 0, 0); c.restore();
+    };
+    // RUEDA 1 (de costado): centro 1080 px a la izquierda del título, 48 copias del mismo tamaño que el título.
+    // La copia de las 3 en punto recorre exactamente el lugar del título; gira 0,513 rad/s y calza con él a 0,98 s y 2,0 s. Corte seco a 2,04 s.
+    if (t < 2.04) {
+      const R1 = 1080, N1 = 48, rot1 = 0.513 * (t - 0.98);
+      if (t < 0.2) {
+        const s = 0.1 + 0.9 * ease(t / 0.2), x0 = 420 + (cx - R1 - 420) * ease(t / 0.2);
+        for (let j = 0; j < 2; j++) spokes(x0, cy, R1 * s * (1 - 0.07 * j), tSize * s, rot1, 0.22 * (1 - j * 0.3), N1);
+      } else {
+        spokes(cx - R1, cy + 4, R1, tSize, rot1, 0.3, N1);
+      }
+    }
+    // RUEDA 2 (alrededor del título): 36 copias al 56 % del título, radio 385; crece con rebote y se asienta a 3,0 s; gira 0,28 rad/s
+    if (t >= 2.04) {
+      // escala medida cada 0,12 s en el original; interpolación Catmull-Rom para que no frene en cada punto
+      const K = [0, 0.67, 1.45, 1.93, 2.16, 1.93, 1.82, 1.15, 1.03, 1, 1], u0 = (t - 2.04) / 0.12;
+      let S = 1; if (u0 < K.length - 1) { const i = Math.floor(u0), f = u0 - i, p = j => K[Math.max(0, Math.min(K.length - 1, j))];
+        const p0 = p(i - 1), p1 = p(i), p2 = p(i + 1), p3 = p(i + 2);
+        S = Math.max(0, 0.5 * (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f)); }
+      spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, 0.3, 36);
+    }
+
+    // rueda de unidad
+    const wr = this.WHEEL, we = ease(t / 0.5);
+    if (we > 0 && !this.state.sin0) {
+      c.save(); c.globalAlpha = we; c.fillStyle = "#fff"; c.font = font(40, 700, "Roboto");
+      this.ringText(c, "Unidad " + this.state.unidad, wr.x + wr.dx, wr.y + wr.dy, wr.r * (0.85 + 0.15 * we), t * 0.35, 3);
+      c.restore();
+    }
+
+    // título central
+    // parpadeo de entrada (como el original): 50% con destellos al 100% cada 0,2 s, fijo desde 1,87 s
+    // parpadeo medido a 25 cps: aparece al 40 % en el cuadro 25 (1,0 s), destello de 2 cuadros cada 5, fijo desde el cuadro 48 (1,92 s)
+    const fr = Math.floor(t * 25 + 1e-4);
+    const a = fr < 25 ? 0 : fr <= 45 ? ((fr - 25) % 5 >= 3 ? 1 : 0.4) : fr === 46 ? 0.6 : fr === 47 ? 0.85 : 1, glow = a === 1;
+    if (a > 0) {
+      // letras al ritmo del sonido: un golpe cada 83 ms desde 2,066 s
+      const chars = Array.from(titulo), base = this.tSize, n = chars.length, step = 0.083;
+      const sc = chars.map((ch, i) => { const d = t - (2.066 + i * step), s = d < 0 ? 0.03 : 0.07; return 1 + 1.3 * Math.exp(-(d / s) * (d / s)); });
+      const gs = chars.map(ch => this.glyph(ch, base, 700, "#fff", glow));
+      const ws = gs.map((g, i) => g.w * sc[i]), my = base * 0.36, cyy = cy + 4 - my;
+      let x = cx - ws.reduce((p, q) => p + q, 0) / 2;
+      c.save(); c.globalAlpha = a;
+      gs.forEach((g, i) => { const s = sc[i], k = s / g.Z; x += ws[i] / 2; c.drawImage(g.cv, x - g.ox * s, cyy - (g.oy - my) * s, g.cv.width * k, g.cv.height * k); x += ws[i] / 2; });
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.restore();
+    }
+  }
+
+  async exportVideo() {
+    const cv = this.canvasRef.current, v = this.v;
+    const types = ["video/mp4;codecs=avc1.640033,mp4a.40.2", "video/mp4;codecs=avc1.640033", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+    const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+    if (!mime) { this.setState({ status: "Este navegador no puede grabar video." }); return; }
+    this.setState({ exporting: true, status: "Generando… no cambies de pestaña." });
+    v.pause(); v.loop = false; v.currentTime = 0; await new Promise(r => v.addEventListener("seeked", r, { once: true }));
+    const stream = cv.captureStream(30);
+    try {
+      this.audio();
+      await this.actx.resume(); this.adst.stream.getAudioTracks().forEach(tr => stream.addTrack(tr));
+    } catch (e) {}
+    v.muted = false;
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 30e6 }), chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    const prog = setInterval(() => this.setState({ progress: Math.round(v.currentTime / v.duration * 100) }), 200);
+    rec.start(); await v.play();
+    await new Promise(r => v.addEventListener("ended", r, { once: true }));
+    rec.stop(); await done; clearInterval(prog);
+    v.muted = !this.state.sound; v.loop = true; v.currentTime = 0; v.play().catch(() => {});
+    const ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+    const url = URL.createObjectURL(new Blob(chunks, { type: mime.split(";")[0] }));
+    const link = document.createElement("a"); link.href = url;
+    link.download = "portada-" + this.slug(this.state.titulo || "unidad") + "-" + (this.state.sin0 ? 0 : this.state.unidad) + "." + ext; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    this.setState({ exporting: false, playing: true, status: "Listo: " + ext.toUpperCase() + " descargado." + (ext === "webm" ? " Este navegador no graba MP4; Premiere puede necesitar convertirlo." : "") });
+  }
+
+  renderVals() {
+    const s = this.state;
+    return {
+      areas: (window.PALETAS || [{ area: "Recursos Humanos" }]).map(p => ({ nombre: p.area, sel: p.area === s.area })),
+      area: s.area, onArea: e => this.set({ area: e.target.value }),
+      swatches: this.palette(),
+      titulo: s.titulo, onTitulo: e => this.set({ titulo: e.target.value }),
+      unidad: s.unidad, onUnidad: e => this.set({ unidad: e.target.value.replace(/\D/g, "").slice(0, 2) }),
+      sin0: s.sin0, conUnidad: !s.sin0,
+      heading: s.sin0 ? "Portada de unidad 0" : "Portada de unidad", crumb: s.sin0 ? "Generar portada de unidad 0" : "Generar portada de unidad",
+      backHref: "index.html#/e/" + (s.sin0 ? "portada-unidad-0" : "portadas-unidad"),
+      canvasRef: this.canvasRef,
+      onToggle: () => { const v = this.v; if (!v) return; v.paused ? v.play() : v.pause(); this.setState({ playing: v.paused ? false : true }); },
+      playLabel: s.playing ? "Pausa" : "Reproducir",
+      onSound: () => this.toggleSound(), soundLabel: s.sound ? "Sonido: sí" : "Sonido: no",
+      dur: s.dur, time: s.time,
+      onScrub: e => { const v = this.v; if (!v) return; v.pause(); v.currentTime = +e.target.value; this.setState({ time: +e.target.value, playing: false }); },
+      timeLabel: s.time.toFixed(1) + " / " + s.dur.toFixed(1) + " s",
+      onExport: () => this.exportVideo(), exportDisabled: !s.ready || s.exporting,
+      exportLabel: s.exporting ? "Generando " + s.progress + "%" : "Descargar video",
+      status: s.status,
+      sizeNote: "Fondo: tono " + (this.tonos().b + 1) + " de la paleta. " + (s.tOver ? "Título a 80 px y sigue pasando el margen: acortalo." : "Título a " + (s.tSize || 129) + " px" + ((s.tSize || 129) < 129 ? " (achicado por largo)" : "")),
+      sizeColor: s.tOver ? "#F2A3A3" : "#93A4B8"
+    };
+  }
+}
+</script>
+</body>
+</html>

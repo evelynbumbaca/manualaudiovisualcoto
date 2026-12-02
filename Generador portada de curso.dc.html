@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<script src="assets/js/paletas.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Faible Black";src:url("assets/fonts/Faible-Black.woff2") format("woff2"),url("assets/fonts/Faible-Black.woff") format("woff"),url("assets/fonts/Faible-Black.otf") format("opentype"),url("assets/fonts/Faible-Black.ttf") format("truetype");font-weight:100 900;font-display:block}
+body{margin:0;background:#181D24;color:#E7EEF6;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif}
+a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
+</style>
+</helmet>
+<div style="min-height:100vh;display:flex;flex-direction:column">
+  <header style="display:flex;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid #2A323D;flex-wrap:wrap">
+    <a href="{{ backHref }}" style="display:flex;align-items:center;gap:10px;padding:10px 18px 10px 14px;border-radius:99px;border:1px solid #3A4554;background:#212932;color:#E7EEF6;font-size:15px;font-weight:600" style-hover="border-color:#5FA8D3;background:#26303B;color:#E7EEF6"><span style="font-size:18px;line-height:1">←</span>Volver a la ficha</a>
+    <a href="index.html#/panorama" style="padding:10px 14px;border-radius:99px;color:#93A4B8;font-size:14px" style-hover="color:#E7EEF6">Todos los elementos</a>
+    <span style="color:#333C49">/</span>
+    <strong style="font-size:15px">Generar portada de curso</strong>
+    <span style="margin-left:auto;font-size:12px;color:#93A4B8;border:1px solid #333C49;border-radius:99px;padding:3px 10px">Prototipo</span>
+  </header>
+  <main style="flex:1;display:flex;flex-wrap:wrap;gap:32px;padding:clamp(18px,3vw,32px) clamp(16px,3vw,28px);align-items:flex-start">
+    <aside style="flex:1 1 300px;max-width:100%;display:flex;flex-direction:column;gap:28px">
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <h1 style="margin:0;font-size:26px;line-height:1.1;letter-spacing:-.01em">{{ heading }}</h1>
+        <p style="margin:0;color:#93A4B8;font-size:14px;line-height:1.5;text-wrap:pretty">Elegí el área y escribí el título. La vista previa se actualiza sola.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:99px;background:#212932;border:1px solid #333C49">
+        <button type="button" onClick="{{ onCorto }}" style="padding:9px 12px;border-radius:99px;border:none;background:{{ cortoBg }};color:{{ cortoFg }};font:inherit;font-size:14px;font-weight:600;cursor:pointer">Curso corto</button>
+        <button type="button" onClick="{{ onLargo }}" style="padding:9px 12px;border-radius:99px;border:none;background:{{ largoBg }};color:{{ largoFg }};font:inherit;font-size:14px;font-weight:600;cursor:pointer">Curso largo</button>
+      </div>
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Área</label>
+        <select value="{{ area }}" onChange="{{ onArea }}" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:15px;outline:none;cursor:pointer">
+          <sc-for list="{{ areas }}" as="a" hint-placeholder-count="1"><option value="{{ a.nombre }}" selected="{{ a.sel }}">{{ a.nombre }}</option></sc-for>
+        </select>
+        <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:4px">
+          <sc-for list="{{ swatches }}" as="c" hint-placeholder-count="6"><span style="height:26px;border-radius:5px;background:{{ c }}"></span></sc-for>
+        </div>
+      </section>
+      <section style="display:flex;flex-direction:column;gap:10px">
+        <label style="font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Título</label>
+        <input type="text" value="{{ titulo }}" onChange="{{ onTitulo }}" maxlength="60" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:16px;outline:none;min-width:0">
+        <label style="margin-top:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#93A4B8;font-weight:600">Texto de área</label>
+        <input type="text" value="{{ areaTxt }}" onChange="{{ onAreaTxt }}" maxlength="60" style="padding:12px 14px;border-radius:10px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:16px;outline:none;min-width:0">
+        <p style="margin:0;font-size:12px;color:{{ noteColor }};line-height:1.5">{{ note }}</p>
+      </section>
+    </aside>
+    <section style="flex:999 1 460px;display:flex;flex-direction:column;gap:12px;min-width:0">
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #333C49;background:#0E1218;aspect-ratio:2/1">
+        <canvas ref="{{ canvasRef }}" width="2520" height="1260" style="display:block;width:100%;height:100%"></canvas>
+      </div>
+      <div style="display:flex;align-items:center;gap:14px">
+        <button type="button" onClick="{{ onToggle }}" style="padding:8px 16px;border-radius:99px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0">{{ playLabel }}</button>
+        <button type="button" onClick="{{ onSound }}" style="padding:8px 16px;border-radius:99px;border:1px solid #333C49;background:#212932;color:#E7EEF6;font:inherit;font-size:13px;cursor:pointer;white-space:nowrap;flex-shrink:0">{{ soundLabel }}</button>
+        <input type="range" min="0" max="{{ dur }}" step="0.01" value="{{ time }}" onChange="{{ onScrub }}" style="flex:1;min-width:0;accent-color:#5FA8D3">
+        <span style="font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#93A4B8;min-width:72px;text-align:right">{{ timeLabel }}</span>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;margin-top:8px">
+        <span style="flex:1 1 220px;font-size:14px;color:#93A4B8;line-height:1.45">{{ status }}</span>
+        <button type="button" onClick="{{ onExport }}" disabled="{{ exportDisabled }}" style="display:inline-flex;align-items:center;gap:12px;margin-left:auto;padding:8px 22px 8px 8px;border-radius:999px;border:none;background:#fff;color:#0E1620;font:inherit;font-size:16px;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 0 0 1px rgba(95,168,211,.3),0 0 12px 0 rgba(95,168,211,.4),0 0 28px 2px rgba(95,168,211,.14);transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1px rgba(95,168,211,.5),0 0 16px 1px rgba(95,168,211,.5),0 0 36px 4px rgba(95,168,211,.2)" style-active="transform:scale(.98)"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0E1620;color:#fff;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></span><span>{{ exportLabel }}</span></button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:#1C232B;border:1px solid #2A323D;font-size:13px;color:#93A4B8;line-height:1.55">
+        <strong style="color:#E7EEF6;font-size:13px">Límites del prototipo</strong>
+        <span>El fondo es el render sin textos (2520 × 1260, con logos y música). Los textos se dibujan encima con los tiempos medidos del original: parpadeo de entrada, letras que se agrandan y pase a su lugar final.</span>
+        <span>Funciona en Chrome o Edge. La exportación se graba en tiempo real (26 s): no cambies de pestaña.</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  W = 2520; H = 1260;
+  RRHH = ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"];
+  SRC = { corto: "assets/videos/portada-curso-corto-base.mp4", largo: "assets/videos/portada-curso-largo-base.mp4" };
+  state = {
+    tipo: /largo/.test(location.hash + location.search) ? "largo" : "corto",
+    area: "Recursos Humanos", titulo: "", areaTxt: "Área Recursos Humanos", sound: false, time: 0, dur: 26, playing: true, ready: false, exporting: false, progress: 0, status: "Cargando video…"
+  };
+  canvasRef = React.createRef();
+
+  hex(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  palette() { const p = (window.PALETAS || []).find(x => x.area === this.state.area); return p ? p.colores : this.RRHH; }
+  line(pal) { return pal.map(h => this.hex(h).map(v => v / 255)).concat([[1, 1, 1]]); }
+  tit() { return this.state.titulo || (this.state.tipo === "corto" ? "Curso corto" : "Curso largo"); }
+  atx() { return this.state.areaTxt || "Área " + this.state.area; }
+
+  initGL() {
+    const c = document.createElement("canvas"); c.width = this.W; c.height = this.H;
+    const gl = c.getContext("webgl", { preserveDrawingBuffer: true, premultipliedAlpha: false });
+    if (!gl) throw new Error("WebGL no disponible.");
+    const vs = "attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0,1);}";
+    const fs = `precision highp float;varying vec2 uv;uniform sampler2D tex;uniform vec3 S[7];uniform vec3 T[7];uniform float on;
+      void main(){vec3 c=texture2D(tex,uv).rgb;if(on<.5){gl_FragColor=vec4(c,1);return;}
+      float best=1e9;vec3 o=c;
+      for(int s=0;s<6;s++){vec3 a=S[s];vec3 d=S[s+1]-a;float u=clamp(dot(c-a,d)/dot(d,d),0.,1.);vec3 e=c-a-u*d;float k=dot(e,e);
+        if(k<best){best=k;o=mix(T[s],T[s+1],u)+(c-mix(S[s],S[s+1],u));}}
+      float ch=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));
+      gl_FragColor=vec4(mix(c,clamp(o,0.,1.),smoothstep(.06,.18,ch)),1);}`;
+    const sh = (t, s) => { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); return x; };
+    const pr = gl.createProgram(); gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr); gl.useProgram(pr);
+    const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.viewport(0, 0, this.W, this.H);
+    this.gl = gl; this.glc = c; this.pr = pr;
+  }
+
+  async componentDidMount() {
+    try {
+      this.initGL();
+      try { await document.fonts.load('900 60px "Faible Black"').catch(() => {}); await document.fonts.load('700 60px Raleway'); await document.fonts.load('400 60px Raleway'); } catch (e) {}
+      // calibración: anchos medidos en el original (2520 px) → tamaño de fuente exacto
+      const m = document.createElement("canvas").getContext("2d");
+      const w1 = (s, wt) => { m.font = wt + " 100px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; return Array.from(s).reduce((p, ch) => p + m.measureText(ch).width, 0) / 100; };
+      // posiciones medidas en el original; tamaños según la regla del manual: título 129 (100 / 80 si es largo), título final y área 55
+      const refLB = 732 / w1("Curso largo", 700), refLS = 324 / w1("Curso largo", 700);
+      this.K = { cBig: 129, cPill: 55, area: 55, lBig: 129, lSmall: Math.round(refLS) }; // título final: mismo ancho que en el original (≈61 px en Faible Black)
+      m.font = "700 " + refLB + "px Raleway"; this.K.lBigBase = 583 + m.measureText("Curso largo").actualBoundingBoxAscent;
+      m.font = "700 " + refLS + "px Raleway"; this.K.lSmallBase = 280 + m.measureText("Curso largo").actualBoundingBoxAscent;
+      m.font = "700 " + this.K.cPill + "px Raleway"; this.K.cPillBase = 593 + m.measureText("Curso corto").actualBoundingBoxAscent / 2;
+      await this.load(this.state.tipo);
+      this.loop();
+    } catch (e) { this.setState({ status: e.message }); }
+  }
+  async load(tipo) {
+    if (this.v) { this.v.pause(); this.v.removeAttribute("src"); this.v.load(); }
+    if (this.actx) { try { this.actx.close(); } catch (e) {} this.actx = null; }
+    const v = document.createElement("video");
+    // se carga como blob: estos MP4 no permiten saltar en el tiempo si se leen por streaming
+    if (this.blobUrl) URL.revokeObjectURL(this.blobUrl);
+    this.setState({ status: "Cargando video…" });
+    this.blobUrl = URL.createObjectURL(await (await fetch(this.SRC[tipo])).blob());
+    v.src = this.blobUrl; v.muted = true; v.playsInline = true; v.loop = true; v.crossOrigin = "anonymous";
+    this.v = v; this.setState({ ready: false, status: "Cargando video…" });
+    await new Promise((r, j) => { v.onloadeddata = r; v.onerror = () => j(new Error("No se pudo cargar el video.")); });
+    v.onseeked = () => this.draw();
+    this.setState({ ready: true, status: "", dur: v.duration, playing: true, sound: false }, () => v.play().catch(() => {}));
+  }
+  componentWillUnmount() { this.dead = true; cancelAnimationFrame(this.raf); this.v && this.v.pause(); }
+  loop() {
+    const tick = () => {
+      if (this.dead) return;
+      if (this.v && !this.v.paused) { this.draw(); const n = performance.now(); if (!this.state.exporting && n - (this.lastUi || 0) > 150) { this.lastUi = n; this.setState({ time: this.v.currentTime }); } }
+      this.raf = requestAnimationFrame(tick);
+    };
+    this.raf = requestAnimationFrame(tick);
+  }
+  audio() {
+    if (!this.actx) {
+      this.actx = new AudioContext(); this.adst = this.actx.createMediaStreamDestination();
+      this.gain = this.actx.createGain(); this.gain.connect(this.actx.destination);
+      const src = this.actx.createMediaElementSource(this.v); src.connect(this.adst); src.connect(this.gain);
+    }
+    this.gain.gain.value = this.state.sound ? 1 : 0;
+    return this.actx.resume();
+  }
+  toggleSound() {
+    const on = !this.state.sound;
+    this.setState({ sound: on }, async () => { await this.audio(); this.v.muted = false; if (!on && !this.state.exporting) this.v.muted = true; });
+  }
+  set(patch) { this.setState(patch, () => this.state.ready && this.draw()); }
+
+  // parpadeo de entrada medido (igual en todas las portadas): 40 % con destellos de 2 cuadros cada 5, fijo a los 0,92 s
+  flick(t, t0) { const g = Math.floor((t - t0) * 25 + 1e-4); return g < 0 ? 0 : g <= 20 ? (g % 5 >= 3 ? 1 : 0.4) : g === 21 ? 0.6 : g === 22 ? 0.85 : 1; }
+  // titileo del texto de área a los 9 s (medido)
+  glitch(t) { const G = [[9.0, .4], [9.07, .4], [9.13, 1], [9.2, .6], [9.27, .75], [9.33, 1], [9.4, .85], [9.47, .9], [9.53, 1], [9.6, .95], [9.67, 1]]; let a = 1; for (const [k, v] of G) if (t >= k) a = v; return t < 9 || t > 9.73 ? 1 : a; }
+  // cada letra pega en un golpe del sonido: subida rápida (30 ms) y bajada (70 ms); un golpe cada 80 ms
+  popAt(t, tc, peak) { const d = t - tc, s = d < 0 ? 0.03 : 0.07; return 1 + (peak - 1) * Math.exp(-(d / s) * (d / s)); }
+  pops(n, t, t0, step, peak) { return Array.from({ length: n }, (_, i) => this.popAt(t, t0 + i * step, peak)); }
+  glyph(ch, size, wt, color, glow) {
+    const key = ch + "|" + size.toFixed(1) + "|" + wt + "|" + color + "|" + (glow ? 1 : 0), Z = 2.2;
+    this.gc = this.gc || new Map(); let g = this.gc.get(key); if (g) return g;
+    if (this.gc.size > 600) this.gc.clear();
+    const m = this.mc || (this.mc = document.createElement("canvas").getContext("2d"));
+    m.font = wt + " " + size + "px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; const w = m.measureText(ch).width, pad = 40;
+    const cv = document.createElement("canvas"); cv.width = Math.ceil((w + pad * 2) * Z); cv.height = Math.ceil((size * 1.6 + pad * 2) * Z);
+    const x = cv.getContext("2d"); x.scale(Z, Z); x.font = m.font; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = color;
+    const bx = w / 2 + pad, by = pad + size * 1.15;
+    if (glow) { x.shadowColor = "rgba(255,255,255,.7)"; x.shadowBlur = 30 * Z; x.fillText(ch, bx, by); x.shadowBlur = 0; }
+    x.fillText(ch, bx, by);
+    g = { cv, w, ox: bx, oy: by, Z }; this.gc.set(key, g); return g;
+  }
+  // palabra letra por letra: cada letra es un sprite cacheado (con brillo) que se agranda sobre su centro
+  word(c, txt, size, wt, x, base, align, color, alpha, sc, glow) {
+    if (alpha <= 0) return 0;
+    const ch = Array.from(txt), gs = ch.map(k => this.glyph(k, size, wt, color, glow));
+    const ws = gs.map((g, i) => g.w * (sc ? sc[i] : 1)), tot = ws.reduce((p, q) => p + q, 0);
+    let px = align === "center" ? x - tot / 2 : x; const my = size * 0.36, cyy = base - my;
+    c.save(); c.globalAlpha = alpha;
+    gs.forEach((g, i) => {
+      const s = sc ? sc[i] : 1, k = s / g.Z; px += ws[i] / 2;
+      c.drawImage(g.cv, px - g.ox * s, cyy - (g.oy - my) * s, g.cv.width * k, g.cv.height * k);
+      px += ws[i] / 2;
+    });
+    c.restore(); return tot;
+  }
+  // regla de tamaños del título: 129 px; si no entra, 100 px; si tampoco, 80 px
+  rule(txt, maxW) { for (const z of [129, 100, 80]) if (this.fit(txt, z, 700, maxW) === z) return z; return 80; }
+  fit(txt, size, wt, maxW) { const c = this.mc || (this.mc = document.createElement("canvas").getContext("2d")); c.font = wt + " " + size + "px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; const w = Array.from(txt).reduce((p, k) => p + c.measureText(k).width, 0); return w > maxW ? size * maxW / w : size; }
+
+  draw() {
+    const cv = this.canvasRef.current, v = this.v; if (!cv || !v || !this.gl || !this.K) return;
+    const gl = this.gl, pr = this.pr, on = this.state.area !== "Recursos Humanos", pal = this.palette();
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v);
+    gl.uniform3fv(gl.getUniformLocation(pr, "S"), this.line(this.RRHH).flat());
+    gl.uniform3fv(gl.getUniformLocation(pr, "T"), this.line(pal).flat());
+    gl.uniform1f(gl.getUniformLocation(pr, "on"), on ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    const c = cv.getContext("2d"), t = v.currentTime, K = this.K, cx = this.W / 2;
+    c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.glc, 0, 0);
+    const T = this.tit(), A = this.atx(), n = Array.from(T).length, nA = Array.from(A).length;
+    const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
+    const aT = this.flick(t, 1.0), aA = this.flick(t, 5.95) * this.glitch(t);
+    const scT = this.pops(n, t, 2.1, 0.08, 2.1);
+    const maxW = this.W - 2 * 328;
+
+    if (this.state.tipo === "corto") {
+      const dark = pal[0], bigS = this.rule(T, maxW);
+      if (t < 5.33) this.word(c, T, bigS, 700, cx, 625, "center", dark, aT, scT, aT === 1);
+      else if (t < 5.53) {
+        // el título se aplasta hasta una línea
+        const u = sm((t - 5.33) / 0.2), sx = 1 - 0.93 * u, sy = 1 - 0.95 * u, my = 597;
+        c.save(); c.translate(cx, my); c.scale(sx, sy); c.translate(-cx, -my); this.word(c, T, bigS, 700, cx, 625, "center", dark, 1, null, false); c.restore();
+      } else {
+        // dentro de la píldora el título queda 40 % más chico que en el centro; la píldora acompaña la proporción
+        const pS = bigS * 0.6, pk = pS / 55, u = cl((t - 5.6) / 0.08);
+        c.font = "700 " + pS + "px 'Faible Black', Raleway, sans-serif";
+        const tw = Array.from(T).reduce((p, k) => p + c.measureText(k).width, 0), pw = tw + 83 * pk, ph = 100 * pk, py = 643 - ph / 2; // el borde inferior queda donde estaba (643), sin pisar el área
+        const pBase = py + c.measureText(T).actualBoundingBoxAscent / 2;
+        if (u <= 0) { c.fillStyle = dark; c.fillRect(cx - 25, py - 3, 50, 6); }
+        else {
+          const s = u < 1 ? 0.15 + 0.85 * u : 1;
+          c.save(); c.translate(cx, py); c.scale(s, s); c.translate(-cx, -py);
+          c.fillStyle = dark; c.beginPath(); c.roundRect(cx - pw / 2, py - ph / 2, pw, ph, ph / 2); c.fill();
+          this.word(c, T, pS, 700, cx, pBase, "center", "#fff", 1, null, true);
+          c.restore();
+        }
+      }
+      this.word(c, A, K.area, 400, cx, 706, "center", "#000", aA, null, false);
+    } else {
+      const bigS = this.rule(T, maxW), smS = K.lSmall;
+      const state = p => {
+        const s = bigS + (smS - bigS) * p;
+        c.font = "700 " + s + "px 'Faible Black', Raleway, sans-serif";
+        const w = Array.from(T).reduce((q, k) => q + c.measureText(k).width, 0);
+        const xBig = cx, xSmall = 332 + (w * smS / s) / 2;
+        return { s, x: xBig + (xSmall - xBig) * p, b: K.lBigBase + (K.lSmallBase - K.lBigBase) * p };
+      };
+      if (t < 5.33) this.word(c, T, bigS, 700, cx, K.lBigBase, "center", "#fff", aT, scT, aT === 1);
+      else {
+        // pase al lugar final con desenfoque de movimiento (muestras hacia atrás en el tiempo)
+        const P = tt => sm((tt - 5.33) / 0.39), p = P(t);
+        if (p < 1) for (let j = 4; j >= 1; j--) { const q = state(P(t - j * 0.012)); this.word(c, T, q.s, 700, q.x, q.b, "center", "#fff", 0.18, null, false); }
+        const q = state(p); this.word(c, T, q.s, 700, q.x, q.b, "center", "#fff", 1, null, true);
+      }
+      const aS = K.area, scA = this.pops(nA, t, 7.2, 0.08, 2.0);
+      this.word(c, A, aS, 400, 334, 386, "left", "#fff", aA, scA, aA === 1);
+    }
+  }
+
+  async exportVideo() {
+    const cv = this.canvasRef.current, v = this.v;
+    const types = ["video/mp4;codecs=avc1.640033,mp4a.40.2", "video/mp4;codecs=avc1.640033", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
+    const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
+    if (!mime) { this.setState({ status: "Este navegador no puede grabar video." }); return; }
+    this.setState({ exporting: true, status: "Generando… no cambies de pestaña." });
+    v.pause(); v.loop = false; v.currentTime = 0; await new Promise(r => v.addEventListener("seeked", r, { once: true }));
+    const stream = cv.captureStream(30);
+    try { this.audio(); await this.actx.resume(); this.adst.stream.getAudioTracks().forEach(tr => stream.addTrack(tr)); } catch (e) {}
+    v.muted = false;
+    const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 30e6 }), chunks = [];
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    const done = new Promise(r => rec.onstop = r);
+    const prog = setInterval(() => this.setState({ progress: Math.round(v.currentTime / v.duration * 100) }), 300);
+    rec.start(); await v.play();
+    await new Promise(r => v.addEventListener("ended", r, { once: true }));
+    rec.stop(); await done; clearInterval(prog);
+    v.muted = !this.state.sound; v.loop = true; v.currentTime = 0; v.play().catch(() => {});
+    const ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
+    const url = URL.createObjectURL(new Blob(chunks, { type: mime.split(";")[0] }));
+    const link = document.createElement("a"); link.href = url;
+    link.download = "portada-" + this.slug(this.tit()) + "." + ext; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    this.setState({ exporting: false, playing: true, status: "Listo: " + ext.toUpperCase() + " descargado." + (ext === "webm" ? " Este navegador no graba MP4; Premiere puede necesitar convertirlo." : "") });
+  }
+
+  slug(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "curso"; }
+  setTipo(tipo) { if (tipo === this.state.tipo || this.state.exporting) return; history.replaceState(null, "", "#" + tipo); this.setState({ tipo }, () => this.load(tipo)); }
+
+  renderVals() {
+    const s = this.state, corto = s.tipo === "corto";
+    const big = this.K ? this.rule(this.tit(), this.W - 656) : 129, over = this.K ? this.fit(this.tit(), 80, 700, this.W - 656) < 80 : false;
+    return {
+      heading: corto ? "Portada curso corto" : "Portada curso largo",
+      backHref: "index.html#/e/" + (corto ? "portada-curso-corto" : "portada-curso-largo"),
+      onCorto: () => this.setTipo("corto"), onLargo: () => this.setTipo("largo"),
+      cortoBg: corto ? "#5FA8D3" : "transparent", cortoFg: corto ? "#0E1620" : "#93A4B8",
+      largoBg: corto ? "transparent" : "#5FA8D3", largoFg: corto ? "#93A4B8" : "#0E1620",
+      areas: (window.PALETAS || [{ area: "Recursos Humanos" }]).map(p => ({ nombre: p.area, sel: p.area === s.area })),
+      area: s.area, onArea: e => this.set({ area: e.target.value, areaTxt: "Área " + e.target.value }),
+      swatches: this.palette(),
+      titulo: s.titulo, onTitulo: e => this.set({ titulo: e.target.value }),
+      areaTxt: s.areaTxt, onAreaTxt: e => this.set({ areaTxt: e.target.value }),
+      note: (s.titulo ? "" : "Título vacío: se usa «" + this.tit() + "». ") + (s.areaTxt ? "" : "Texto de área vacío: se usa «" + this.atx() + "».") + " Título a " + big + " px" + (big < 129 ? " (achicado por largo)" : "") + "; título final y área a 55 px." + (over ? " A 80 px sigue pasando el margen: acortalo." : ""),
+      noteColor: over ? "#F2A3A3" : big < 129 ? "#F2C48D" : "#93A4B8",
+      canvasRef: this.canvasRef,
+      onToggle: () => { const v = this.v; if (!v) return; v.paused ? v.play() : v.pause(); this.setState({ playing: !v.paused }); },
+      playLabel: s.playing ? "Pausa" : "Reproducir",
+      onSound: () => this.toggleSound(), soundLabel: s.sound ? "Sonido: sí" : "Sonido: no",
+      dur: s.dur, time: s.time,
+      onScrub: e => { const v = this.v; if (!v) return; v.pause(); v.currentTime = +e.target.value; this.setState({ time: +e.target.value, playing: false }); },
+      timeLabel: s.time.toFixed(1) + " / " + s.dur.toFixed(1) + " s",
+      onExport: () => this.exportVideo(), exportDisabled: !s.ready || s.exporting,
+      exportLabel: s.exporting ? "Generando " + s.progress + "%" : "Descargar video",
+      status: s.status
+    };
+  }
+}
+</script>
+</body>
+</html>

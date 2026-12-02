@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Portada curso corto · Instructivo</title>
+<script src="./doc-page.js"></script>
+<style>
+doc-page:not(:defined){visibility:hidden}
+body{margin:0;font-family:"Coto Sans","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;color:#16202E}
+a{color:#006EA0;text-decoration:none}
+a:hover{text-decoration:underline}
+section,figure,tr,li{break-inside:avoid}
+h2{break-after:avoid}
+</style>
+</helmet>
+<doc-page margin="0.6in" size="a4">
+  <header style="display:flex;flex-direction:column;gap:10px;padding-bottom:18px;border-bottom:2px solid #1E2D46;margin-bottom:22px">
+    <div style="display:flex;justify-content:space-between;gap:16px;font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:#5A6B80;font-weight:600">
+      <span>Guía Audiovisual · Templates cursos</span>
+      <span>After Effects</span>
+    </div>
+    <h1 style="margin:0;font-size:28pt;line-height:1.05;color:#1E2D46;letter-spacing:-.01em">Portada curso corto</h1>
+    <p style="margin:0;font-size:12pt;color:#16202E">Portada de apertura para cursos de un solo módulo o cápsulas.</p>
+  </header>
+
+  <section style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;align-items:start;margin-bottom:26px">
+    <img src="assets/img/img-portada-curso-corto.png" alt="Portada curso corto" style="width:100%;display:block;border:1px solid #DCE4EC;border-radius:6px">
+    <div style="display:flex;flex-direction:column;gap:14px;font-size:10.5pt">
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <b style="font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#006EA0">Cuándo usarla</b>
+        <span>Primer frame de cursos breves, sin división en unidades.</span>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:3px">
+        <b style="font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#006EA0">Dónde está el template</b>
+        <code style="font-family:Consolas,'Courier New',monospace;font-size:9pt;color:#5A6B80;overflow-wrap:anywhere;line-height:1.5">OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\Guía Audiovisual\Portadas</code>
+      </div>
+    </div>
+  </section>
+
+  <h2 style="font-size:15pt;color:#1E2D46;margin:0 0 12px">1. Paso a paso</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px">
+    <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+      <img src="assets/img/paso-01.png" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid #DCE4EC;border-radius:6px">
+      <b style="font-size:11pt"><span style="color:#006EA0">01</span> Copiá y pegá</b>
+      <span style="font-size:10pt;color:#3A4A5E">Copiá y pegá el archivo dentro de la carpeta audiovisual del area correspondiente.</span>
+    </figure>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+      <img src="assets/img/paso-02.png" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid #DCE4EC;border-radius:6px">
+      <b style="font-size:11pt"><span style="color:#006EA0">02</span> Cambiá colores y textos</b>
+      <span style="font-size:10pt;color:#3A4A5E">Cambiá los colores de cada elemento y los textos.</span>
+    </figure>
+    <figure style="margin:0;display:flex;flex-direction:column;gap:8px">
+      <img src="assets/img/paso-03.png" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid #DCE4EC;border-radius:6px">
+      <b style="font-size:11pt"><span style="color:#006EA0">03</span> Exportá</b>
+      <span style="font-size:10pt;color:#3A4A5E">Exportá los elementos en la carpeta audiovisual del curso que estas creando.</span>
+    </figure>
+  </div>
+
+  <h2 style="font-size:15pt;color:#1E2D46;margin:0 0 12px;break-before:page">2. Color</h2>
+  <ol style="margin:0 0 16px;padding-left:20px;font-size:10.5pt;display:flex;flex-direction:column;gap:4px">
+    <li>Abrí la composición 00_COLOR: concentra todos los controles de color de la pieza.</li>
+    <li>Cambiá el color desde los controles de efecto, no desde las capas individuales.</li>
+    <li>Usá los 6 tonos de la paleta del área: no se mezclan paletas de distintas áreas.</li>
+  </ol>
+  <section style="margin-bottom:16px">
+    <b style="display:block;font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#5A6B80;margin-bottom:8px">Paleta Recursos Humanos</b>
+    <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px">
+      <sc-for list="{{ paleta }}" as="c" hint-placeholder-count="6">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <div style="height:34px;border-radius:4px;background:{{ c.hex }};-webkit-print-color-adjust:exact;print-color-adjust:exact"></div>
+          <span style="font-family:Consolas,monospace;font-size:8.5pt"><b>{{ c.n }}</b> · {{ c.hex }}</span>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+  <section style="display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start;margin-bottom:28px">
+    <div style="position:relative">
+      <img src="assets/img/ref-portada-curso-corto.png" alt="Referencia de áreas" style="width:100%;display:block;border:1px solid #DCE4EC;border-radius:6px">
+      <sc-for list="{{ puntos }}" as="p" hint-placeholder-count="0">
+        <span style="position:absolute;left:{{ p.x }};top:{{ p.y }};transform:translate(-50%,-50%);width:18px;height:18px;border-radius:50%;background:#1E2D46;color:#fff;border:2px solid #fff;font-size:8pt;font-weight:700;display:flex;align-items:center;justify-content:center;-webkit-print-color-adjust:exact;print-color-adjust:exact">{{ p.n }}</span>
+      </sc-for>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:9.5pt">
+      <thead><tr>
+        <th style="text-align:left;padding:5px 4px;border-bottom:1px solid #DCE4EC;font-size:8pt;text-transform:uppercase;color:#5A6B80">Área</th>
+        <th style="text-align:left;padding:5px 4px;border-bottom:1px solid #DCE4EC;font-size:8pt;text-transform:uppercase;color:#5A6B80">Color</th>
+      </tr></thead>
+      <tbody>
+        <sc-for list="{{ areas }}" as="a" hint-placeholder-count="7">
+          <tr>
+            <td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;vertical-align:top"><b style="color:#006EA0">{{ a.n }}</b> {{ a.area }}</td>
+            <td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;vertical-align:top">{{ a.usa }}</td>
+          </tr>
+        </sc-for>
+      </tbody>
+    </table>
+  </section>
+
+  <h2 style="font-size:15pt;color:#1E2D46;margin:0 0 12px">3. Texto</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:14px">
+    <thead><tr>
+      <th style="text-align:left;padding:5px 4px;border-bottom:1px solid #DCE4EC;font-size:8pt;text-transform:uppercase;color:#5A6B80">Nivel</th>
+      <th style="text-align:left;padding:5px 4px;border-bottom:1px solid #DCE4EC;font-size:8pt;text-transform:uppercase;color:#5A6B80">Tipografía</th>
+      <th style="text-align:left;padding:5px 4px;border-bottom:1px solid #DCE4EC;font-size:8pt;text-transform:uppercase;color:#5A6B80">Tamaño</th>
+    </tr></thead>
+    <tbody>
+      <tr><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7"><b>Título</b></td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7">Faible Black</td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7">129 px · si el título es muy largo: 100 px o 80 px</td></tr>
+      <tr><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7"><b>Subtítulo</b></td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7">Raleway Regular</td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7">55 px</td></tr>
+    </tbody>
+  </table>
+  <ol style="margin:0 0 14px;padding-left:20px;font-size:10.5pt;display:flex;flex-direction:column;gap:4px">
+    <li>Entrá a la composición de texto y desbloqueá sólo las capas marcadas EDIT.</li>
+    <li>Escribí sobre el texto existente para conservar tamaño, tracking y posición.</li>
+    <li>No muevas ni reescales el bloque de texto: el ancho ya está calculado.</li>
+  </ol>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;font-size:10pt;margin-bottom:28px">
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <b style="font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#006EA0">Se puede editar</b>
+      <span>Texto principal</span>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px">
+      <b style="font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#B4560F">No se toca</b>
+      <span>Logo y su aire</span>
+      <span>Familia y tamaño tipográfico</span>
+      <span>Timing de la animación</span>
+    </div>
+  </div>
+
+  <h2 style="font-size:15pt;color:#1E2D46;margin:0 0 12px">4. Márgenes</h2>
+  <section style="display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:center;margin-bottom:28px">
+    <img src="assets/img/margenes-portadas.png" alt="Márgenes" style="width:100%;display:block;border:1px solid #DCE4EC;border-radius:6px">
+    <div style="display:flex;flex-direction:column;gap:10px;font-size:10.5pt">
+      <div><b style="display:block;font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#5A6B80">Laterales</b><span style="font-size:16pt;font-weight:700;color:#1E2D46">328 px</span></div>
+      <div><b style="display:block;font-size:9pt;text-transform:uppercase;letter-spacing:.06em;color:#5A6B80">Superior e inferior</b><span style="font-size:16pt;font-weight:700;color:#1E2D46">101 px</span></div>
+    </div>
+  </section>
+
+  <h2 style="font-size:15pt;color:#1E2D46;margin:0 0 12px">5. Exportar</h2>
+  <table style="width:100%;border-collapse:collapse;font-size:10pt;margin-bottom:28px">
+    <tbody>
+      <tr><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;width:28%;color:#5A6B80">Formato</td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7"><b>MP4 · H.264</b></td></tr>
+      <tr><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;color:#5A6B80">Resolución</td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7"><b>2520 px × 1260 px</b></td></tr>
+      <tr><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;color:#5A6B80">Destino</td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;font-family:Consolas,monospace;font-size:9pt;overflow-wrap:anywhere">Proyectos e-learning\Area Correspondiente\Cursos correspondiente\- Audiovisual\Portadas</td></tr>
+      <tr><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;color:#5A6B80">Nombre del archivo</td><td style="padding:6px 4px;border-bottom:1px solid #EDF2F7;font-family:Consolas,monospace;font-size:9pt">Portada.mp4</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="font-size:15pt;color:#B4560F;margin:0 0 12px">Importante</h2>
+  <ol style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:10.5pt">
+    <li style="display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 12px;border:1px solid #F0D9C6;border-radius:6px"><b style="color:#B4560F;font-family:Consolas,monospace">01</b><span><b>No guardar sobre el archivo maestro</b><br>Rompe el template para el resto del equipo. Siempre copia primero.</span></li>
+    <li style="display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 12px;border:1px solid #F0D9C6;border-radius:6px"><b style="color:#B4560F;font-family:Consolas,monospace">02</b><span><b>Respetar tamaños de texto indicados</b></span></li>
+    <li style="display:grid;grid-template-columns:28px 1fr;gap:8px;padding:10px 12px;border:1px solid #F0D9C6;border-radius:6px"><b style="color:#B4560F;font-family:Consolas,monospace">03</b><span><b>Exportar con pista de audio</b><br>Las portadas tienen música y sonido.</span></li>
+  </ol>
+</doc-page>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const pal = ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"];
+    const areas = [
+      { area: "Contenedor del título", usa: [1], x: 50, y: 46.4 },
+      { area: "Texto del título", usa: [], nota: "Blanco" },
+      { area: "Líneas gruesas de los costados", usa: [4], x: 10.5, y: 20 },
+      { area: "Líneas finas de los costados", usa: [6], x: 7.4, y: 45 },
+      { area: "Rueda de unidad", usa: [1, 2, 3, 4, 5, 6], x: 82.5, y: 21.7 },
+      { area: "Fondo de la pieza", usa: [], nota: "Blanco", x: 26, y: 62 },
+      { area: "Bajada y logos", usa: [], nota: "Negro institucional", x: 23.3, y: 84.6 }
+    ].map((a, i) => ({ ...a, n: i + 1, usa: a.usa.length ? (a.usa.length === 6 ? "Colores 1 a 6" : "Color " + a.usa.join(", ")) : a.nota }));
+    return {
+      paleta: pal.map((hex, i) => ({ hex, n: i + 1 })),
+      areas,
+      puntos: areas.filter(a => a.x != null).map(a => ({ n: a.n, x: a.x + "%", y: a.y + "%" }))
+    };
+  }
+}
+</script>
+</body>
+</html>
