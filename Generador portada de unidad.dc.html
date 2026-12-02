@@ -205,6 +205,10 @@ class Component extends DCLogic {
     const titulo = this.state.titulo || " ", font = (s, w, fam) => (w || 700) + " " + s + "px " + (fam || "'Faible Black', Raleway") + ", sans-serif";
     const cl = x => Math.max(0, Math.min(1, x)), ease = x => 1 - Math.pow(1 - cl(x), 3);
     c.drawImage(this.glc, 0, 0);
+    // segunda pasada de color SOLO para el aro: usa siempre la paleta del área (sin el corrimiento por unidad), así el aro es idéntico en todas las unidades
+    gl.uniform3fv(gl.getUniformLocation(pr, "T"), this.line(this.palette()).flat());
+    gl.uniform1f(gl.getUniformLocation(pr, "on"), this.state.area !== "Recursos Humanos" ? 1 : 0);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     // tamaño pautado del título: 129 px; si es muy largo 100 y después 80 (ancho útil = 2520 − 2 × 328 de margen)
     const maxW = W - 2 * 328, sizes = [129, 100, 80];
     let tSize = 80; for (const z of sizes) { c.font = font(z); if (c.measureText(titulo).width <= maxW) { tSize = z; break; } }
@@ -266,8 +270,8 @@ class Component extends DCLogic {
     }
 
     // aro de colores en su lugar nuevo: queda POR ENCIMA de las ruedas de título (que pasan por debajo).
-    // Se pega sólo el anillo (radio 36 a 71 en el render): el centro y el exterior quedan transparentes, como en After Effects, sin parche ni sombra.
-    { const w0 = this.WHEEL, R = 71.5, r0 = 35.5, nx = w0.x + w0.dx, ny = w0.y + w0.dy;
+    // Se pega sólo el anillo (radio 38 a 69; el borde de 1 px del render se mezcla con el fondo oscuro de la pasada base y se ve como una línea oscura): el centro y el exterior quedan transparentes, como en After Effects, sin parche ni sombra.
+    { const w0 = this.WHEEL, R = 69.2, r0 = 38, nx = w0.x + w0.dx, ny = w0.y + w0.dy;
       c.save(); c.beginPath(); c.arc(nx, ny, R, 0, 7); c.arc(nx, ny, r0, 0, 7); c.clip("evenodd");
       c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, nx - R, ny - R, 2 * R, 2 * R); c.restore(); }
     // rueda de unidad
