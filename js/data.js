@@ -1,0 +1,533 @@
+/* ============================================================
+   DATA — categorías y elementos del manual.
+
+   Cada elemento usa los mismos campos que la ficha. Lo que no
+   se declara sale de BASE (contenido de ejemplo), así se puede
+   ir completando elemento por elemento sin que la ficha quede
+   incompleta.
+
+   Para agregar un elemento: sumarlo a ELEMENTOS con su `id`,
+   `nombre` y `tipo`, y agregar su link en CONFIG.drive con la
+   misma clave que el `id`.
+
+   Nombres de archivo esperados (ver README):
+     imagen del elemento →  assets/img/img-[id].webp
+     demo de cada paso   →  assets/video/demo-[id]-01.mp4 …
+   ============================================================ */
+
+window.TIPOS = [
+  { id: "templates-cursos", nombre: "Templates cursos",       corto: "Cursos",  desc: "Portadas y estructura del curso." },
+  { id: "templates-videos", nombre: "Templates videos",   corto: "Videos",  desc: "Piezas y recursos para armar videos." },
+  { id: "plantillas",       nombre: "Presets y ajustes",      corto: "Presets", desc: "Configuraciones y plantillas que se importan." },
+  { id: "marcas",           nombre: "Marcas animadas",        corto: "Marcas",  desc: "Firmas institucionales animadas." }
+];
+
+/* Contenido por defecto de la ficha (ejemplo, a reemplazar) */
+window.BASE = {
+  app: "After Effects",
+  quees: "Descripción breve del elemento, en una línea.",
+  cuando: "Momento del curso o del video en el que corresponde usarlo.",
+  /* Cada paso lleva una imagen (assets/img/), mismo tamaño 16:9 */
+  pasos: [
+    { t: "Copiá y pegá", d: "Copiá y pegá el archivo dentro de la carpeta audiovisual del area correspondiente.", img: "paso-01.png" },
+    { t: "Cambiá colores y textos", d: "Cambiá los colores de cada elemento y los textos.", img: "paso-02.png" },
+    { t: "Exportá", d: "Exportá los elementos en la carpeta audiovisual del curso que estas creando.", img: "paso-03.png" }
+  ],
+  color: {
+    pasos: [
+      "Abrí la composición 00_COLOR: concentra todos los controles de color de la pieza.",
+      "Cambiá el color desde los controles de efecto, no desde las capas individuales.",
+      "Usá los 6 tonos de la paleta del área: no se mezclan paletas de distintas áreas."
+    ],
+    /* Paleta institucional de Recursos Humanos: 6 tonos,
+       del más oscuro (1) al más claro (6). */
+    paletaNombre: "Recursos Humanos",
+    paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+    /* Qué posición de la paleta usa cada área de la pieza.
+       `usa` son números del 1 al 6. */
+    areas: [
+      { area: "Fondo de la pieza", usa: [], nota: "Blanco" },
+      { area: "Contenedor del título", usa: [1] },
+      { area: "Líneas de los costados", usa: [4, 6] },
+      { area: "Elemento a definir", usa: [2, 3] }
+    ]
+  },
+  /* Márgenes: imagen en assets/img/margenes-[id].png y valores en px */
+  margenes: { ancho: "", alto: "" },
+  texto: {
+    /* Tipografía y tamaño en px de cada nivel de texto (completar) */
+    bloques: [
+      { campo: "Título", fuente: "Faible Black", px: "129", alt: ["100", "80"], altNota: "Si el título es muy largo" },
+      { campo: "Subtítulo", fuente: "Raleway Regular", px: "55" },
+      { campo: "Texto", fuente: "", px: "" }
+    ],
+    pasos: [
+      "Entrá a la composición de texto y desbloqueá sólo las capas marcadas EDIT.",
+      "Escribí sobre el texto existente para conservar tamaño, tracking y posición.",
+      "No muevas ni reescales el bloque de texto: el ancho ya está calculado."
+    ],
+    editables: [{ campo: "Texto principal", nota: "definir máx. de caracteres" }],
+    bloqueados: [
+      { campo: "Logo y su aire", nota: "" },
+      { campo: "Familia y tamaño tipográfico", nota: "" },
+      { campo: "Timing de la animación", nota: "" }
+    ]
+  },
+  exportar: {
+    formato: "MP4 · H.264",
+    resolucion: "1920 × 1080 · 25 fps",
+    destino: "Guía Audiovisual \\ Cursos \\ [curso] \\ [carpeta del elemento]",
+    nombre: "[curso]_[elemento]_v[nn].mp4",
+    extra: "Sin audio. Preset de exportación incluido en el proyecto."
+  },
+  importante: [
+    { t: "No guardar sobre el archivo maestro", d: "Rompe el template para el resto del equipo. Siempre copia primero." },
+    { t: "Respetar el largo de texto indicado", d: "Si se pasa, el texto se corta en el render y recién se ve al exportar." },
+    { t: "Exportar sin pista de audio", d: "El sonido se suma en el armado final del curso." }
+  ]
+};
+
+/* Exportar e Importante, compartidos por las portadas */
+var PORTADA_EXPORT = {
+  formato: "MP4 · H.264",
+  resolucion: "2520 px × 1260 px",
+  destino: "Proyectos e-learning\\Area Correspondiente\\Cursos correspondiente\\- Audiovisual\\Portadas",
+  nombre: "portada-[nombre-del-curso].mp4",
+  extra: "Nombre en minúsculas, sin tildes y con guiones en lugar de espacios. Ej.: portada-atencion-al-cliente.mp4"
+};
+var PORTADA_EXPORT_UNIDAD = Object.assign({}, PORTADA_EXPORT, {
+  nombre: "portada-[nombre-de-la-unidad]-[número].mp4",
+  extra: "Nombre en minúsculas, sin tildes y con guiones en lugar de espacios, terminado en el número de unidad. Ej.: portada-higiene-y-seguridad-3.mp4"
+});
+var PORTADA_EXPORT_UNIDAD0 = Object.assign({}, PORTADA_EXPORT, {
+  nombre: "portada-[nombre-de-la-unidad]-0.mp4",
+  extra: "Nombre en minúsculas, sin tildes y con guiones en lugar de espacios, terminado en 0. Ej.: portada-bienvenida-0.mp4"
+});
+var PORTADA_MARGENES = { img: "margenes-portadas.png", ancho: "328", alto: "101" };
+var PORTADA_IMPORTANTE = [
+  { t: "No guardar sobre el archivo maestro", d: "Rompe el template para el resto del equipo. Siempre copia primero." },
+  { t: "Respetar tamaños de texto indicados", d: "" },
+  { t: "Exportar con pista de audio", d: "Las portadas tienen música y sonido." }
+];
+
+const PORTADA_COLOR = {
+  pasos: [
+    "Abrí la composición 00_COLOR: concentra todos los controles de color de la pieza.",
+    "Cambiá el color desde los controles de efecto, no desde las capas individuales.",
+    "Usá los 6 tonos de la paleta del área: no se mezclan paletas de distintas áreas."
+  ],
+  paletaNombre: "Recursos Humanos",
+  paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"]
+};
+const PORTADA_TEXTO = window.BASE.texto;
+/* Portadas de curso: el título entra grande y después se reduce a su lugar final */
+const PORTADA_TEXTO_CURSO = Object.assign({}, PORTADA_TEXTO, {
+  bloques: [
+    Object.assign({}, PORTADA_TEXTO.bloques[0], { campo: "Título (entrada, al centro)" }),
+    { campo: "Título (lugar final)", fuente: PORTADA_TEXTO.bloques[0].fuente, px: "55" },
+    { campo: "Área", fuente: "Raleway Regular", px: "55" }
+  ]
+});
+/* Portadas de unidad: el fondo cambia con el número de unidad */
+const PORTADA_UNIDAD_REGLAS = {
+  porUnidad: [
+    ["Unidad 0 y 1", 1, 4, 6, 5],
+    ["Unidad 2", 2, 4, 6, 5],
+    ["Unidad 3", 3, 5, 6, 5],
+    ["Unidad 4", 4, 2, 1, 1],
+    ["Unidad 5", 5, 2, 1, 1],
+    ["Unidad 6", 6, 2, 1, 1]
+  ],
+  reglas: [
+    { t: "Fondo", d: "La unidad 1 usa el tono 1 (el más oscuro) y cada unidad siguiente baja un tono hacia el más claro, hasta la unidad 6 (tono 6). Desde la unidad 7 se vuelve a empezar: 7 = tono 1, 8 = tono 2, etc. La unidad 0 usa el tono 1." },
+    { t: "Líneas en fondos oscuros (unidades 1 a 3)", d: "Las líneas mantienen sus tonos (oscuras en tono 4, claras en tono 6). Si un tono queda a menos de 2 posiciones del fondo, pasa a fondo + 2. Ej.: con fondo tono 3, las líneas oscuras pasan a tono 5." },
+    { t: "Líneas en fondos claros (unidades 4 a 6)", d: "Las líneas pasan a los tonos oscuros para que no se pierdan: las claras van en tono 1 y las oscuras en tono 2. Se mantienen así para las tres unidades, sin cambiar en cada una." },
+    { t: "Rueda de título", d: "Contorno del título al 30 % de opacidad. En fondos oscuros (unidades 1 a 3) usa el tono 5, el segundo más claro. En fondos claros (unidades 4 a 6) usa el tono 1, el más oscuro." },
+    { t: "Título, «Unidad N» y logo de la rueda", d: "Siempre en blanco, en todas las unidades." }
+  ]
+};
+
+window.ELEMENTOS = [
+  /* ── Templates cursos ─────────────────────────────────── */
+  { id: "portada-curso-corto", nombre: "Portada curso corto", tipo: "templates-cursos",
+    exportar: PORTADA_EXPORT, importante: PORTADA_IMPORTANTE, margenes: PORTADA_MARGENES,
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Portadas",
+    quees: "Portada de apertura para cursos de un solo módulo o cápsulas.",
+    cuando: "Primer frame de cursos breves, sin división en unidades.",
+    /* `img` = frame estático (lo que se ve en reposo)
+       `anim` = WebP animado (corre al pasar el mouse y dentro de la ficha) */
+    img: "img-portada-curso-corto.png",
+    anim: "anim-portada-curso-corto.webp",
+    texto: PORTADA_TEXTO_CURSO,
+    color: {
+      pasos: [
+        "Abrí la composición 00_COLOR: concentra todos los controles de color de la pieza.",
+        "Cambiá el color desde los controles de efecto, no desde las capas individuales.",
+        "Usá los 6 tonos de la paleta del área: no se mezclan paletas de distintas áreas."
+      ],
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      /* Imagen de referencia con los elementos marcados.
+         En `areas`, x / y son el % de la imagen donde va el punto. */
+      ref: "ref-portada-curso-corto.png",
+      areas: [
+        { area: "Contenedor del título", usa: [1], x: 50, y: 46.4 },
+        { area: "Texto del título", usa: [], nota: "Blanco" },
+        { area: "Líneas oscuras", usa: [4], x: 10.5, y: 20 },
+        { area: "Líneas claras", usa: [6], x: 7.4, y: 45 },
+        { area: "Rueda de unidad", usa: [1, 2, 3, 4, 5, 6], x: 82.5, y: 21.7 },
+        { area: "Fondo de la pieza", usa: [], nota: "Blanco", x: 26, y: 62 },
+        { area: "Bajada y logos", usa: [], nota: "Negro institucional", x: 23.3, y: 84.6 }
+      ]
+    } },
+
+  { id: "portada-curso-largo", nombre: "Portada curso largo", tipo: "templates-cursos",
+    exportar: PORTADA_EXPORT, importante: PORTADA_IMPORTANTE, margenes: PORTADA_MARGENES,
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Portadas",
+    quees: "Portada de apertura para cursos de más de un módulo.",
+    cuando: "Primer frame del curso, antes de la portada de unidad.",
+    img: "img-portada-curso-largo.png",
+    anim: "anim-portada-curso-largo.webp",
+    texto: PORTADA_TEXTO_CURSO,
+    color: Object.assign({}, PORTADA_COLOR, {
+      ref: "img-portada-curso-largo.png",
+      areas: [
+        { area: "Forma de fondo", usa: [1], x: 15, y: 60 },
+        { area: "Fondo claro", usa: [], nota: "Blanco", x: 70, y: 45 },
+        { area: "Título y bajada", usa: [], nota: "Blanco", x: 22, y: 27 },
+        { area: "Líneas claras", usa: [6], x: 90, y: 64.5 },
+        { area: "Rueda de unidad", usa: [1, 2, 3, 4, 5, 6], x: 76.6, y: 22.5 },
+        { area: "Logos", usa: [], nota: "Blanco", x: 24, y: 85 }
+      ]
+    }) },
+
+  { id: "portadas-unidad", nombre: "Portadas de unidad", tipo: "templates-cursos",
+    exportar: PORTADA_EXPORT_UNIDAD, importante: PORTADA_IMPORTANTE, margenes: PORTADA_MARGENES,
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Portadas",
+    quees: "Portadas internas que separan las unidades de un curso.",
+    cuando: "Al inicio de cada unidad, después de la portada del curso.",
+    img: "img-portadas-unidad.png",
+    anim: "anim-portadas-unidad.webp",
+    texto: Object.assign({}, PORTADA_TEXTO, {
+      pasos: PORTADA_TEXTO.pasos.concat(["Para cambiar el número de unidad, dentro de la composición hacé doble clic en la precomp Rueda de unidad y cambiá el número."])
+    }),
+    color: Object.assign({}, PORTADA_COLOR, PORTADA_UNIDAD_REGLAS, {
+      ref: "img-portadas-unidad.png",
+      areas: [
+        { area: "Fondo de la pieza", usa: [1], nota: "Cambia con la unidad (ver tabla)", x: 20, y: 75 },
+        { area: "Rueda de título", usa: [5], nota: "Tono 1 en fondos claros" },
+        { area: "Título", usa: [], nota: "Blanco", x: 50, y: 51 },
+        { area: "Líneas oscuras", usa: [4], x: 14.3, y: 16.7 },
+        { area: "Líneas claras", usa: [6], x: 5.8, y: 30 },
+        { area: "Rueda de unidad con texto 'Unidad 1'", usa: [1, 2, 3, 4, 5, 6], x: 75.8, y: 23 }
+      ]
+    }) },
+
+  { id: "portada-unidad-0", nombre: "Portada de unidad 0", tipo: "templates-cursos",
+    exportar: PORTADA_EXPORT_UNIDAD0, importante: PORTADA_IMPORTANTE, margenes: PORTADA_MARGENES,
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Portadas",
+    quees: "Portada de la unidad introductoria del curso.",
+    cuando: "Antes de la primera unidad de contenido, para presentar el curso.",
+    img: "img-portada-unidad-0.png",
+    anim: "anim-portada-unidad-0.webp",
+    texto: PORTADA_TEXTO,
+    color: Object.assign({}, PORTADA_COLOR, {
+      reglas: [PORTADA_UNIDAD_REGLAS.reglas[3], PORTADA_UNIDAD_REGLAS.reglas[4]],
+      ref: "img-portada-unidad-0.png",
+      areas: [
+        { area: "Fondo de la pieza", usa: [1], x: 20, y: 75 },
+        { area: "Título", usa: [], nota: "Blanco", x: 50, y: 51 },
+        { area: "Líneas oscuras", usa: [4], x: 14.3, y: 16.7 },
+        { area: "Líneas claras", usa: [6], x: 5.8, y: 30 },
+        { area: "Rueda de unidad", usa: [1, 2, 3, 4, 5, 6], x: 75.8, y: 21.4 }
+      ]
+    }) },
+
+  /* ── Templates videos ─────────────────────────────────── */
+  { id: "intro", nombre: "Intro", tipo: "templates-videos",
+    img: "img-intro.png",
+    anim: "anim-intro.webp",
+    quees: "Cabecera animada de apertura del video.",
+    cuando: "Primeros segundos de cada video del curso.",
+    margenes: { subtitulo: "Margen de título de intro", img: "margenes-intro-crop.png", ancho: "31", alto: "50" },
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-intro.png",
+      areas: [
+        { area: "Fondo de la pieza", usa: [3], x: 62, y: 16 },
+        { area: "Texto del título", usa: [], nota: "Blanco" },
+        { area: "Líneas oscuras", usa: [1], x: 18.5, y: 29 },
+        { area: "Líneas claras", usa: [6], x: 86, y: 84 }
+      ]
+    }),
+    texto: Object.assign({}, window.BASE.texto, {
+      bloques: [
+        { campo: "Título", fuente: "Raleway Bold", px: "120", alt: ["100", "80"], altNota: "Si el título es muy largo" },
+        { campo: "Subtítulo", fuente: "Raleway Regular", px: "55" },
+        { campo: "Texto", fuente: "", px: "" }
+      ]
+    }) },
+
+  { id: "outro", nombre: "Outro", tipo: "templates-videos",
+    img: "img-outro.png",
+    anim: "anim-outro.webp",
+    quees: "Cierre animado con la firma del sector.",
+    cuando: "Último bloque del video, después del contenido.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-outro.png",
+      areas: [
+        { area: "Fondo de la pieza", usa: [3], x: 21, y: 74 },
+        { area: "Logo de Recursos Humanos", usa: [], nota: "Blanco", x: 42, y: 50 },
+        { area: "Líneas oscuras (costado y línea inferior)", usa: [1], x: 15.9, y: 31.5 },
+        { area: "Líneas claras (costado y arco)", usa: [6], x: 93.5, y: 78.7 }
+      ]
+    }) },
+
+  { id: "zocalo", nombre: "Zócalo", tipo: "templates-videos",
+    img: "img-zocalo.png",
+    anim: "anim-zocalo.webp",
+    quees: "Banda inferior para nombre, cargo o dato de referencia.",
+    cuando: "Cuando aparece una persona hablando o hay un dato a sostener en pantalla.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-zocalo.png",
+      areas: [
+        { area: "Fondo del zócalo", usa: [3], x: 45, y: 70 },
+        { area: "Zócalo blanco (detrás)", usa: [], nota: "Blanco", x: 22, y: 22 },
+        { area: "Flecha punteada", usa: [5], x: 5, y: 68 },
+        { area: "Círculo con borde oscuro y línea inferior", usa: [1], x: 86, y: 25 },
+        { area: "Círculo chico y arco claro", usa: [6], x: 93, y: 58 }
+      ]
+    }) },
+
+  { id: "cartel-animado", nombre: "Cartel animado", tipo: "templates-videos",
+    img: "img-cartel-animado.png",
+    anim: "anim-cartel-animado.webp",
+    quees: "Cartel que entra en pantalla para destacar una idea corta.",
+    cuando: "Para reforzar un concepto puntual dentro de una explicación.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-cartel-animado.png",
+      areas: [
+        { area: "Forma color", usa: [3], x: 49, y: 50 },
+        { area: "Flechas (curva y punteada)", usa: [5], x: 74, y: 25 },
+        { area: "Forma blanca, X, zigzag y círculo", usa: [], nota: "Blanco", x: 20.5, y: 51 }
+      ]
+    }) },
+
+  { id: "elementos", nombre: "Elementos", tipo: "templates-videos",
+    app: "Premiere Pro",
+    img: "img-elementos.png",
+    anim: "anim-elementos.mp4",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Elementos.mogrt",
+    quees: "Plantilla de gráficos animados con 9 elementos de señalización: Flecha, Flecha 2, Flecha con línea punteada, Línea punteada, Subrayar, Subrayar con línea punteada, Rectángulo con línea puntuada 1, Rectángulo con línea punteada 2 y Encerrar con línea punteada.",
+    cuando: "Para señalar, subrayar o encerrar algo en pantalla.",
+    pasos: [
+      { t: "Instalá la plantilla", d: "En Premiere, abrí el panel Gráficos esenciales, pestaña Examinar, tocá Instalar plantilla de animación y elegí Elementos.mogrt desde la carpeta Guía Audiovisual." },
+      { t: "Llevala a la línea de tiempo", d: "Buscá Elementos en Gráficos esenciales y arrastralo a una pista de video por encima del material." },
+      { t: "Elegí el elemento y el color", d: "Con el clip seleccionado, en Editar elegí el elemento en Control del menú desplegable y el tono en Control de color. Ajustá posición y escala desde Controles de efectos." }
+    ],
+    color: Object.assign({}, window.BASE.color, {
+      pasos: [
+        "Cambiá el color desde Control de color en el panel Gráficos esenciales.",
+        "Usá un tono de la paleta del área: no se mezclan paletas de distintas áreas."
+      ],
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      areas: [
+        { area: "Elemento", usa: [], nota: "Control de color" }
+      ]
+    }),
+    texto: { bloques: [], pasos: ["Este elemento no lleva texto."] },
+    exportar: Object.assign({}, window.BASE.exportar, {
+      destino: "Se exporta junto con el video en Premiere.",
+      nombre: "—",
+      extra: ""
+    }) },
+
+  { id: "fondo-animado", nombre: "Fondo animado", tipo: "templates-videos",
+    img: "img-fondo-animado.png",
+    anim: "anim-fondo-animado.webp",
+    quees: "Fondo en movimiento sobre el que se montan los demás elementos.",
+    cuando: "En bloques sin material filmado, como base de la composición.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-fondo-animado.png",
+      areas: [
+        { area: "Fondo", usa: [], nota: "Blanco", x: 44, y: 43 },
+        { area: "Líneas oscuras y círculo", usa: [1], x: 20, y: 9 },
+        { area: "Líneas claras", usa: [6], x: 8, y: 15 },
+        { area: "Flecha punteada", usa: [5], x: 84.6, y: 6.6 },
+        { area: "Rueda de colores", usa: [1, 2, 3, 4, 5, 6], x: 88, y: 16 }
+      ]
+    }) },
+
+  { id: "transiciones", nombre: "Transiciones", tipo: "templates-videos",
+    img: "img-transiciones.png",
+    anim: "anim-transiciones.webp",
+    quees: "Tres transiciones animadas para pasar de un bloque del video al siguiente: Transición 1, Transición 2 y Transición 3.",
+    cuando: "Entre bloques o cambios de tema dentro del video.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-transiciones.png",
+      areas: [
+        { area: "Transición 1 · Forma fluida vertical", usa: [3], x: 78, y: 45 },
+        { area: "Borde de la forma", usa: [], nota: "Blanco", x: 44, y: 42 }
+      ]
+    }) },
+
+  { id: "pasos", nombre: "Pasos", tipo: "templates-videos",
+    img: "img-pasos.png",
+    anim: "anim-pasos.webp",
+    quees: "Secuencia numerada para explicar un procedimiento.",
+    cuando: "Cuando el contenido describe un proceso con orden fijo.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-pasos.png",
+      areas: [
+        { area: "Círculo número", usa: [1], x: 49, y: 50 },
+        { area: "Forma blanca y línea punteada que encierra", usa: [], nota: "Blanco", x: 80, y: 50 }
+      ]
+    }) },
+
+  { id: "punteo-caja", nombre: "Punteo caja", tipo: "templates-videos",
+    img: "img-punteo-caja.png",
+    anim: "anim-punteo-caja.webp",
+    quees: "Listado con viñetas dentro de una caja contenedora.",
+    cuando: "Para enumerar puntos sin orden obligatorio.",
+    color: Object.assign({}, window.BASE.color, {
+      paletaNombre: "Recursos Humanos",
+      paleta: ["#50148C", "#6414AA", "#821EC8", "#9646D2", "#B473E1", "#C896F0"],
+      ref: "ref-punteo-caja.png",
+      areas: [
+        { area: "Rectángulo", usa: [4], x: 57, y: 53 },
+        { area: "Círculo del número", usa: [1], x: 22.5, y: 53 },
+        { area: "Rectángulo fondo y círculos chicos", usa: [], nota: "Blanco", x: 89, y: 44 }
+      ]
+    }) },
+
+  { id: "anotador", nombre: "Anotador", tipo: "templates-videos",
+    quees: "Pieza tipo bloc de notas para ideas a retener.",
+    cuando: "En síntesis, recordatorios o conclusiones de un bloque." },
+
+  { id: "botones", nombre: "Botones", tipo: "templates-videos",
+    quees: "Set de botones para señalar acciones dentro de una pantalla.",
+    cuando: "En tutoriales de sistemas, sobre capturas o grabaciones de pantalla." },
+
+  { id: "contenedores", nombre: "Contenedores", tipo: "templates-videos",
+    quees: "Marcos y cajas para encuadrar capturas, fotos o video.",
+    cuando: "Cuando se muestra material que necesita marco institucional." },
+
+  { id: "plantillas-texto", nombre: "Plantillas de texto", tipo: "templates-videos",
+    quees: "Bloques de texto con jerarquía y animación ya definidas.",
+    cuando: "En títulos, subtítulos y citas dentro del video." },
+
+  /* ── Presets y ajustes ────────────────────────────────── */
+  { id: "subtitulos", nombre: "Subtítulos", tipo: "plantillas",
+    app: "Premiere Pro",
+    quees: "Ajuste de estilo para los subtítulos del video.",
+    cuando: "En todo video con voz, antes de exportar.",
+    img: "img-subtitulos.png",
+    zoom: { x: 50, y: 91, s: 2.2 },
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Estilo de subtítulo 1 - COTO.prtextstyle",
+    pasos: [
+      { t: "Abrí Track Style", d: "Seleccioná un subtítulo de la pista y en el panel Propiedades, en Track Style, tocá el botón +.", img: "paso-subtitulos-01.png" },
+      { t: "Importá el estilo", d: "Elegí Importar estilos, andá a la carpeta Guía Audiovisual, seleccioná Estilo de subtítulo 1 - COTO.prtextstyle y tocá Abrir.", img: "paso-subtitulos-02.png" },
+      { t: "Aplicalo a la pista", d: "En Track Style elegí Estilo de subtítulo 1: se aplica a todos los subtítulos de la pista.", img: "paso-subtitulos-03.png", nota: "Por defecto va abajo al centro. Si tapa algo importante de la pantalla, en Align and Transform pasalo a la zona de arriba al centro." }
+    ],
+    texto: Object.assign({}, window.BASE.texto, {
+      bloques: [
+        { campo: "Estilo de subtítulo 1", fuente: "Arial Regular", px: "36" }
+      ]
+    }) },
+
+  /* ── Marcas animadas ──────────────────────────────────── */
+  { id: "logo-rrhh", nombre: "Logo Recursos Humanos", tipo: "marcas",
+    app: "After Effects",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Logos animados\\Animación de logo RRHH",
+    quees: "Firma animada de la Dirección de Recursos Humanos.",
+    cuando: "En el cierre de toda pieza audiovisual de Recursos Humanos.",
+    img: "img-logo-rrhh.png",
+    anim: "anim-logo-rrhh.mp4",
+    pasos: [
+      { t: "Buscá el archivo", d: "En OneDrive abrí Guía Audiovisual\\Logos animados. Ahí está Animación de logo RRHH.", img: "paso-logos-rrhh-01.png" },
+      { t: "Arrastralo a After Effects", d: "Arrastrá el archivo desde la carpeta al panel Proyecto y después llevá la composición del logo a la línea de tiempo de tu composición.", img: "paso-logos-02.png" }
+    ],
+    color: {
+      titulo: "Paleta de la marca · 8 colores",
+      fuente: "Colores tomados del BrandBook de la Dirección de Recursos Humanos (Logo · Color). No se cambian ni se alteran.",
+      paletaNombre: "Dirección de Recursos Humanos",
+      paleta: ["#CC2323", "#E6352F", "#FF5757", "#FF8888", "#424242", "#8B8B8B", "#BEBDBE", "#D8D9D9"],
+      pasos: [],
+      areas: []
+    },
+    importante: [
+      { t: "No deformar la marca", d: "No condensar, estirar ni deformar el logo." },
+      { t: "No alterar sus elementos", d: "No cambiar la relación entre texto y logo, los espacios, los colores ni la tipografía." },
+      { t: "Sin efectos", d: "No aplicar sombras, brillos ni otros efectos." },
+      { t: "Fondos con contraste", d: "Va sobre fondos plenos o imágenes que hagan contraste con el logo." },
+      { t: "Tamaño mínimo", d: "113 px / 3 cm de alto total de la marca. El ancho varía según el contenido." },
+      { t: "Con qué logos se combina", d: "Se puede usar sola o junto al logo de COTO. No se usa junto al logo de Somos Coto." }
+    ],
+    texto: {
+      bloques: [
+        { campo: "Tipografía del logo", fuente: "October Compressed Tamil · Medium y Regular", nota: "Ya está dentro del logo: no se reemplaza ni se edita." }
+      ],
+      pasos: ["La marca no lleva texto editable: se usa tal como viene.", "Va sobre distintos fondos, siempre que hagan contraste con el logo. Los fondos permitidos están en el manual de Comunicación interna."],
+      editables: [],
+      bloqueados: [
+        { campo: "Proporción y aire del logo", nota: "" },
+        { campo: "Colores de la marca", nota: "" },
+        { campo: "Timing de la animación", nota: "" }
+      ]
+    }
+  },
+  { id: "aprendizaje-rrhh", nombre: "Logo Recursos Humanos Aprendizaje", tipo: "marcas",
+    app: "After Effects",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Logos animados\\Animación de logo Aprendizaje RRHH",
+    quees: "Firma animada de la Dirección de Recursos Humanos, sector Aprendizaje.",
+    cuando: "En el cierre de toda pieza audiovisual del sector Aprendizaje.",
+    img: "img-logo-rrhh-aprendizaje.png",
+    anim: "anim-logo-rrhh-aprendizaje.mp4",
+    pasos: [
+      { t: "Buscá el archivo", d: "En OneDrive abrí Guía Audiovisual\\Logos animados. Ahí está Animación de logo Aprendizaje RRHH.", img: "paso-logos-aprendizaje-01.png" },
+      { t: "Arrastralo a After Effects", d: "Arrastrá el archivo desde la carpeta al panel Proyecto y después llevá la composición del logo a la línea de tiempo de tu composición.", img: "paso-logos-02.png" }
+    ],
+    color: {
+      titulo: "Paleta de la marca · 8 colores",
+      fuente: "Colores tomados del BrandBook de la Dirección de Recursos Humanos (Logo · Color). No se cambian ni se alteran.",
+      paletaNombre: "Dirección de Recursos Humanos",
+      paleta: ["#CC2323", "#E6352F", "#FF5757", "#FF8888", "#424242", "#8B8B8B", "#BEBDBE", "#D8D9D9"],
+      pasos: [],
+      areas: []
+    },
+    importante: [
+      { t: "No deformar la marca", d: "No condensar, estirar ni deformar el logo." },
+      { t: "No alterar sus elementos", d: "No cambiar la relación entre texto y logo, los espacios, los colores ni la tipografía." },
+      { t: "Sin efectos", d: "No aplicar sombras, brillos ni otros efectos." },
+      { t: "Fondos con contraste", d: "Va sobre fondos plenos o imágenes que hagan contraste con el logo." },
+      { t: "Tamaño mínimo", d: "113 px / 3 cm de alto total de la marca. El ancho varía según el contenido." },
+      { t: "Con qué logos se combina", d: "Se puede usar sola o junto al logo de COTO. No se usa junto al logo de Somos Coto." }
+    ],
+    texto: {
+      bloques: [
+        { campo: "Tipografía del logo", fuente: "October Compressed Tamil · Medium y Regular", nota: "Ya está dentro del logo: no se reemplaza ni se edita." }
+      ],
+      pasos: ["La marca no lleva texto editable: se usa tal como viene.", "Va sobre distintos fondos, siempre que hagan contraste con el logo. Los fondos permitidos están en el manual de Comunicación interna."],
+      editables: [],
+      bloqueados: [
+        { campo: "Proporción y aire del logo", nota: "" },
+        { campo: "Colores de la marca", nota: "" },
+        { campo: "Timing de la animación", nota: "" }
+      ]
+    }
+  }
+];
