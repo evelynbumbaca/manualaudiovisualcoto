@@ -9,9 +9,10 @@
 <x-dc>
 <helmet>
 <script src="assets/js/paletas.js"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal;font-display:block}
 @font-face{font-family:"Faible Black";src:url("assets/fonts/Faible-Black.woff2") format("woff2"),url("assets/fonts/Faible-Black.woff") format("woff"),url("assets/fonts/Faible-Black.otf") format("opentype"),url("assets/fonts/Faible-Black.ttf") format("truetype");font-weight:100 900;font-display:block}
 body{margin:0;background:#181D24;color:#E7EEF6;font-family:"Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif}
 a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
@@ -125,7 +126,7 @@ class Component extends DCLogic {
       const w1 = (s, wt) => { m.font = wt + " 100px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; return Array.from(s).reduce((p, ch) => p + m.measureText(ch).width, 0) / 100; };
       // posiciones medidas en el original; tamaños según la regla del manual: título 129 (100 / 80 si es largo), título final y área 55
       const refLB = 732 / w1("Curso largo", 700), refLS = 324 / w1("Curso largo", 700);
-      this.K = { cBig: 129, cPill: 55, area: 55, lBig: 129, lSmall: Math.round(refLS) }; // título final: mismo ancho que en el original (≈61 px en Faible Black)
+      this.K = { lMaxW: 458 /* ancho útil a la izquierda: la curva blanca del fondo llega hasta x≈826 y el texto arranca en x=332 */, cBig: 129, cPill: 55, area: 55, lBig: 129, lSmall: Math.round(refLS) }; // título final: mismo ancho que en el original (≈61 px en Faible Black)
       m.font = "700 " + refLB + "px Raleway"; this.K.lBigBase = 583 + m.measureText("Curso largo").actualBoundingBoxAscent;
       m.font = "700 " + refLS + "px Raleway"; this.K.lSmallBase = 280 + m.measureText("Curso largo").actualBoundingBoxAscent;
       m.font = "700 " + this.K.cPill + "px Raleway"; this.K.cPillBase = 593 + m.measureText("Curso corto").actualBoundingBoxAscent / 2;
@@ -209,6 +210,31 @@ class Component extends DCLogic {
   rule(txt, maxW) { for (const z of [129, 100, 80]) if (this.fit(txt, z, 700, maxW) === z) return z; return 80; }
   fit(txt, size, wt, maxW) { const c = this.mc || (this.mc = document.createElement("canvas").getContext("2d")); c.font = wt + " " + size + "px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; const w = Array.from(txt).reduce((p, k) => p + c.measureText(k).width, 0); return w > maxW ? size * maxW / w : size; }
 
+  // ancho de una línea con la fuente del título
+  wid(txt, size, wt) { const c = this.mc || (this.mc = document.createElement("canvas").getContext("2d")); c.font = wt + " " + size + "px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; return Array.from(txt).reduce((p, k) => p + c.measureText(k).width, 0); }
+  // distribución del título.
+  // Curso corto: una línea con la regla 129 → 100 → 80; si ni a 80 entra, dos líneas parejas (100 → 80, y si hace falta se achica).
+  // Curso largo (fin = {max, size}): el título termina a la izquierda, donde sólo hay `max` px de lugar antes de la curva blanca del fondo;
+  //   se usa una línea si a tamaño final entra, si no dos líneas parejas, y si tampoco entra el tamaño final se achica. Las mismas líneas se usan en el centro.
+  layout(txt, maxW, fin) {
+    const w = txt.trim().split(/\s+/);
+    const split = () => { let best = null; for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(" "), b = w.slice(i).join(" "), m = Math.max(this.wid(a, 100, 700), this.wid(b, 100, 700)); if (!best || m < best.m) best = { a, b, m }; } return best && [best.a, best.b]; };
+    const widest = (ls, z) => Math.max(...ls.map(l => this.wid(l, z, 700)));
+    const ladder = (ls, zs) => { for (const z of zs) if (widest(ls, z) <= maxW + 0.5) return z; return Math.min(...ls.map(l => this.fit(l, 80, 700, maxW))); };
+    if (fin) {
+      const two = w.length > 1 && split();
+      const lines = widest([txt], fin.size) <= fin.max + 0.5 || !two ? [txt] : two;
+      return { lines, size: ladder(lines, [129, 100, 80]), fin: Math.min(fin.size, ...lines.map(l => this.fit(l, fin.size, 700, fin.max))) };
+    }
+    const one = this.rule(txt, maxW);
+    if (this.wid(txt, one, 700) <= maxW + 0.5) return { lines: [txt], size: one };
+    const two = w.length > 1 && split();
+    if (!two) return { lines: [txt], size: this.fit(txt, 80, 700, maxW) };
+    return { lines: two, size: ladder(two, [100, 80]) };
+  }
+  // interlineado del título (Faible Black): 1,15 × el cuerpo
+  lead(size) { return size * 1.15; }
+
   draw() {
     const cv = this.canvasRef.current, v = this.v; if (!cv || !v || !this.gl || !this.K) return;
     const gl = this.gl, pr = this.pr, on = this.state.area !== "Recursos Humanos", pal = this.palette();
@@ -219,50 +245,57 @@ class Component extends DCLogic {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     const c = cv.getContext("2d"), t = v.currentTime, K = this.K, cx = this.W / 2;
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(this.glc, 0, 0);
-    const T = this.tit(), A = this.atx(), n = Array.from(T).length, nA = Array.from(A).length;
+    const T = this.tit(), A = this.atx(), nA = Array.from(A).length;
     const cl = x => Math.max(0, Math.min(1, x)), sm = x => { x = cl(x); return x * x * (3 - 2 * x); };
     const aT = this.flick(t, 1.0), aA = this.flick(t, 5.95) * this.glitch(t);
-    const scT = this.pops(n, t, 2.1, 0.08, 2.1);
-    const maxW = this.W - 2 * 328;
+    const maxW = this.W - 2 * 328, LY = this.layout(T, maxW, this.state.tipo === "largo" ? { max: K.lMaxW, size: K.lSmall } : null), lines = LY.lines, L = lines.length, bigS = LY.size;
+    const n = lines.reduce((p, l) => p + Array.from(l).length, 0), scT = this.pops(n, t, 2.1, 0.08, 2.1);
+    const offs = lines.reduce((o, l, i) => (o.push(i ? o[i - 1] + Array.from(lines[i - 1]).length : 0), o), []);
+    const part = (sc, i) => sc ? sc.slice(offs[i], offs[i] + Array.from(lines[i]).length) : null;
+    // baseline de la línea i cuando el bloque de L líneas está centrado sobre la baseline simple b
+    const centered = (b, size, i) => b + (i - (L - 1) / 2) * this.lead(size);
 
     if (this.state.tipo === "corto") {
-      const dark = pal[0], bigS = this.rule(T, maxW);
-      if (t < 5.33) this.word(c, T, bigS, 700, cx, 625, "center", dark, aT, scT, aT === 1);
+      const dark = pal[0];
+      if (t < 5.33) lines.forEach((l, i) => this.word(c, l, bigS, 700, cx, centered(625, bigS, i), "center", dark, aT, part(scT, i), aT === 1));
       else if (t < 5.53) {
         // el título se aplasta hasta una línea
         const u = sm((t - 5.33) / 0.2), sx = 1 - 0.93 * u, sy = 1 - 0.95 * u, my = 597;
-        c.save(); c.translate(cx, my); c.scale(sx, sy); c.translate(-cx, -my); this.word(c, T, bigS, 700, cx, 625, "center", dark, 1, null, false); c.restore();
+        c.save(); c.translate(cx, my); c.scale(sx, sy); c.translate(-cx, -my);
+        lines.forEach((l, i) => this.word(c, l, bigS, 700, cx, centered(625, bigS, i), "center", dark, 1, null, false)); c.restore();
       } else {
-        // dentro de la píldora el título queda 40 % más chico que en el centro; la píldora acompaña la proporción
-        const pS = bigS * 0.6, pk = pS / 55, u = cl((t - 5.6) / 0.08);
+        // dentro de la píldora el título queda 40 % más chico que en el centro; la píldora acompaña la proporción y crece hacia arriba si hay 2 líneas
+        const pS = bigS * 0.6, pk = pS / 55, u = cl((t - 5.6) / 0.08), lh = this.lead(pS);
+        const tw = Math.max(...lines.map(l => this.wid(l, pS, 700))), pw = tw + 83 * pk, ph = 100 * pk + (L - 1) * lh, py = 643 - ph / 2; // el borde inferior queda donde estaba (643), sin pisar el área
         c.font = "700 " + pS + "px 'Faible Black', Raleway, sans-serif";
-        const tw = Array.from(T).reduce((p, k) => p + c.measureText(k).width, 0), pw = tw + 83 * pk, ph = 100 * pk, py = 643 - ph / 2; // el borde inferior queda donde estaba (643), sin pisar el área
-        const pBase = py + c.measureText(T).actualBoundingBoxAscent / 2;
+        const asc = c.measureText(lines[0]).actualBoundingBoxAscent;
         if (u <= 0) { c.fillStyle = dark; c.fillRect(cx - 25, py - 3, 50, 6); }
         else {
           const s = u < 1 ? 0.15 + 0.85 * u : 1;
           c.save(); c.translate(cx, py); c.scale(s, s); c.translate(-cx, -py);
-          c.fillStyle = dark; c.beginPath(); c.roundRect(cx - pw / 2, py - ph / 2, pw, ph, ph / 2); c.fill();
-          this.word(c, T, pS, 700, cx, pBase, "center", "#fff", 1, null, true);
+          c.fillStyle = dark; c.beginPath(); c.roundRect(cx - pw / 2, py - ph / 2, pw, ph, Math.min(ph / 2, 50 * pk)); c.fill();
+          lines.forEach((l, i) => this.word(c, l, pS, 700, cx, py + asc / 2 + (i - (L - 1) / 2) * lh, "center", "#fff", 1, null, true));
           c.restore();
         }
       }
       this.word(c, A, K.area, 400, cx, 706, "center", "#000", aA, null, false);
     } else {
-      const bigS = this.rule(T, maxW), smS = K.lSmall;
-      const state = p => {
-        const s = bigS + (smS - bigS) * p;
-        c.font = "700 " + s + "px 'Faible Black', Raleway, sans-serif";
-        const w = Array.from(T).reduce((q, k) => q + c.measureText(k).width, 0);
-        const xBig = cx, xSmall = 332 + (w * smS / s) / 2;
-        return { s, x: xBig + (xSmall - xBig) * p, b: K.lBigBase + (K.lSmallBase - K.lBigBase) * p };
+      const smS = LY.fin;
+      // línea i en el progreso p (0 = centro, 1 = lugar final a la izquierda); en el final, la última línea queda donde estaba la línea única y el bloque crece hacia arriba
+      const state = (p, i) => {
+        const s = bigS + (smS - bigS) * p, wBig = this.wid(lines[i], s, 700);
+        const xBig = cx, xSmall = 332 + (wBig * smS / s) / 2;
+        const bb = centered(K.lBigBase, bigS, i), sb = K.lSmallBase - (L - 1 - i) * this.lead(smS);
+        return { s, x: xBig + (xSmall - xBig) * p, b: bb + (sb - bb) * p };
       };
-      if (t < 5.33) this.word(c, T, bigS, 700, cx, K.lBigBase, "center", "#fff", aT, scT, aT === 1);
+      if (t < 5.33) lines.forEach((l, i) => this.word(c, l, bigS, 700, cx, centered(K.lBigBase, bigS, i), "center", "#fff", aT, part(scT, i), aT === 1));
       else {
         // pase al lugar final con desenfoque de movimiento (muestras hacia atrás en el tiempo)
         const P = tt => sm((tt - 5.33) / 0.39), p = P(t);
-        if (p < 1) for (let j = 4; j >= 1; j--) { const q = state(P(t - j * 0.012)); this.word(c, T, q.s, 700, q.x, q.b, "center", "#fff", 0.18, null, false); }
-        const q = state(p); this.word(c, T, q.s, 700, q.x, q.b, "center", "#fff", 1, null, true);
+        lines.forEach((l, i) => {
+          if (p < 1) for (let j = 4; j >= 1; j--) { const q = state(P(t - j * 0.012), i); this.word(c, l, q.s, 700, q.x, q.b, "center", "#fff", 0.18, null, false); }
+          const q = state(p, i); this.word(c, l, q.s, 700, q.x, q.b, "center", "#fff", 1, null, true);
+        });
       }
       const aS = K.area, scA = this.pops(nA, t, 7.2, 0.08, 2.0);
       this.word(c, A, aS, 400, 334, 386, "left", "#fff", aA, scA, aA === 1);
@@ -300,7 +333,8 @@ class Component extends DCLogic {
 
   renderVals() {
     const s = this.state, corto = s.tipo === "corto";
-    const big = this.K ? this.rule(this.tit(), this.W - 656) : 129, over = this.K ? this.fit(this.tit(), 80, 700, this.W - 656) < 80 : false;
+    const LY = this.K ? this.layout(this.tit(), this.W - 656, s.tipo === "largo" ? { max: this.K.lMaxW, size: this.K.lSmall } : null) : { lines: [""], size: 129 }, big = Math.round(LY.size), two = LY.lines.length > 1;
+    const over = this.K ? Math.min(...LY.lines.map(l => this.fit(l, big, 700, this.W - 656) / big)) < 1 || (!corto && LY.fin < 40) : false;
     return {
       heading: corto ? "Portada curso corto" : "Portada curso largo",
       backHref: "index.html#/e/" + (corto ? "portada-curso-corto" : "portada-curso-largo"),
@@ -312,8 +346,8 @@ class Component extends DCLogic {
       swatches: this.palette(),
       titulo: s.titulo, onTitulo: e => this.set({ titulo: e.target.value }),
       areaTxt: s.areaTxt, onAreaTxt: e => this.set({ areaTxt: e.target.value }),
-      note: (s.titulo ? "" : "Título vacío: se usa «" + this.tit() + "». ") + (s.areaTxt ? "" : "Texto de área vacío: se usa «" + this.atx() + "».") + " Título a " + big + " px" + (big < 129 ? " (achicado por largo)" : "") + "; título final y área a 55 px." + (over ? " A 80 px sigue pasando el margen: acortalo." : ""),
-      noteColor: over ? "#F2A3A3" : big < 129 ? "#F2C48D" : "#93A4B8",
+      note: (s.titulo ? "" : "Título vacío: se usa «" + this.tit() + "». ") + (s.areaTxt ? "" : "Texto de área vacío: se usa «" + this.atx() + "».") + " Título a " + big + " px" + (two ? " en 2 líneas (no entraba en una)" : big < 129 ? " (achicado por largo)" : "") + (!corto && LY.fin ? "; título final " + Math.round(LY.fin) + " px" + (LY.fin < 40 ? " (muy chico: acortalo)" : "") : "") + "; área a 55 px." + (over ? " Aun así pasa el margen: acortalo." : ""),
+      noteColor: over ? "#F2A3A3" : (two || big < 129) ? "#F2C48D" : "#93A4B8",
       canvasRef: this.canvasRef,
       onToggle: () => { const v = this.v; if (!v) return; v.paused ? v.play() : v.pause(); this.setState({ playing: !v.paused }); },
       playLabel: s.playing ? "Pausa" : "Reproducir",
