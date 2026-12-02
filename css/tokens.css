@@ -1,0 +1,81 @@
+/* ── Tema oscuro (por defecto) ───────────────────────────── */
+:root{
+  /* Paleta institucional (fija en ambos temas) */
+  --navy:#1E2D46;
+  --azul:#006EA0;
+  --celeste:#5FA8D3;
+
+  /* Superficies y texto — cambian con el tema */
+  --ink:#E7EEF6;
+  --muted:#93A4B8;
+  --line:#333C49;
+  --line-2:#2A323D;
+  --bg:#181D24;
+  --surface:#212932;
+  --surface-2:#1C232B;
+
+  /* Acento sobre fondo oscuro: el azul institucional pierde
+     contraste, se aclara al celeste para links y énfasis. */
+  --accent:#7FBCE2;
+  --accent-soft:rgba(95,168,211,.16);
+
+  /* Bloque "Importante" */
+  --alert:#F0A56A;
+  --alert-bg:rgba(240,165,106,.09);
+  --alert-line:rgba(240,165,106,.32);
+
+  /* Sidebar: navy institucional en los dos temas */
+  --side-bg:#16212F;
+  --side-fg:#DCE7F2;
+  --side-dim:#8FA6C0;
+  --side-line:rgba(255,255,255,.12);
+
+  --topbar-bg:rgba(24,29,36,.92);
+  --ph-bg:rgba(95,168,211,.06);
+
+  /* Tipografía. Reemplazar la primera familia por la fuente
+     institucional; el fallback cubre las máquinas sin instalar. */
+  --font-ui:"Coto Sans","Segoe UI",Tahoma,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"Cascadia Mono","Consolas","Courier New",monospace;
+
+  --fs-11:11px; --fs-12:12px; --fs-13:13px; --fs-14:14px;
+  --fs-16:16px; --fs-19:19px; --fs-24:24px; --fs-30:30px;
+
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:24px; --s-6:32px; --s-7:48px;
+
+  --r-sm:6px; --r-md:10px; --r-lg:14px; --r-pill:999px;
+
+  --shadow:0 1px 2px rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.22);
+  --shadow-hi:0 2px 4px rgba(0,0,0,.3), 0 10px 26px rgba(0,0,0,.3);
+
+  --sidebar-w:288px;
+  --topbar-h:52px;
+
+  --dots:radial-gradient(currentColor 1px, transparent 1.2px);
+}
+
+/* ── Tema claro ──────────────────────────────────────────── */
+[data-theme="light"]{
+  --ink:#16202E;
+  --muted:#5A6B80;
+  --line:#DCE4EC;
+  --line-2:#EDF2F7;
+  --bg:#F4F7FA;
+  --surface:#FFFFFF;
+  --surface-2:#F8FAFC;
+
+  --accent:#006EA0;
+  --accent-soft:rgba(0,110,160,.08);
+
+  --alert:#B4560F;
+  --alert-bg:#FDF6F0;
+  --alert-line:#EEDCC9;
+
+  --side-bg:#1E2D46;
+
+  --topbar-bg:rgba(255,255,255,.94);
+  --ph-bg:#F2F7FB;
+
+  --shadow:0 1px 2px rgba(30,45,70,.06), 0 6px 18px rgba(30,45,70,.06);
+  --shadow-hi:0 2px 4px rgba(30,45,70,.08), 0 10px 22px rgba(30,45,70,.09);
+}
