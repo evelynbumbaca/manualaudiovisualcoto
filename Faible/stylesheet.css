@@ -1,0 +1,144 @@
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-BlackItalic.eot');
+    src: local('Faible Black Italic'), local('Faible-BlackItalic'),
+        url('Faible-BlackItalic.eot?#iefix') format('embedded-opentype'),
+        url('Faible-BlackItalic.woff2') format('woff2'),
+        url('Faible-BlackItalic.woff') format('woff'),
+        url('Faible-BlackItalic.ttf') format('truetype');
+    font-weight: 900;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-BoldItalic.eot');
+    src: local('Faible Bold Italic'), local('Faible-BoldItalic'),
+        url('Faible-BoldItalic.eot?#iefix') format('embedded-opentype'),
+        url('Faible-BoldItalic.woff2') format('woff2'),
+        url('Faible-BoldItalic.woff') format('woff'),
+        url('Faible-BoldItalic.ttf') format('truetype');
+    font-weight: bold;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-Black.eot');
+    src: local('Faible Black'), local('Faible-Black'),
+        url('Faible-Black.eot?#iefix') format('embedded-opentype'),
+        url('Faible-Black.woff2') format('woff2'),
+        url('Faible-Black.woff') format('woff'),
+        url('Faible-Black.ttf') format('truetype');
+    font-weight: 900;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-Bold.eot');
+    src: local('Faible Bold'), local('Faible-Bold'),
+        url('Faible-Bold.eot?#iefix') format('embedded-opentype'),
+        url('Faible-Bold.woff2') format('woff2'),
+        url('Faible-Bold.woff') format('woff'),
+        url('Faible-Bold.ttf') format('truetype');
+    font-weight: bold;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-Regular.eot');
+    src: local('Faible Regular'), local('Faible-Regular'),
+        url('Faible-Regular.eot?#iefix') format('embedded-opentype'),
+        url('Faible-Regular.woff2') format('woff2'),
+        url('Faible-Regular.woff') format('woff'),
+        url('Faible-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-ThinItalic.eot');
+    src: local('Faible Thin Italic'), local('Faible-ThinItalic'),
+        url('Faible-ThinItalic.eot?#iefix') format('embedded-opentype'),
+        url('Faible-ThinItalic.woff2') format('woff2'),
+        url('Faible-ThinItalic.woff') format('woff'),
+        url('Faible-ThinItalic.ttf') format('truetype');
+    font-weight: 100;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-MediumItalic.eot');
+    src: local('Faible Medium Italic'), local('Faible-MediumItalic'),
+        url('Faible-MediumItalic.eot?#iefix') format('embedded-opentype'),
+        url('Faible-MediumItalic.woff2') format('woff2'),
+        url('Faible-MediumItalic.woff') format('woff'),
+        url('Faible-MediumItalic.ttf') format('truetype');
+    font-weight: 500;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-RegularItalic.eot');
+    src: local('Faible Regular Italic'), local('Faible-RegularItalic'),
+        url('Faible-RegularItalic.eot?#iefix') format('embedded-opentype'),
+        url('Faible-RegularItalic.woff2') format('woff2'),
+        url('Faible-RegularItalic.woff') format('woff'),
+        url('Faible-RegularItalic.ttf') format('truetype');
+    font-weight: normal;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-LightItalic.eot');
+    src: local('Faible Light Italic'), local('Faible-LightItalic'),
+        url('Faible-LightItalic.eot?#iefix') format('embedded-opentype'),
+        url('Faible-LightItalic.woff2') format('woff2'),
+        url('Faible-LightItalic.woff') format('woff'),
+        url('Faible-LightItalic.ttf') format('truetype');
+    font-weight: 300;
+    font-style: italic;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-Medium.eot');
+    src: local('Faible Medium'), local('Faible-Medium'),
+        url('Faible-Medium.eot?#iefix') format('embedded-opentype'),
+        url('Faible-Medium.woff2') format('woff2'),
+        url('Faible-Medium.woff') format('woff'),
+        url('Faible-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-Light.eot');
+    src: local('Faible Light'), local('Faible-Light'),
+        url('Faible-Light.eot?#iefix') format('embedded-opentype'),
+        url('Faible-Light.woff2') format('woff2'),
+        url('Faible-Light.woff') format('woff'),
+        url('Faible-Light.ttf') format('truetype');
+    font-weight: 300;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Faible';
+    src: url('Faible-Thin.eot');
+    src: local('Faible Thin'), local('Faible-Thin'),
+        url('Faible-Thin.eot?#iefix') format('embedded-opentype'),
+        url('Faible-Thin.woff2') format('woff2'),
+        url('Faible-Thin.woff') format('woff'),
+        url('Faible-Thin.ttf') format('truetype');
+    font-weight: 100;
+    font-style: normal;
+}
+
