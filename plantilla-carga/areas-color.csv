@@ -1,0 +1,46 @@
+﻿id;area;colores (ej: 1 o 1,3 o vacío);nota (ej: Blanco)
+portada-curso-corto;Contenedor del título;1;
+portada-curso-corto;Texto del título;;Blanco
+portada-curso-corto;Líneas gruesas de los costados;4;
+portada-curso-corto;Líneas finas de los costados;6;
+portada-curso-corto;Rueda de unidad;1,2,3,4,5,6;
+portada-curso-corto;Fondo de la pieza;;Blanco
+portada-curso-corto;Bajada y logos;;Negro institucional
+portada-curso-largo;;;
+portadas-unidad;;;
+portada-unidad-0;;;
+intro;Fondo de la pieza;3;
+intro;Texto del título;;Blanco
+intro;Líneas más oscuras de los costados;1;
+intro;Líneas más claras de los costados;6;
+outro;Fondo de la pieza;3;
+outro;Logo de Recursos Humanos;;Blanco
+outro;Líneas más oscuras (costado y línea inferior);1;
+outro;Líneas más claras (costado y arco);6;
+zocalo;Fondo del zócalo;3;
+zocalo;Zócalo blanco (detrás);;Blanco
+zocalo;Flecha punteada;5;
+zocalo;Círculo con borde oscuro y línea inferior;1;
+zocalo;Círculo chico y arco claro;6;
+cartel-animado;Forma color;3;
+cartel-animado;Flechas (curva y punteada);5;
+cartel-animado;Forma blanca, X, zigzag y círculo;;Blanco
+elementos;;;
+fondo-animado;Fondo;;Blanco
+fondo-animado;Líneas más oscuras y círculo;1;
+fondo-animado;Líneas más claras;6;
+fondo-animado;Flecha punteada;5;
+fondo-animado;Rueda de colores;1,2,3,4,5,6;
+transiciones;Transición 1 · Forma fluida vertical;3;
+transiciones;Borde de la forma;;Blanco
+pasos;Círculo número;1;
+pasos;Forma blanca y línea punteada que encierra;;Blanco
+punteo-caja;Rectángulo;4;
+punteo-caja;Círculo del número;1;
+punteo-caja;Rectángulo fondo y círculos chicos;;Blanco
+anotador;;;
+botones;;;
+contenedores;;;
+plantillas-texto;;;
+subtitulos;;;
+aprendizaje-rrhh;;;
