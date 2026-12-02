@@ -265,10 +265,11 @@ class Component extends DCLogic {
       spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, 0.3, 36);
     }
 
-    // aro de colores en su lugar nuevo: queda POR ENCIMA de las ruedas de título (que pasan por debajo)
-    { const w0 = this.WHEEL, R = 76;
-      c.save(); c.beginPath(); c.arc(w0.x + w0.dx, w0.y + w0.dy, R, 0, 7); c.clip();
-      c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, w0.x + w0.dx - R, w0.y + w0.dy - R, 2 * R, 2 * R); c.restore(); }
+    // aro de colores en su lugar nuevo: queda POR ENCIMA de las ruedas de título (que pasan por debajo).
+    // Se pega sólo el anillo (radio 36 a 71 en el render): el centro y el exterior quedan transparentes, como en After Effects, sin parche ni sombra.
+    { const w0 = this.WHEEL, R = 71.5, r0 = 35.5, nx = w0.x + w0.dx, ny = w0.y + w0.dy;
+      c.save(); c.beginPath(); c.arc(nx, ny, R, 0, 7); c.arc(nx, ny, r0, 0, 7); c.clip("evenodd");
+      c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, nx - R, ny - R, 2 * R, 2 * R); c.restore(); }
     // rueda de unidad
     const wr = this.WHEEL, we = ease(t / 0.5);
     if (we > 0 && !this.state.sin0) {
