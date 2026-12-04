@@ -262,7 +262,7 @@
     var exp = [
       ["Formato", e.exportar.formato], ["Resolución", e.exportar.resolucion],
       ["Destino", e.exportar.destino], ["Nombre del archivo", e.exportar.nombre]
-    ].map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
+    ].filter(function (r) { return r[1]; }).map(function (r) { return "<tr><th>" + r[0] + "</th><td>" + esc(r[1]) + "</td></tr>"; }).join("");
 
     return '<article class="ficha">' +
 
