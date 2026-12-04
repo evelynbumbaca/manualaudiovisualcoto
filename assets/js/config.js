@@ -10,7 +10,9 @@ window.CONFIG = {
   version: "Diciembre 2026",
   actualizado: "2026-12-04",
 
-  /* Carpeta raíz de todo el material en OneDrive */
+  /* Carpeta raíz de todo el material (ruta de OneDrive sincronizado en la compu) */
+  rutaRaiz: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual",
+  /* Link de OneDrive a la carpeta raíz (ya no se muestra en el manual) */
   driveRoot: "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR-ID-CARPETA-RAIZ",
 
   /* Un link por elemento. La clave es el id del elemento en data.js. */
