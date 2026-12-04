@@ -327,6 +327,7 @@ window.ELEMENTOS = [
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Elementos.mogrt",
     fijarPasos: true,
     quees: "Plantilla de gráficos animados con 9 elementos de señalización: Flecha, Flecha 2, Flecha con línea punteada, Línea punteada, Subrayar, Subrayar con línea punteada, Rectángulo con línea puntuada 1, Rectángulo con línea punteada 2 y Encerrar con línea punteada.",
+    breve: "9 elementos animados para señalar: flechas, subrayados, rectángulos y círculos.",
     cuando: "Para señalar, subrayar o encerrar algo en pantalla.",
     pasos: [
       { t: "Arrastrá el elemento al proyecto", d: "Abrí la carpeta Guía Audiovisual \\ Intro y elementos y arrastrá el archivo Elementos (marcado en rojo) hasta el panel Proyecto de tu archivo de Premiere.", img: "paso-elementos-01.png", nota: "Cada vez que necesites usarlo tenés que volver a arrastrarlo desde la carpeta hacia el proyecto." },
@@ -376,6 +377,7 @@ window.ELEMENTOS = [
     img: "img-transiciones.png",
     anim: "anim-transiciones.webp",
     quees: "Tres transiciones animadas para pasar de un bloque del video al siguiente: Transición 1, Transición 2 y Transición 3.",
+    breve: "Tres transiciones animadas para pasar de un bloque al siguiente.",
     cuando: "Entre bloques o cambios de tema dentro del video.",
     color: Object.assign({}, window.BASE.color, {
       paletaNombre: "Recursos Humanos",
@@ -451,6 +453,7 @@ window.ELEMENTOS = [
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Plantillas de texto",
     fijarPasos: true,
     quees: "Bloques de texto con jerarquía y animación ya definidas. Son 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono. En la vista previa se muestra solo una de las 4 (Texto con ícono).",
+    breve: "4 plantillas de texto animadas para elegir: Pasos, Texto centrado, Checklist y Texto con ícono.",
     cuando: "En títulos, subtítulos y citas dentro del video.",
     pasos: [
       { t: "Arrastrá las plantillas al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá las plantillas hasta el panel Proyecto de tu archivo de Premiere. Hay 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },

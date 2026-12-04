@@ -127,7 +127,7 @@
       '<span class="fname">' + esc(e.img) + "</span>" +
       '<span class="spec">Imagen o GIF del elemento</span></figcaption></figure>' +
       '<div class="card-body"><div class="card-top"><span class="pill pill--celeste">' + esc(tipoNombre(e.tipo)) + "</span></div>" +
-      "<h3>" + esc(e.nombre) + "</h3><p>" + esc(e.quees) + "</p>" +
+      "<h3>" + esc(e.nombre) + "</h3><p>" + esc(e.breve || e.quees) + "</p>" +
       '<div class="card-foot"><span class="mono">' + esc(e.app) + '</span><span class="go">Ver ficha <svg class="ico" aria-hidden="true"><use href="#i-right"></use></svg></span></div></div></a>';
   }
 
