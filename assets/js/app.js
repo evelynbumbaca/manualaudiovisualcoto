@@ -406,7 +406,7 @@
         '<h1 aria-label="Manual Audiovisual"><span class="hw" aria-hidden="true"><span style="--i:0">Manual</span></span> <span class="hw" aria-hidden="true"><span style="--i:1">Audiovisual</span></span></h1>' +
         '<p class="home-lead">Reúne los templates, presets y marcas que usa el equipo para producir el material audiovisual de los cursos. Cada elemento tiene su ficha con todo lo necesario para usarlo sin salir de la línea gráfica.</p>' +
         '<div class="home-actions"><a class="home-cta" href="#/panorama"><span>Ingresar al manual</span><span class="home-cta-ico"><svg class="ico" aria-hidden="true"><use href="#i-right"></use></svg></span></a></div>' +
-      '</div><div class="home-mosaic" aria-hidden="true"><span class="dotgrid home-dots"></span><span class="ring home-ring"></span><span class="home-orbit"></span>' + mosaic + "</div></div>" +
+      '</div><div class="home-mosaic" aria-hidden="true"><span class="dotgrid home-dots"></span><span class="home-orb home-orb--1"></span><span class="home-orb home-orb--2"></span><span class="home-orb home-orb--3"></span><span class="home-orb home-orb--4"></span>' + mosaic + "</div></div>" +
       '<div class="home-grid rv-group">' +
         '<div><h2 class="home-h rv">Qué contiene</h2><ul class="home-tipos">' + tipos + "</ul></div>" +
         '<div><h2 class="home-h rv">Cada ficha incluye</h2><ul class="home-ficha">' + ficha + "</ul>" +
