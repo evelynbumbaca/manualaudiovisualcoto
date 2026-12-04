@@ -464,7 +464,13 @@ window.ELEMENTOS = [
       { t: "Cambiá textos y colores", d: "Hacé doble clic sobre la plantilla en la línea de tiempo: se abre el panel Propiedades (marcado en rojo). Ahí cambiás los textos y los colores de la plantilla.", img: "paso-plantillas-03.png" },
       { t: "Guardá en la carpeta Export", d: "Lo que exportes con las plantillas va en la carpeta Export, dentro de la carpeta audiovisual del curso que estás creando (marcada en rojo), y no en la del área.", img: "paso-templates-export.png" }
     ],
-    exportar: Object.assign({}, window.BASE.exportar, { destino: "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export" }),
+    exportar: Object.assign({}, window.BASE.exportar, {
+      formato: "MP4 · H.264",
+      resolucion: "1920 × 1080 · velocidad de fotogramas del origen (ej.: 60 fps)",
+      destino: "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export",
+      nombre: "[nombre-de-la-secuencia].mp4",
+      extra: "Se exporta desde la pestaña Exportar de Premiere, con el ajuste preestablecido «Coincidir con origen: velocidad de bits adaptable» (VBR, 1 pase). Audio AAC 128 kbps, 44 kHz, estéreo."
+    }),
     importante: [
       { t: "Arrastrar la plantilla cada vez que se use", d: "Cada vez que necesites una plantilla, volvé a arrastrarla desde la carpeta hacia el proyecto de Premiere." }
     ] },
