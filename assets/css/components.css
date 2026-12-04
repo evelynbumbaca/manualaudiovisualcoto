@@ -210,7 +210,7 @@
 /* Pasos */
 .steps{list-style:none;display:flex;flex-direction:column;gap:var(--s-3)}
 .step{
-  display:grid;grid-template-columns:34px minmax(0,1fr) 320px;gap:var(--s-4);
+  display:grid;grid-template-columns:34px minmax(0,1fr) 420px;gap:var(--s-4);
   align-items:start;background:var(--surface);border:1px solid var(--line);
   border-radius:var(--r-lg);padding:var(--s-4);
 }
@@ -231,7 +231,14 @@
 /* Demo de video */
 .demo{position:relative;aspect-ratio:16/9;border-radius:var(--r-md);overflow:hidden;background:var(--ph-bg);border:1px dashed var(--celeste)}
 .demo--img{border-style:solid;border-color:var(--line)}
-.demo--img img{width:100%;height:100%;display:block;object-fit:cover;object-position:left top}
+.demo--img{background:#0E1218}
+.demo--img img{width:100%;height:100%;display:block;object-fit:contain;cursor:zoom-in}
+.demo--img::after{content:"Clic para agrandar";position:absolute;right:8px;bottom:8px;padding:3px 9px;border-radius:99px;background:rgba(14,18,24,.78);color:#E7EEF6;font-size:11px;pointer-events:none;opacity:0;transition:opacity .15s}
+.demo--img:hover::after{opacity:1}
+/* imagen a tamaño completo */
+.lightbox{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(6,9,13,.88);cursor:zoom-out}
+.lightbox img{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 20px 70px rgba(0,0,0,.6);background:#0E1218}
+.lightbox button{position:absolute;top:16px;right:20px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 .marg{display:flex;flex-direction:column;gap:var(--s-3)}
 .marg-img{aspect-ratio:2/1}
 .marg-img img{position:relative;z-index:1;object-fit:contain}
