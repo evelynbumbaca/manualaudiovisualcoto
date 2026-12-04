@@ -207,14 +207,13 @@ class Component extends DCLogic {
     });
     c.restore(); return tot;
   }
-  // bajada del curso largo: una línea de 40 px si entra en 470 px; si no, dos líneas equilibradas (y más chica si hace falta)
+  // bajada del curso largo: siempre 40 px; una línea si entra en 470 px, si no 2 (o 3) líneas equilibradas de hasta 490 px
   areaLines(txt) {
-    const W = 470, z = 40, w = txt.trim().split(/\s+/);
-    if (this.wid(txt, z, 400) <= W || w.length < 2) return { lines: [txt], size: z };
-    let best = null;
-    for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(" "), b = w.slice(i).join(" "), m = Math.max(this.wid(a, z, 400), this.wid(b, z, 400)); if (!best || m < best.m) best = { lines: [a, b], m }; }
-    const W2 = 490, size = best.m <= W2 ? z : Math.max(30, Math.floor(z * W2 / best.m)); // en dos líneas hay un poco más de ancho útil antes de la curva (a los ~24 s llega a x≈ 840 en la línea de la bajada)
-    return { lines: best.lines, size };
+    const z = 40, w = txt.trim().split(/\s+/), wf = q => this.wid(q, z, 400);
+    if (wf(txt) <= 470 || w.length < 2) return { lines: [txt], size: z };
+    let lines = this.balanced(w, 2, wf);
+    for (let n = 3; Math.max(...lines.map(wf)) > 490 && n <= Math.min(4, w.length); n++) lines = this.balanced(w, n, wf);
+    return { lines, size: z };
   }
   // regla de tamaños del título: 129 px; si no entra, 100 px; si tampoco, 80 px
   rule(txt, maxW) { for (const z of [129, 100, 80]) if (this.fit(txt, z, 700, maxW) === z) return z; return 80; }
@@ -226,21 +225,32 @@ class Component extends DCLogic {
   // Curso corto: una línea con la regla 129 → 100 → 80; si ni a 80 entra, dos líneas parejas (100 → 80, y si hace falta se achica).
   // Curso largo (fin = {max, size}): el título termina a la izquierda, donde sólo hay `max` px de lugar antes de la curva blanca del fondo;
   //   se usa una línea si a tamaño final entra, si no dos líneas parejas, y si tampoco entra el tamaño final se achica. Las mismas líneas se usan en el centro.
+  // reparte las palabras en n líneas de ancho lo más parejo posible (mide con la función wf)
+  balanced(w, n, wf) {
+    const go = (i, k) => {
+      if (k === 1) return { m: wf(w.slice(i).join(" ")), l: [w.slice(i).join(" ")] };
+      let best = null;
+      for (let j = i + 1; j <= w.length - (k - 1); j++) { const r = go(j, k - 1), a = w.slice(i, j).join(" "), m = Math.max(wf(a), r.m); if (!best || m < best.m) best = { m, l: [a, ...r.l] }; }
+      return best;
+    };
+    return go(0, n).l;
+  }
   layout(txt, maxW, fin) {
     const w = txt.trim().split(/\s+/);
-    const split = () => { let best = null; for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(" "), b = w.slice(i).join(" "), m = Math.max(this.wid(a, 100, 700), this.wid(b, 100, 700)); if (!best || m < best.m) best = { a, b, m }; } return best && [best.a, best.b]; };
     const widest = (ls, z) => Math.max(...ls.map(l => this.wid(l, z, 700)));
     const ladder = (ls, zs) => { for (const z of zs) if (widest(ls, z) <= maxW + 0.5) return z; return Math.min(...ls.map(l => this.fit(l, 80, 700, maxW))); };
     if (fin) {
-      const two = w.length > 1 && split();
-      const lines = widest([txt], fin.size) <= fin.max + 0.5 || !two ? [txt] : two;
+      // una línea si entra a tamaño final; si no, 2 y si hace falta 3 (nunca se achica mientras se pueda repartir en más líneas)
+      let lines = [txt];
+      for (let n = 2; widest(lines, fin.size) > fin.max + 0.5 && n <= Math.min(3, w.length); n++) lines = this.balanced(w, n, s => this.wid(s, fin.size, 700));
       return { lines, size: ladder(lines, [129, 100, 80]), fin: Math.min(fin.size, ...lines.map(l => this.fit(l, fin.size, 700, fin.max))) };
     }
     const one = this.rule(txt, maxW);
     if (this.wid(txt, one, 700) <= maxW + 0.5) return { lines: [txt], size: one };
-    const two = w.length > 1 && split();
-    if (!two) return { lines: [txt], size: this.fit(txt, 80, 700, maxW) };
-    return { lines: two, size: ladder(two, [100, 80]) };
+    let lines = [txt];
+    for (let n = 2; n <= Math.min(3, w.length); n++) { lines = this.balanced(w, n, s => this.wid(s, 100, 700)); if (widest(lines, 80) <= maxW + 0.5) break; }
+    if (lines.length === 1) return { lines, size: this.fit(txt, 80, 700, maxW) };
+    return { lines, size: ladder(lines, [100, 80]) };
   }
   // interlineado del título (Faible Black): 1,15 × el cuerpo
   lead(size) { return size * 1.15; }
@@ -295,7 +305,7 @@ class Component extends DCLogic {
       const state = (p, i) => {
         const s = bigS + (smS - bigS) * p, wBig = this.wid(lines[i], s, 700);
         const xBig = cx, xSmall = 332 + (wBig * smS / s) / 2;
-        const bb = centered(K.lBigBase, bigS, i), sb = K.lSmallBase - (L - 1 - i) * this.lead(smS);
+        const bb = centered(K.lBigBase, bigS, i), sb = K.lSmallBase + i * this.lead(smS);
         return { s, x: xBig + (xSmall - xBig) * p, b: bb + (sb - bb) * p };
       };
       if (t < 5.33) lines.forEach((l, i) => this.word(c, l, bigS, 700, cx, centered(K.lBigBase, bigS, i), "center", "#fff", aT, part(scT, i), aT === 1));
@@ -310,7 +320,7 @@ class Component extends DCLogic {
       // medido en el render de After Effects: el barrido va de 7.10 s a ~8.4 s (≈0.0625 s por letra) y cada letra tarda ~0.3 s en volver
       const AL = this.areaLines(A), aS = AL.size, nAll = AL.lines.reduce((p, l) => p + Array.from(l).length, 0), all = this.pops(nAll, t, 7.10, Math.min(0.0625, 1.3 / Math.max(nAll - 1, 1)), 2.3, 0.06, 0.13); // el barrido dura como mucho ~1.3 s, también con textos largos
       let ofs = 0;
-      AL.lines.forEach((l, i) => { const n = Array.from(l).length; this.word(c, l, aS, 400, 334, 351.5 + aS * 0.9 + i * aS * 1.15, "left", "#fff", aA, all.slice(ofs, ofs + n), aA === 1); ofs += n; });
+      AL.lines.forEach((l, i) => { const n = Array.from(l).length; this.word(c, l, aS, 400, 334, 351.5 + aS * 0.9 + (L - 1) * this.lead(smS) + i * aS * 1.15, "left", "#fff", aA, all.slice(ofs, ofs + n), aA === 1); ofs += n; });
     }
   }
 
