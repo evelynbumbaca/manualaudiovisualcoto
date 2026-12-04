@@ -603,6 +603,8 @@ window.ELEMENTOS = [
   };
   window.ELEMENTOS.forEach(function (e) {
     if (e.tipo !== "templates-videos") return;
+    /* Márgenes: sólo la Intro los muestra */
+    if (e.id !== "intro") e.margenes = Object.assign({}, e.margenes, { ocultar: true });
     var p = (e.pasos || window.BASE.pasos).slice();
     p[0] = PASO_COPIA;
     if (PASO_COLOR[e.id]) p[1] = PASO_COLOR[e.id];
