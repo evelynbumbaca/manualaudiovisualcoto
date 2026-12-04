@@ -457,8 +457,10 @@ window.ELEMENTOS = [
     pasos: [
       { t: "Arrastrá la plantilla al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá la plantilla que necesites (Checklist, Checklist largo, Pasos, Texto centrado o Texto con ícono) hasta el panel Proyecto de tu archivo de Premiere.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },
       { t: "Llevala a la línea de tiempo", d: "En Premiere abrí el panel Gráficos esenciales, en la pestaña Plantillas de gráficos (marcado en rojo). Arrastrá la plantilla a la línea de tiempo, sobre el lugar del video donde la necesitás.", img: "paso-plantillas-02.png" },
-      { t: "Cambiá textos y colores", d: "Hacé doble clic sobre la plantilla en la línea de tiempo: se abre el panel Propiedades (marcado en rojo). Ahí cambiás los textos y los colores de la plantilla.", img: "paso-plantillas-03.png" }
+      { t: "Cambiá textos y colores", d: "Hacé doble clic sobre la plantilla en la línea de tiempo: se abre el panel Propiedades (marcado en rojo). Ahí cambiás los textos y los colores de la plantilla.", img: "paso-plantillas-03.png" },
+      { t: "Guardá en la carpeta Export", d: "Lo que exportes con las plantillas va en la carpeta Export, dentro de la carpeta audiovisual del curso que estás creando (marcada en rojo), y no en la del área.", img: "paso-templates-export.png" }
     ],
+    exportar: Object.assign({}, window.BASE.exportar, { destino: "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export" }),
     importante: [
       { t: "Arrastrar la plantilla cada vez que se use", d: "Cada vez que necesites una plantilla, volvé a arrastrarla desde la carpeta hacia el proyecto de Premiere." }
     ] },
