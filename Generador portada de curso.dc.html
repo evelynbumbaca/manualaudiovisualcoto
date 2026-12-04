@@ -207,6 +207,14 @@ class Component extends DCLogic {
     });
     c.restore(); return tot;
   }
+  // bajada del curso corto: centrada, una línea si entra en 1100 px; si no 2 (o 3) líneas equilibradas, siempre a 55 px
+  areaLinesC(txt) {
+    const w = txt.trim().split(/\s+/), wf = q => this.wid(q, this.K.area, 400);
+    if (wf(txt) <= 1100 || w.length < 2) return [txt];
+    let lines = this.balanced(w, 2, wf);
+    for (let n = 3; Math.max(...lines.map(wf)) > 1100 && n <= Math.min(4, w.length); n++) lines = this.balanced(w, n, wf);
+    return lines;
+  }
   // bajada del curso largo: siempre 40 px; una línea si entra en 470 px, si no 2 (o 3) líneas equilibradas de hasta 490 px
   areaLines(txt) {
     const z = 40, w = txt.trim().split(/\s+/), wf = q => this.wid(q, z, 400);
@@ -243,6 +251,13 @@ class Component extends DCLogic {
       // una línea si entra a tamaño final; si no, 2 y si hace falta 3 (nunca se achica mientras se pueda repartir en más líneas)
       let lines = [txt];
       for (let n = 2; widest(lines, fin.size) > fin.max + 0.5 && n <= Math.min(3, w.length); n++) lines = this.balanced(w, n, s => this.wid(s, fin.size, 700));
+      // una sola palabra que no entra en ninguna línea: se corta por letras (hasta 3 líneas) en vez de achicar el título
+      if (w.length === 1 && widest(lines, fin.size) > fin.max + 0.5) {
+        const parts = []; let cur = "";
+        for (const ch of Array.from(txt)) { if (cur && this.wid(cur + ch, fin.size, 700) > fin.max) { parts.push(cur); cur = ch; } else cur += ch; }
+        if (cur) parts.push(cur);
+        if (parts.length <= 3) lines = parts;
+      }
       return { lines, size: ladder(lines, [129, 100, 80]), fin: Math.min(fin.size, ...lines.map(l => this.fit(l, fin.size, 700, fin.max))) };
     }
     const one = this.rule(txt, maxW);
@@ -298,7 +313,7 @@ class Component extends DCLogic {
           c.restore();
         }
       }
-      this.word(c, A, K.area, 400, cx, 706, "center", "#000", aA, null, false);
+      { const AC = this.areaLinesC(A); AC.forEach((l, i) => this.word(c, l, K.area, 400, cx, 706 + i * K.area * 1.15, "center", "#000", aA, null, false)); }
     } else {
       const smS = LY.fin;
       // línea i en el progreso p (0 = centro, 1 = lugar final a la izquierda); en el final, la última línea queda donde estaba la línea única y el bloque crece hacia arriba
