@@ -594,7 +594,8 @@ window.ELEMENTOS = [
   };
   var PASO_COLOR = {
     intro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Intro (marcada en rojo). Cambiá el texto del título y el color del fondo desde el efecto Bote de pintura de la capa del sólido (también marcado).", img: "paso-intro-02.png" },
-    outro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Outro con logo de Aprendizaje (marcada en rojo). Cambiá los colores desde el efecto Bote de pintura de la capa del sólido (también marcado).", img: "paso-outro-02.png" }
+    outro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Outro con logo de Aprendizaje (marcada en rojo). Cambiá los colores de las capas de líneas, círculo, óvalo y fondo (marcadas en la línea de tiempo).", img: "paso-outro-02.png" },
+    "fondo-animado": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Fondo animado (marcada en rojo). Cambiá los colores de las capas de círculos, óvalos, rueda de colores, textura y fondo (marcadas en la línea de tiempo).", img: "paso-fondo-02.png" }
   };
   window.ELEMENTOS.forEach(function (e) {
     if (e.tipo !== "templates-videos") return;
