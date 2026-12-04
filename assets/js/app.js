@@ -157,9 +157,9 @@
           '<button class="btn btn--sm" type="button" data-copy="' + esc(C.rutaFuentes) + '"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>Copiar ruta</button></div>' +
         "<div><h3>Carpeta de material</h3>" +
           '<p class="note">Todos los archivos fuente están en las carpetas sincronizadas de la compu. El manual no los contiene.</p>' +
+          '<p class="note"><span class="mono">' + esc(C.rutaRaiz) + "</span></p>" +
           '<div class="actions">' +
-          '<a class="btn" href="' + esc(C.driveRoot) + '" target="_blank" rel="noopener"><svg class="ico" aria-hidden="true"><use href="#i-folder"></use></svg>Abrir carpeta raíz</a>' +
-          '<button class="btn btn--sm" type="button" data-copy="' + esc(C.driveRoot) + '"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>Copiar link</button>' +
+          '<button class="btn btn--sm" type="button" data-copy="' + esc(C.rutaRaiz) + '"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>Copiar ruta</button>' +
           "</div></div></div></section>";
   }
 
