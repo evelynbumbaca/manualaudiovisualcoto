@@ -587,11 +587,6 @@ window.ELEMENTOS = [
     img: "paso-export-alfa.png",
     nota: "Como se ve en la captura: Formato QuickTime, Canales RGB + Alfa, Profundidad Millones de colores+ y Color Premultiplicado (con mate)."
   };
-  var PASO_EXPORTAR = {
-    t: "Exportá",
-    d: "Mandá la composición a la Cola de procesamiento (pestaña marcada en rojo) y exportala a la carpeta Export del apartado audiovisual del curso que estás creando (no la del área, que es más general).",
-    img: "paso-intro-03.png"
-  };
   var PASO_CARPETA = {
     t: "Guardá en la carpeta Export",
     d: "Todo lo que exportes va en la carpeta Export, dentro de la carpeta audiovisual del curso (marcada en rojo), y no en la del área.",
@@ -617,7 +612,7 @@ window.ELEMENTOS = [
       ex.nombre = "[curso]_[elemento]_v[nn].mov";
       ex.extra = "Se exporta en alfa (con transparencia, sin fondo) para poder montarlo sobre el video.";
     } else {
-      p[p.length - 1] = e.id === "fondo-animado" ? Object.assign({}, PASO_EXPORTAR, { d: "Exportá el fondo a la carpeta Export del apartado audiovisual del curso que estás creando (no la del área, que es más general).", img: "paso-03.png" }) : PASO_EXPORTAR;
+      p.pop(); /* Intro, Outro y Fondo animado: sin paso de exportar aparte, alcanza con el de la carpeta Export */
     }
     p.push(PASO_CARPETA);
     e.pasos = p;
