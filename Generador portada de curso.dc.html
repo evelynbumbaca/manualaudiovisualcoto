@@ -251,6 +251,13 @@ class Component extends DCLogic {
       // una línea si entra a tamaño final; si no, 2 y si hace falta 3 (nunca se achica mientras se pueda repartir en más líneas)
       let lines = [txt];
       for (let n = 2; widest(lines, fin.size) > fin.max + 0.5 && n <= Math.min(3, w.length); n++) lines = this.balanced(w, n, s => this.wid(s, fin.size, 700));
+      // una sola palabra que no entra en ninguna línea: se corta por letras (hasta 3 líneas) en vez de achicar el título
+      if (w.length === 1 && widest(lines, fin.size) > fin.max + 0.5) {
+        const parts = []; let cur = "";
+        for (const ch of Array.from(txt)) { if (cur && this.wid(cur + ch, fin.size, 700) > fin.max) { parts.push(cur); cur = ch; } else cur += ch; }
+        if (cur) parts.push(cur);
+        if (parts.length <= 3) lines = parts;
+      }
       return { lines, size: ladder(lines, [129, 100, 80]), fin: Math.min(fin.size, ...lines.map(l => this.fit(l, fin.size, 700, fin.max))) };
     }
     const one = this.rule(txt, maxW);
