@@ -574,6 +574,7 @@ window.ELEMENTOS = [
   var DESTINO = "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export";
   var SIN_DESTINO = ["elementos", "plantillas-texto"];
   var SIN_ALFA = ["intro", "outro", "fondo-animado"];
+  var TEXTO_COMUN = ["punteo-caja", "zocalo", "cartel-animado", "fondo-animado", "pasos"];
   /* Paso 1 común a todos los templates de video: viven en el mismo proyecto de After, «Intro y elementos» */
   var PASO_COPIA = {
     t: "Copiá y pegá",
@@ -598,7 +599,9 @@ window.ELEMENTOS = [
     "fondo-animado": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Fondo animado (marcada en rojo). Cambiá los colores de las capas de círculos, óvalos, rueda de colores, textura y fondo (marcadas en la línea de tiempo).", img: "paso-fondo-02.png" },
     zocalo: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Zócalo (marcada en rojo). Cambiá el color del zócalo en la capa «Zócalo color» (marcada en la línea de tiempo) y el texto desde la composición.", img: "paso-zocalo-02.png" },
     "cartel-animado": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Cartel animado (marcada en rojo). Cambiá el color del cartel en la capa «FORMA COLOR» (marcada en la línea de tiempo) y el texto desde la composición.", img: "paso-cartel-02.png" },
-    transiciones: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición de la transición, por ejemplo Transición 1 (marcada en rojo). Cambiá el color en las capas «FORMA FLUIDA VERTICAL» y en la «Capa de formas» (marcadas en la línea de tiempo).", img: "paso-transiciones-02.png" }
+    transiciones: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición de la transición, por ejemplo Transición 1 (marcada en rojo). Cambiá el color en las capas «FORMA FLUIDA VERTICAL» y en la «Capa de formas» (marcadas en la línea de tiempo).", img: "paso-transiciones-02.png" },
+    pasos: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Pasos (marcada en rojo). Todas las capas marcadas son editables: cambiá el color del círculo, de la línea punteada y de la forma blanca, y el número o título en el texto.", img: "paso-pasos-02.png" },
+    "punteo-caja": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Punteo caja (marcada en rojo). Todas las capas marcadas son editables: cambiá el número o título y la bajada en las capas de texto, y los colores en los círculos y rectángulos.", img: "paso-punteo-02.png" }
   };
   window.ELEMENTOS.forEach(function (e) {
     if (e.tipo !== "templates-videos") return;
@@ -607,6 +610,11 @@ window.ELEMENTOS = [
     var p = (e.pasos || window.BASE.pasos).slice();
     p[0] = PASO_COPIA;
     if (PASO_COLOR[e.id]) p[1] = PASO_COLOR[e.id];
+    /* Textos comunes de estos templates: número o título y bajada */
+    if (TEXTO_COMUN.indexOf(e.id) >= 0) e.texto = Object.assign({}, window.BASE.texto, { bloques: [
+      { campo: "Número o título", fuente: "Raleway Bold", px: "50" },
+      { campo: "Bajada o subtítulo", fuente: "Roboto Light", px: "35" }
+    ] });
     if (SIN_DESTINO.indexOf(e.id) >= 0) { e.pasos = p; return; }
     var ex = Object.assign({}, e.exportar || window.BASE.exportar);
     ex.destino = DESTINO;
