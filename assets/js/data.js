@@ -571,27 +571,56 @@ window.ELEMENTOS = [
    (todos menos Intro, Outro y Fondo animado) llevan el paso de
    export en alfa con su captura. */
 (function () {
-  var DESTINO = "Proyectos e-learning\\Area Correspondiente\\- Audiovisual\\Export";
+  var DESTINO = "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export";
   var SIN_DESTINO = ["elementos", "plantillas-texto"];
   var SIN_ALFA = ["intro", "outro", "fondo-animado"];
+  /* Paso 1 común a todos los templates de video: viven en el mismo proyecto de After, «Intro y elementos» */
+  var PASO_COPIA = {
+    t: "Copiá y pegá",
+    d: "Copiá el archivo «Intro y elementos» de la carpeta Guía Audiovisual \\ Intro y elementos (en OneDrive - Coto Centro Integral de Comercialización) y pegalo dentro de la carpeta audiovisual del curso que estás creando (no la del área).",
+    img: "paso-templates-01.png",
+    nota: "En la captura está marcado en rojo el archivo del proyecto. Los videos exportados después van en la carpeta Export de esa misma carpeta audiovisual."
+  };
   var PASO_ALFA = {
     t: "Exportá en alfa",
-    d: "Exportá el elemento en la carpeta audiovisual del curso que estás creando. Se exporta con transparencia (alfa), sin fondo: en el módulo de salida elegí formato QuickTime y canales RGB + Alfa.",
+    d: "Exportá el elemento a la carpeta Export del apartado audiovisual del curso que estás creando (no la del área, que es más general). Se exporta con transparencia (alfa), sin fondo: en el módulo de salida elegí formato QuickTime y canales RGB + Alfa.",
     img: "paso-export-alfa.png",
     nota: "Como se ve en la captura: Formato QuickTime, Canales RGB + Alfa, Profundidad Millones de colores+ y Color Premultiplicado (con mate)."
   };
+  var PASO_EXPORTAR = {
+    t: "Exportá",
+    d: "Mandá la composición a la Cola de procesamiento (pestaña marcada en rojo) y exportala a la carpeta Export del apartado audiovisual del curso que estás creando (no la del área, que es más general).",
+    img: "paso-intro-03.png"
+  };
+  var PASO_CARPETA = {
+    t: "Guardá en la carpeta Export",
+    d: "Todo lo que exportes va en la carpeta Export, dentro de la carpeta audiovisual del curso (marcada en rojo), y no en la del área.",
+    img: "paso-templates-export.png"
+  };
+  var PASO_COLOR = {
+    intro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Intro (marcada en rojo). Cambiá el texto del título y el color del fondo desde el efecto Bote de pintura de la capa del sólido (también marcado).", img: "paso-intro-02.png" },
+    outro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Outro con logo de Aprendizaje (marcada en rojo). Cambiá los colores desde el efecto Bote de pintura de la capa del sólido (también marcado).", img: "paso-outro-02.png" }
+  };
   window.ELEMENTOS.forEach(function (e) {
-    if (e.tipo !== "templates-videos" || SIN_DESTINO.indexOf(e.id) >= 0) return;
+    if (e.tipo !== "templates-videos") return;
+    /* Márgenes: sólo la Intro los muestra */
+    if (e.id !== "intro") e.margenes = Object.assign({}, e.margenes, { ocultar: true });
+    var p = (e.pasos || window.BASE.pasos).slice();
+    p[0] = PASO_COPIA;
+    if (PASO_COLOR[e.id]) p[1] = PASO_COLOR[e.id];
+    if (SIN_DESTINO.indexOf(e.id) >= 0) { e.pasos = p; return; }
     var ex = Object.assign({}, e.exportar || window.BASE.exportar);
     ex.destino = DESTINO;
     if (SIN_ALFA.indexOf(e.id) < 0) {
-      var p = (e.pasos || window.BASE.pasos).slice();
       p[p.length - 1] = PASO_ALFA;
-      e.pasos = p;
       ex.formato = "QuickTime · RGB + Alfa";
       ex.nombre = "[curso]_[elemento]_v[nn].mov";
       ex.extra = "Se exporta en alfa (con transparencia, sin fondo) para poder montarlo sobre el video.";
+    } else {
+      p[p.length - 1] = e.id === "fondo-animado" ? Object.assign({}, PASO_EXPORTAR, { d: "Exportá el fondo a la carpeta Export del apartado audiovisual del curso que estás creando (no la del área, que es más general).", img: "paso-03.png" }) : PASO_EXPORTAR;
     }
+    p.push(PASO_CARPETA);
+    e.pasos = p;
     e.exportar = ex;
   });
 })();
