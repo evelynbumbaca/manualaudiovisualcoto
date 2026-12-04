@@ -460,6 +460,7 @@ window.ELEMENTOS = [
     img: "img-subtitulos.png",
     zoom: { x: 50, y: 91, s: 2.2 },
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Estilo de subtítulo 1 - COTO.prtextstyle",
+    margenes: { ocultar: true },
     pasos: [
       { t: "Abrí Track Style", d: "Seleccioná un subtítulo de la pista y en el panel Propiedades, en Track Style, tocá el botón +.", img: "paso-subtitulos-01.png" },
       { t: "Importá el estilo", d: "Elegí Importar estilos, andá a la carpeta Guía Audiovisual, seleccioná Estilo de subtítulo 1 - COTO.prtextstyle y tocá Abrir.", img: "paso-subtitulos-02.png" },

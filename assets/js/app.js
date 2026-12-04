@@ -190,7 +190,7 @@
     var anchors = [
       ['donde', 'Dónde está'], ['uso', 'Cómo se usa'], ['color', 'Paleta'],
       ["texto", "Cambiar texto"], ["margenes", "Márgenes"], ["exportar", "Exportar"], ["importante", "Importante"]
-    ].map(function (a) { return '<button type="button" data-anchor="' + a[0] + '">' + a[1] + "</button>"; }).join("");
+    ].filter(function (a) { return !(a[0] === "margenes" && e.margenes && e.margenes.ocultar); }).map(function (a) { return '<button type="button" data-anchor="' + a[0] + '">' + a[1] + "</button>"; }).join("");
 
     var pasos = e.pasos.map(function (p, i) {
       return '<li class="step"><span class="step-n">' + (i + 1) + "</span>" +
@@ -308,6 +308,7 @@
       (function () {
         var m = e.margenes || {}, img = m.img || "margenes-" + e.id + ".png";
         function val(v) { return v ? esc(v) + " px" : "— px"; }
+        if (m.ocultar) return "";
         if (m.sin) return '<section class="sec" id="sec-margenes"><details class="coll" open><summary>Márgenes</summary><div class="coll-body">' +
           "<p class='muted' style='font-size:14px'>Este elemento no tiene márgenes.</p></div></details></section>";
         return '<section class="sec" id="sec-margenes"><details class="coll" open><summary>Márgenes</summary><div class="coll-body">' +
