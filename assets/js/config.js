@@ -29,8 +29,6 @@ window.CONFIG = {
     "pasos":                "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",
     "punteo-caja":          "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",
     "anotador":             "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",
-    "botones":              "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",
-    "contenedores":         "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",
     "plantillas-texto":     "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",
 
     "subtitulos":           "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR",

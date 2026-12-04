@@ -444,14 +444,6 @@ window.ELEMENTOS = [
       ]
     }) },
 
-  { id: "botones", nombre: "Botones", tipo: "templates-videos",
-    quees: "Set de botones para señalar acciones dentro de una pantalla.",
-    cuando: "En tutoriales de sistemas, sobre capturas o grabaciones de pantalla." },
-
-  { id: "contenedores", nombre: "Contenedores", tipo: "templates-videos",
-    quees: "Marcos y cajas para encuadrar capturas, fotos o video.",
-    cuando: "Cuando se muestra material que necesita marco institucional." },
-
   { id: "plantillas-texto", nombre: "Plantillas de texto", tipo: "templates-videos",
     app: "Premiere Pro",
     img: "img-plantillas-texto.png",
