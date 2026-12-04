@@ -248,17 +248,21 @@ class Component extends DCLogic {
       }
       c.setTransform(1, 0, 0, 1, 0, 0); c.restore();
     };
+    // Opacidad efectiva medida contra el render de After (trazo claro sobre el fondo): rueda 1 ≈ 50 % de capa, rueda 2 ≈ 60 % de capa
+    const A1 = 0.33, A2 = 0.31;
     // RUEDA 1 (de costado): centro 1080 px a la izquierda del título, 48 copias del mismo tamaño que el título.
     // La copia de las 3 en punto recorre exactamente el lugar del título; gira 0,513 rad/s y calza con él a 0,98 s y 2,0 s. Corte seco a 2,04 s.
     if (t < 2.04) {
       const R1 = 1080, N1 = 48, rot1 = 0.513 * (t - 0.98);
+      // entrada medida en el render: nada hasta 0,10 s, 41 % a 0,12, 51 % a 0,16, 55 % a 0,20 y completa a 0,24 s
+      const fk = [[0.10, 0], [0.12, 0.41], [0.16, 0.51], [0.20, 0.55], [0.24, 1]];
+      let fade = t >= 0.24 ? 1 : 0; for (let i = 1; i < fk.length; i++) if (t < fk[i][0] && t >= fk[i - 1][0]) fade = fk[i - 1][1] + (fk[i][1] - fk[i - 1][1]) * (t - fk[i - 1][0]) / (fk[i][0] - fk[i - 1][0]);
       if (t < 0.2) {
         const s = 0.1 + 0.9 * ease(t / 0.2), x0 = 420 + (cx - R1 - 420) * ease(t / 0.2);
-        for (let j = 0; j < 2; j++) spokes(x0, cy, R1 * s * (1 - 0.07 * j), tSize * s, rot1, 0.5 * (1 - j * 0.3), N1);
+        for (let j = 0; j < 2; j++) spokes(x0, cy, R1 * s * (1 - 0.07 * j), tSize * s, rot1, A1 * fade * (1 - j * 0.3), N1);
       } else {
-        // opacidad 50 %; con el destello del título (cuadros 28-29, 33-34…) sube
-        const f1 = Math.floor(t * 25 + 1e-4), flash = f1 >= 25 && f1 <= 45 && (f1 - 25) % 5 >= 3;
-        spokes(cx - R1, cy, R1, tSize, rot1, flash ? 1 : 0.5, N1);
+        // en After la rueda NO destella (el que destella es el título): opacidad fija
+        spokes(cx - R1, cy, R1, tSize, rot1, A1 * fade, N1);
       }
     }
     // RUEDA 2 (alrededor del título): 36 copias al 56 % del título, radio 385; crece con rebote y se asienta a 3,0 s; gira 0,28 rad/s
@@ -268,22 +272,29 @@ class Component extends DCLogic {
       let S = 1; if (u0 < K.length - 1) { const i = Math.floor(u0), f = u0 - i, p = j => K[Math.max(0, Math.min(K.length - 1, j))];
         const p0 = p(i - 1), p1 = p(i), p2 = p(i + 1), p3 = p(i + 2);
         S = Math.max(0, 0.5 * (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f)); }
-      spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, 0.6, 36);
+      spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, A2, 36);
     }
 
     // aro de colores en su lugar nuevo: queda POR ENCIMA de las ruedas de título (que pasan por debajo).
     // Se pega sólo el anillo (radio 38 a 69; el borde de 1 px del render se mezcla con el fondo oscuro de la pasada base y se ve como una línea oscura): el centro y el exterior quedan transparentes, como en After Effects, sin parche ni sombra.
-    { const w0 = this.WHEEL, R = 69.2, r0 = 38, nx = w0.x + w0.dx, ny = w0.y + w0.dy;
-      // sombra negra chica: el anillo (un poco más chico que el aro, así queda tapado) sólo aporta su halo
-      c.save(); c.shadowColor = "rgba(0,0,0,0.35)"; c.shadowBlur = 14; c.shadowOffsetX = 2; c.shadowOffsetY = 4; c.fillStyle = "#000";
-      c.beginPath(); c.arc(nx, ny, R - 1.5, 0, 7); c.arc(nx, ny, r0 + 1.5, 0, 7); c.fill("evenodd"); c.restore();
-      c.save(); c.beginPath(); c.arc(nx, ny, R, 0, 7); c.arc(nx, ny, r0, 0, 7); c.clip("evenodd");
-      c.drawImage(this.glc, w0.x - R, w0.y - R, 2 * R, 2 * R, nx - R, ny - R, 2 * R, 2 * R); c.restore(); }
+    // escala de la rueda de unidad (aro + texto) medida cada 0,04 s en el render base: crece desde cero, rebasa (≈112 %) a ~0,56 s y se asienta en 100 % a 0,8 s.
+    // El aro YA viene animado en el video base: acá sólo se usa esta escala para la sombra y para el texto "Unidad N", que giran con él.
+    const WS = [0, 0.045, 0.157, 0.30, 0.44, 0.57, 0.70, 0.80, 0.88, 0.96, 1.02, 1.06, 1.09, 1.11, 1.12, 1.12, 1.11, 1.09, 1.07, 1.03, 1.0];
+    const wu = t / 0.04, wi = Math.min(Math.floor(wu), WS.length - 2), kW = t >= 0.8 ? 1 : WS[wi] + (WS[wi + 1] - WS[wi]) * (wu - wi);
+    { const w0 = this.WHEEL, R = 69.2, r0 = 38, nx = w0.x + w0.dx, ny = w0.y + w0.dy, Rk = R * kW, rk = r0 * kW; // la ventana de pegado sigue al aro mientras crece: no deja pasar el fondo oscuro del video base
+      if (kW > 0.03) {
+        // sombra negra chica y pareja alrededor del aro (el render original tiene apenas un borde oscuro de 2 px): el anillo negro queda tapado por el aro, sólo se ve su halo
+        c.save(); c.shadowColor = "rgba(0,0,0,0.2)"; c.shadowBlur = 4 * kW; c.shadowOffsetX = 0; c.shadowOffsetY = 1 * kW; c.fillStyle = "#000";
+        c.beginPath(); c.rect(nx - 200, ny - 200, 400, 400); c.arc(nx, ny, rk, 0, 7); c.clip("evenodd"); // el hueco queda limpio: la sombra solo bordea por fuera
+         c.beginPath(); c.arc(nx, ny, (R - 1.5) * kW, 0, 7); c.fill(); c.restore();
+        c.save(); c.beginPath(); c.arc(nx, ny, Rk, 0, 7); c.arc(nx, ny, rk, 0, 7); c.clip("evenodd");
+        c.drawImage(this.glc, w0.x - Rk, w0.y - Rk, 2 * Rk, 2 * Rk, nx - Rk, ny - Rk, 2 * Rk, 2 * Rk); c.restore();
+      } }
     // rueda de unidad
-    const wr = this.WHEEL, we = ease(t / 0.5);
+    const wr = this.WHEEL, we = cl(kW * 2);
     if (we > 0 && !this.state.sin0) {
-      c.save(); c.globalAlpha = we; c.fillStyle = "#fff"; c.font = font(40, 700, "Roboto");
-      this.ringText(c, "Unidad " + this.state.unidad, wr.x + wr.dx, wr.y + wr.dy, wr.r * (0.85 + 0.15 * we), t * 0.35, 3);
+      c.save(); c.globalAlpha = we; c.fillStyle = "#fff"; c.font = font(40 * kW, 700, "Roboto");
+      this.ringText(c, "Unidad " + this.state.unidad, wr.x + wr.dx, wr.y + wr.dy, wr.r * kW, t * 0.35, 3);
       c.restore();
     }
 
