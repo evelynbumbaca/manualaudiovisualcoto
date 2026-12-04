@@ -454,9 +454,11 @@ window.ELEMENTOS = [
 
   { id: "plantillas-texto", nombre: "Plantillas de texto", tipo: "templates-videos",
     app: "Premiere Pro",
+    img: "img-plantillas-texto.png",
+    anim: "anim-plantillas-texto.mp4",
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Plantillas de texto",
     fijarPasos: true,
-    quees: "Bloques de texto con jerarquía y animación ya definidas. Son 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono.",
+    quees: "Bloques de texto con jerarquía y animación ya definidas. Son 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono. En la vista previa se muestra solo una de las 4 (Texto con ícono).",
     cuando: "En títulos, subtítulos y citas dentro del video.",
     pasos: [
       { t: "Arrastrá las plantillas al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá las plantillas hasta el panel Proyecto de tu archivo de Premiere. Hay 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },
