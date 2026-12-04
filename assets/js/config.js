@@ -7,8 +7,8 @@ window.CONFIG = {
 
   /* Se muestra en el pie del índice y en "Reglas y soporte".
      Si no querés versionar, poné sólo la fecha de actualización. */
-  version: "Ago 2026",
-  actualizado: "2026-08-14",
+  version: "Diciembre 2026",
+  actualizado: "2026-12-04",
 
   /* Carpeta raíz de todo el material en OneDrive */
   driveRoot: "https://REEMPLAZAR-LINK-ONEDRIVE/REEMPLAZAR-ID-CARPETA-RAIZ",
@@ -93,6 +93,7 @@ window.CONFIG = {
 
   /* Changelog del manual */
   changelog: [
+    { fecha: "2026-12-04", v: "Diciembre 2026", d: "Generadores de portadas e intro/outro con exportación en alta calidad, pasos con capturas ampliables y paletas de Recursos Humanos." },
     { fecha: "2026-08-14", v: "Ago 2026", d: "Primera versión navegable: panorama por categoría, fichas de los elementos, reglas y soporte." }
   ],
 

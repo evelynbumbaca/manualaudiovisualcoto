@@ -324,13 +324,17 @@ window.ELEMENTOS = [
     app: "Premiere Pro",
     img: "img-elementos.png",
     anim: "anim-elementos.mp4",
-    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Elementos.mogrt",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Elementos.mogrt",
+    fijarPasos: true,
     quees: "Plantilla de gráficos animados con 9 elementos de señalización: Flecha, Flecha 2, Flecha con línea punteada, Línea punteada, Subrayar, Subrayar con línea punteada, Rectángulo con línea puntuada 1, Rectángulo con línea punteada 2 y Encerrar con línea punteada.",
     cuando: "Para señalar, subrayar o encerrar algo en pantalla.",
     pasos: [
-      { t: "Instalá la plantilla", d: "En Premiere, abrí el panel Gráficos esenciales, pestaña Examinar, tocá Instalar plantilla de animación y elegí Elementos.mogrt desde la carpeta Guía Audiovisual." },
-      { t: "Llevala a la línea de tiempo", d: "Buscá Elementos en Gráficos esenciales y arrastralo a una pista de video por encima del material." },
-      { t: "Elegí el elemento y el color", d: "Con el clip seleccionado, en Editar elegí el elemento en Control del menú desplegable y el tono en Control de color. Ajustá posición y escala desde Controles de efectos." }
+      { t: "Arrastrá el elemento al proyecto", d: "Abrí la carpeta Guía Audiovisual \\ Intro y elementos y arrastrá el archivo Elementos (marcado en rojo) hasta el panel Proyecto de tu archivo de Premiere.", img: "paso-elementos-01.png", nota: "Cada vez que necesites usarlo tenés que volver a arrastrarlo desde la carpeta hacia el proyecto." },
+      { t: "Llevalo a la línea de tiempo", d: "En Premiere abrí el panel Gráficos esenciales, en la pestaña Plantillas de gráficos (marcado en rojo). Arrastrá Elementos a una pista de video, por encima del material que querés señalar.", img: "paso-elementos-02.png" },
+      { t: "Cambiá color, tamaño y posición", d: "Hacé doble clic sobre el elemento en la línea de tiempo: se abre el panel Propiedades. Ahí cambiás el color (Control de color), el tamaño (Escala) y la posición. Para elegir cuál usar, abrí el Control del menú desplegable: hay 9 elementos para usar como señalizadores.", img: "paso-elementos-03.png" }
+    ],
+    importante: [
+      { t: "Arrastrar el elemento cada vez que se use", d: "Cada vez que lo necesites, volvé a arrastrarlo desde la carpeta hacia el proyecto de Premiere." }
     ],
     color: Object.assign({}, window.BASE.color, {
       pasos: [
@@ -449,8 +453,29 @@ window.ELEMENTOS = [
     cuando: "Cuando se muestra material que necesita marco institucional." },
 
   { id: "plantillas-texto", nombre: "Plantillas de texto", tipo: "templates-videos",
-    quees: "Bloques de texto con jerarquía y animación ya definidas.",
-    cuando: "En títulos, subtítulos y citas dentro del video." },
+    app: "Premiere Pro",
+    img: "img-plantillas-texto.png",
+    anim: "anim-plantillas-texto.mp4",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Plantillas de texto",
+    fijarPasos: true,
+    quees: "Bloques de texto con jerarquía y animación ya definidas. Son 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono. En la vista previa se muestra solo una de las 4 (Texto con ícono).",
+    cuando: "En títulos, subtítulos y citas dentro del video.",
+    pasos: [
+      { t: "Arrastrá las plantillas al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá las plantillas hasta el panel Proyecto de tu archivo de Premiere. Hay 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },
+      { t: "Llevala a la línea de tiempo", d: "En Premiere abrí el panel Gráficos esenciales, en la pestaña Plantillas de gráficos (marcado en rojo). Arrastrá la plantilla a la línea de tiempo, sobre el lugar del video donde la necesitás.", img: "paso-plantillas-02.png" },
+      { t: "Cambiá textos y colores", d: "Hacé doble clic sobre la plantilla en la línea de tiempo: se abre el panel Propiedades (marcado en rojo). Ahí cambiás los textos y los colores de la plantilla.", img: "paso-plantillas-03.png" },
+      { t: "Guardá en la carpeta Export", d: "Lo que exportes con las plantillas va en la carpeta Export, dentro de la carpeta audiovisual del curso que estás creando (marcada en rojo), y no en la del área.", img: "paso-templates-export.png" }
+    ],
+    exportar: Object.assign({}, window.BASE.exportar, {
+      formato: "MP4 · H.264",
+      resolucion: "1920 × 1080 · velocidad de fotogramas del origen (ej.: 60 fps)",
+      destino: "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export",
+      nombre: "[nombre-de-la-secuencia].mp4",
+      extra: "Se exporta desde la pestaña Exportar de Premiere, con el ajuste preestablecido «Coincidir con origen: velocidad de bits adaptable» (VBR, 1 pase). Audio AAC 128 kbps, 44 kHz, estéreo."
+    }),
+    importante: [
+      { t: "Arrastrar la plantilla cada vez que se use", d: "Cada vez que necesites una plantilla, volvé a arrastrarla desde la carpeta hacia el proyecto de Premiere." }
+    ] },
 
   /* ── Presets y ajustes ────────────────────────────────── */
   { id: "subtitulos", nombre: "Subtítulos", tipo: "plantillas",
@@ -574,6 +599,7 @@ window.ELEMENTOS = [
   var DESTINO = "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export";
   var SIN_DESTINO = ["elementos", "plantillas-texto"];
   var SIN_ALFA = ["intro", "outro", "fondo-animado"];
+  var TEXTO_COMUN = ["punteo-caja", "zocalo", "cartel-animado", "fondo-animado", "pasos"];
   /* Paso 1 común a todos los templates de video: viven en el mismo proyecto de After, «Intro y elementos» */
   var PASO_COPIA = {
     t: "Copiá y pegá",
@@ -594,15 +620,29 @@ window.ELEMENTOS = [
   };
   var PASO_COLOR = {
     intro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Intro (marcada en rojo). Cambiá el texto del título y el color del fondo desde el efecto Bote de pintura de la capa del sólido (también marcado).", img: "paso-intro-02.png" },
-    outro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Outro con logo de Aprendizaje (marcada en rojo). Cambiá los colores desde el efecto Bote de pintura de la capa del sólido (también marcado).", img: "paso-outro-02.png" }
+    outro: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Outro con logo de Aprendizaje (marcada en rojo). Cambiá los colores de las capas de líneas, círculo, óvalo y fondo (marcadas en la línea de tiempo).", img: "paso-outro-02.png" },
+    "fondo-animado": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Fondo animado (marcada en rojo). Cambiá los colores de las capas de círculos, óvalos, rueda de colores, textura y fondo (marcadas en la línea de tiempo).", img: "paso-fondo-02.png" },
+    zocalo: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Zócalo (marcada en rojo). Cambiá el color del zócalo en la capa «Zócalo color» (marcada en la línea de tiempo) y el texto desde la composición.", img: "paso-zocalo-02.png" },
+    "cartel-animado": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Cartel animado (marcada en rojo). Cambiá el color del cartel en la capa «FORMA COLOR» (marcada en la línea de tiempo) y el texto desde la composición.", img: "paso-cartel-02.png" },
+    transiciones: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición de la transición, por ejemplo Transición 1 (marcada en rojo). Cambiá el color en las capas «FORMA FLUIDA VERTICAL» y en la «Capa de formas» (marcadas en la línea de tiempo).", img: "paso-transiciones-02.png" },
+    pasos: { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Pasos (marcada en rojo). Todas las capas marcadas son editables: cambiá el color del círculo, de la línea punteada y de la forma blanca, y el número o título en el texto.", img: "paso-pasos-02.png" },
+    "punteo-caja": { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Principal, abrí la composición Punteo caja (marcada en rojo). Todas las capas marcadas son editables: cambiá el número o título y la bajada en las capas de texto, y los colores en los círculos y rectángulos.", img: "paso-punteo-02.png" }
   };
   window.ELEMENTOS.forEach(function (e) {
     if (e.tipo !== "templates-videos") return;
     /* Márgenes: sólo la Intro los muestra */
     if (e.id !== "intro") e.margenes = Object.assign({}, e.margenes, { ocultar: true });
+    /* Carpeta de los templates de video en OneDrive */
+    if (!e.rutaDrive) e.rutaDrive = "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos";
+    if (e.fijarPasos) return; /* pasos propios (Premiere) */
     var p = (e.pasos || window.BASE.pasos).slice();
     p[0] = PASO_COPIA;
     if (PASO_COLOR[e.id]) p[1] = PASO_COLOR[e.id];
+    /* Textos comunes de estos templates: número o título y bajada */
+    if (TEXTO_COMUN.indexOf(e.id) >= 0) e.texto = Object.assign({}, window.BASE.texto, { bloques: [
+      { campo: "Número o título", fuente: "Raleway Bold", px: "50" },
+      { campo: "Bajada o subtítulo", fuente: "Roboto Light", px: "35" }
+    ] });
     if (SIN_DESTINO.indexOf(e.id) >= 0) { e.pasos = p; return; }
     var ex = Object.assign({}, e.exportar || window.BASE.exportar);
     ex.destino = DESTINO;
