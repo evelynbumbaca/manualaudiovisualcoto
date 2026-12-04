@@ -288,8 +288,7 @@
           '<button class="btn btn--primary btn--sm" type="button" data-copy="' + esc(ruta) + '"><svg class="ico" aria-hidden="true"><use href="#i-copy"></use></svg>Copiar ruta</button>' +
         "</div></div></section>" +
 
-      '<section class="sec" id="sec-uso"><div class="sec-head"><h2>Cómo se usa</h2><span class="rule"></span>' +
-        '<span class="hint">' + e.pasos.length + " pasos · cada uno con su imagen</span></div>" +
+      '<section class="sec" id="sec-uso"><div class="sec-head"><h2>Cómo se usa</h2><span class="rule"></span></div>' +
         '<ol class="steps">' + pasos + "</ol></section>" +
 
       '<section class="sec" id="sec-color"><details class="coll" open><summary>Paleta</summary><div class="coll-body">' +
