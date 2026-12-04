@@ -449,8 +449,19 @@ window.ELEMENTOS = [
     cuando: "Cuando se muestra material que necesita marco institucional." },
 
   { id: "plantillas-texto", nombre: "Plantillas de texto", tipo: "templates-videos",
+    app: "Premiere Pro",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Plantillas de texto",
+    fijarPasos: true,
     quees: "Bloques de texto con jerarquía y animación ya definidas.",
-    cuando: "En títulos, subtítulos y citas dentro del video." },
+    cuando: "En títulos, subtítulos y citas dentro del video.",
+    pasos: [
+      { t: "Arrastrá la plantilla al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá la plantilla que necesites (Checklist, Checklist largo, Pasos, Texto centrado o Texto con ícono) hasta el panel Proyecto de tu archivo de Premiere.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },
+      { t: "Llevala a la línea de tiempo", d: "En Premiere abrí el panel Gráficos esenciales, en la pestaña Plantillas de gráficos (marcado en rojo). Arrastrá la plantilla a la línea de tiempo, sobre el lugar del video donde la necesitás.", img: "paso-plantillas-02.png" },
+      { t: "Cambiá textos y colores", d: "Hacé doble clic sobre la plantilla en la línea de tiempo: se abre el panel Propiedades (marcado en rojo). Ahí cambiás los textos y los colores de la plantilla.", img: "paso-plantillas-03.png" }
+    ],
+    importante: [
+      { t: "Arrastrar la plantilla cada vez que se use", d: "Cada vez que necesites una plantilla, volvé a arrastrarla desde la carpeta hacia el proyecto de Premiere." }
+    ] },
 
   /* ── Presets y ajustes ────────────────────────────────── */
   { id: "subtitulos", nombre: "Subtítulos", tipo: "plantillas",
@@ -607,6 +618,9 @@ window.ELEMENTOS = [
     if (e.tipo !== "templates-videos") return;
     /* Márgenes: sólo la Intro los muestra */
     if (e.id !== "intro") e.margenes = Object.assign({}, e.margenes, { ocultar: true });
+    /* Carpeta de los templates de video en OneDrive */
+    if (!e.rutaDrive) e.rutaDrive = "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos";
+    if (e.fijarPasos) return; /* pasos propios (Premiere) */
     var p = (e.pasos || window.BASE.pasos).slice();
     p[0] = PASO_COPIA;
     if (PASO_COLOR[e.id]) p[1] = PASO_COLOR[e.id];
