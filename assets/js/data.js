@@ -324,13 +324,17 @@ window.ELEMENTOS = [
     app: "Premiere Pro",
     img: "img-elementos.png",
     anim: "anim-elementos.mp4",
-    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Elementos.mogrt",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Elementos.mogrt",
+    fijarPasos: true,
     quees: "Plantilla de gráficos animados con 9 elementos de señalización: Flecha, Flecha 2, Flecha con línea punteada, Línea punteada, Subrayar, Subrayar con línea punteada, Rectángulo con línea puntuada 1, Rectángulo con línea punteada 2 y Encerrar con línea punteada.",
     cuando: "Para señalar, subrayar o encerrar algo en pantalla.",
     pasos: [
-      { t: "Instalá la plantilla", d: "En Premiere, abrí el panel Gráficos esenciales, pestaña Examinar, tocá Instalar plantilla de animación y elegí Elementos.mogrt desde la carpeta Guía Audiovisual." },
-      { t: "Llevala a la línea de tiempo", d: "Buscá Elementos en Gráficos esenciales y arrastralo a una pista de video por encima del material." },
-      { t: "Elegí el elemento y el color", d: "Con el clip seleccionado, en Editar elegí el elemento en Control del menú desplegable y el tono en Control de color. Ajustá posición y escala desde Controles de efectos." }
+      { t: "Arrastrá el elemento al proyecto", d: "Abrí la carpeta Guía Audiovisual \\ Intro y elementos y arrastrá el archivo Elementos (marcado en rojo) hasta el panel Proyecto de tu archivo de Premiere.", img: "paso-elementos-01.png", nota: "Cada vez que necesites usarlo tenés que volver a arrastrarlo desde la carpeta hacia el proyecto." },
+      { t: "Llevalo a la línea de tiempo", d: "En Premiere abrí el panel Gráficos esenciales, en la pestaña Plantillas de gráficos (marcado en rojo). Arrastrá Elementos a una pista de video, por encima del material que querés señalar.", img: "paso-elementos-02.png" },
+      { t: "Cambiá color, tamaño y posición", d: "Hacé doble clic sobre el elemento en la línea de tiempo: se abre el panel Propiedades. Ahí cambiás el color (Control de color), el tamaño (Escala) y la posición. Para elegir cuál usar, abrí el Control del menú desplegable: hay 9 elementos para usar como señalizadores.", img: "paso-elementos-03.png" }
+    ],
+    importante: [
+      { t: "Arrastrar el elemento cada vez que se use", d: "Cada vez que lo necesites, volvé a arrastrarlo desde la carpeta hacia el proyecto de Premiere." }
     ],
     color: Object.assign({}, window.BASE.color, {
       pasos: [
@@ -452,10 +456,10 @@ window.ELEMENTOS = [
     app: "Premiere Pro",
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Intro y elementos\\Plantillas de texto",
     fijarPasos: true,
-    quees: "Bloques de texto con jerarquía y animación ya definidas.",
+    quees: "Bloques de texto con jerarquía y animación ya definidas. Son 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono.",
     cuando: "En títulos, subtítulos y citas dentro del video.",
     pasos: [
-      { t: "Arrastrá la plantilla al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá la plantilla que necesites (Checklist, Checklist largo, Pasos, Texto centrado o Texto con ícono) hasta el panel Proyecto de tu archivo de Premiere.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },
+      { t: "Arrastrá las plantillas al proyecto", d: "Abrí la carpeta Plantillas de texto (Guía Audiovisual \\ Intro y elementos \\ Plantillas de texto) y arrastrá las plantillas hasta el panel Proyecto de tu archivo de Premiere. Hay 4 plantillas para elegir según lo que necesites mostrar: Pasos, Texto centrado, Checklist y Texto con ícono.", img: "paso-plantillas-01.png", nota: "Cada vez que necesites usar una plantilla tenés que volver a arrastrarla desde la carpeta hacia el proyecto." },
       { t: "Llevala a la línea de tiempo", d: "En Premiere abrí el panel Gráficos esenciales, en la pestaña Plantillas de gráficos (marcado en rojo). Arrastrá la plantilla a la línea de tiempo, sobre el lugar del video donde la necesitás.", img: "paso-plantillas-02.png" },
       { t: "Cambiá textos y colores", d: "Hacé doble clic sobre la plantilla en la línea de tiempo: se abre el panel Propiedades (marcado en rojo). Ahí cambiás los textos y los colores de la plantilla.", img: "paso-plantillas-03.png" },
       { t: "Guardá en la carpeta Export", d: "Lo que exportes con las plantillas va en la carpeta Export, dentro de la carpeta audiovisual del curso que estás creando (marcada en rojo), y no en la del área.", img: "paso-templates-export.png" }
