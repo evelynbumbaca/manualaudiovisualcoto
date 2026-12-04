@@ -84,14 +84,14 @@ Los archivos de este paquete son **referencias de diseño hechas en HTML**: prot
 ## Assets
 - `assets/videos/*-base.mp4`: renders base (unidad, curso corto/largo, intro, outro, fondo animado).
 - `assets/fonts/Faible-Black.(woff2|woff|ttf)`: títulos de portadas. `basis33.ttf` (+ licencia) se entregó pero hoy no se usa.
-- Raleway (400/700/800) y Roboto 700 se cargan desde Google Fonts en los prototipos. **El sitio original prohíbe CDNs**: embeberlas en `assets/fonts/` en producción.
+- Raleway (400/700/800) y Roboto Bold están en `assets/fonts/` (con sus licencias). React, ReactDOM y Babel (que usa `support.js`) están en `assets/vendor/`, declarados en `window.__resources` de cada página. **Los generadores no hacen ningún pedido externo**: funcionan sin internet.
 - `assets/img/`: imágenes y animaciones de las fichas. `paso-01..03` son capturas genéricas que hay que reemplazar.
 
 ## Pendientes conocidos
 - Confirmar la paleta de los renders de intro/outro/fondo (¿Administración o RRHH?).
 - Probar visualmente las unidades 4–6 (fondos claros).
 - Exportación offline cuadro por cuadro (WebCodecs) para eliminar los tirones.
-- Confirmar la fuente de la rueda "Unidad N" (hoy Roboto Bold).
+- Confirmar la fuente de la rueda "Unidad N" (hoy Roboto Bold, local).
 - OneDrive (no Google Drive) para los links de `config.js`.
 
 ## Files
