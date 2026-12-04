@@ -12,6 +12,7 @@
 <script src="assets/js/paletas.js"></script>
 <style>
 @font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Medium.ttf") format("truetype");font-weight:500;font-style:normal;font-display:block}
 @font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
 @font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-ExtraBold.ttf") format("truetype");font-weight:800;font-style:normal;font-display:block}
 @font-face{font-family:"Faible Black";src:url("assets/fonts/Faible-Black.woff2") format("woff2"),url("assets/fonts/Faible-Black.woff") format("woff"),url("assets/fonts/Faible-Black.otf") format("opentype"),url("assets/fonts/Faible-Black.ttf") format("truetype");font-weight:100 900;font-display:block}
@@ -121,7 +122,7 @@ class Component extends DCLogic {
   async componentDidMount() {
     try {
       this.initGL();
-      try { await document.fonts.load('900 60px "Faible Black"').catch(() => {}); await document.fonts.load('700 60px Raleway'); await document.fonts.load('400 60px Raleway'); } catch (e) {}
+      try { await document.fonts.load('900 60px "Faible Black"').catch(() => {}); await document.fonts.load('700 60px Raleway'); await document.fonts.load('400 60px Raleway'); await document.fonts.load('500 60px Raleway'); } catch (e) {}
       // calibración: anchos medidos en el original (2520 px) → tamaño de fuente exacto
       const m = document.createElement("canvas").getContext("2d");
       const w1 = (s, wt) => { m.font = wt + " 100px " + (+wt >= 700 ? "'Faible Black', Raleway" : "Raleway") + ", sans-serif"; return Array.from(s).reduce((p, ch) => p + m.measureText(ch).width, 0) / 100; };
@@ -178,8 +179,8 @@ class Component extends DCLogic {
   // titileo del texto de área a los 9 s (medido)
   glitch(t) { const G = [[9.0, .4], [9.07, .4], [9.13, 1], [9.2, .6], [9.27, .75], [9.33, 1], [9.4, .85], [9.47, .9], [9.53, 1], [9.6, .95], [9.67, 1]]; let a = 1; for (const [k, v] of G) if (t >= k) a = v; return t < 9 || t > 9.73 ? 1 : a; }
   // cada letra pega en un golpe del sonido: subida rápida (30 ms) y bajada (70 ms); un golpe cada 80 ms
-  popAt(t, tc, peak) { const d = t - tc, s = d < 0 ? 0.03 : 0.07; return 1 + (peak - 1) * Math.exp(-(d / s) * (d / s)); }
-  pops(n, t, t0, step, peak) { return Array.from({ length: n }, (_, i) => this.popAt(t, t0 + i * step, peak)); }
+  popAt(t, tc, peak, sb = 0.03, sa = 0.07) { const d = t - tc, s = d < 0 ? sb : sa; return 1 + (peak - 1) * Math.exp(-(d / s) * (d / s)); }
+  pops(n, t, t0, step, peak, sb, sa) { return Array.from({ length: n }, (_, i) => this.popAt(t, t0 + i * step, peak, sb, sa)); }
   glyph(ch, size, wt, color, glow) {
     const key = ch + "|" + size.toFixed(1) + "|" + wt + "|" + color + "|" + (glow ? 1 : 0), Z = 2.2;
     this.gc = this.gc || new Map(); let g = this.gc.get(key); if (g) return g;
@@ -298,8 +299,9 @@ class Component extends DCLogic {
           const q = state(p, i); this.word(c, l, q.s, 700, q.x, q.b, "center", "#fff", 1, null, true);
         });
       }
-      const aS = K.area, scA = this.pops(nA, t, 7.2, 0.08, 2.0);
-      this.word(c, A, aS, 400, 334, 386, "left", "#fff", aA, scA, aA === 1);
+      // medido en el render de After Effects: el barrido va de 7.10 s a ~8.4 s (≈0.0625 s por letra) y cada letra tarda ~0.3 s en volver
+      const aS = 40, scA = this.pops(nA, t, 7.10, 0.0625, 2.3, 0.06, 0.13);
+      this.word(c, A, aS, 500, 334, 388, "left", "#fff", aA, scA, aA === 1);
     }
   }
 
