@@ -10,6 +10,8 @@
 <x-dc>
 <helmet>
 <script src="assets/js/paletas.js"></script>
+<script src="assets/vendor/mp4-muxer.js"></script>
+<script src="assets/js/export-video.js"></script>
 <style>
 @font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
 @font-face{font-family:"Raleway";src:url("assets/fonts/Raleway-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:block}
@@ -58,8 +60,8 @@ a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
         <button type="button" onClick="{{ onExport }}" disabled="{{ exportDisabled }}" style="display:flex;width:100%;box-sizing:border-box;justify-content:center;align-items:center;gap:12px;padding:8px 22px 8px 8px;border-radius:999px;border:none;background:#fff;color:#0E1620;font:inherit;font-size:16px;font-weight:800;letter-spacing:.01em;cursor:pointer;box-shadow:0 0 0 1px rgba(95,168,211,.3),0 0 12px 0 rgba(95,168,211,.4),0 0 28px 2px rgba(95,168,211,.14);transition:transform .2s,box-shadow .2s" style-hover="transform:translateY(-1px);box-shadow:0 0 0 1px rgba(95,168,211,.5),0 0 16px 1px rgba(95,168,211,.5),0 0 36px 4px rgba(95,168,211,.2)" style-active="transform:scale(.98)"><span style="display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0E1620;color:#fff;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg></span><span>{{ exportLabel }}</span></button>
       </div>
     </aside>
-    <section style="flex:999 1 460px;display:flex;flex-direction:column;gap:12px;min-width:0">
-      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #333C49;background:#0E1218;aspect-ratio:2/1;width:min(100%,calc((100vh - 305px)*2/1))">
+    <section style="flex:999 1 460px;display:flex;flex-direction:column;gap:12px;min-width:0;max-width:calc((100vh - 305px)*2/1)">
+      <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid #333C49;background:#0E1218;aspect-ratio:2/1;width:100%;box-sizing:border-box">
         <canvas ref="{{ canvasRef }}" width="2520" height="1260" style="display:block;width:100%;height:100%"></canvas>
       </div>
       <div style="display:flex;align-items:center;gap:14px">
@@ -71,7 +73,7 @@ a{color:#7FBCE2;text-decoration:none}a:hover{color:#E7EEF6}
       <div style="display:flex;flex-direction:column;gap:6px;padding:16px 18px;border-radius:12px;background:#1C232B;border:1px solid #2A323D;font-size:13px;color:#93A4B8;line-height:1.55">
         <strong style="color:#E7EEF6;font-size:13px">Límites del prototipo</strong>
         <span>El fondo es el render sin textos (2520 × 1260, con logos y música). Los textos se dibujan encima con los tiempos medidos del original: parpadeo de entrada, letras que se agrandan y pase a su lugar final.</span>
-        <span>Funciona en Chrome o Edge. La exportación se graba en tiempo real (26 s): no cambies de pestaña.</span>
+        <span>Funciona en Chrome o Edge. El video se genera cuadro a cuadro en alta calidad y puede tardar un poco: no cambies de pestaña.</span>
       </div>
     </section>
   </main>
@@ -341,9 +343,31 @@ class Component extends DCLogic {
 
   async exportVideo() {
     const cv = this.canvasRef.current, v = this.v;
+    this.setState({ exporting: true, progress: 0, status: "Generando… no cambies de pestaña." });
+    let res = null;
+    try {
+      if (await CotoExport.supported(cv.width, cv.height)) {
+        
+        res = { ext: "mp4", blob: await CotoExport.run({ canvas: cv, video: v, srcUrl: this.blobUrl, draw: () => this.draw(), onProgress: p => this.setState({ progress: Math.round(p * 100) }) }) };
+        v.muted = !this.state.sound; v.loop = true; v.currentTime = 0; v.play().catch(() => {});
+      }
+    } catch (e) { console.warn("Exportación cuadro a cuadro falló, se usa la grabación en tiempo real:", e); v.muted = !this.state.sound; res = null; }
+    if (!res) res = await this.exportRealtime();
+    if (!res) { this.setState({ exporting: false }); return; }
+    const ext = res.ext, url = URL.createObjectURL(res.blob);
+    const link = document.createElement("a"); link.href = url;
+    link.download = "portada-" + this.slug(this.tit()) + "." + ext; link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    this.setState({ exporting: false, playing: true, status: ext === "webm" ? "Este navegador no graba MP4; Premiere puede necesitar convertirlo." : "" });
+    CotoUI.listo("¡Video descargado!\nSe guardó " + link.download);
+  }
+
+  // plan B (Firefox / Safari): graba la pantalla en tiempo real; sale peor que la exportación cuadro a cuadro
+  async exportRealtime() {
+    const cv = this.canvasRef.current, v = this.v;
     const types = ["video/mp4;codecs=avc1.640033,mp4a.40.2", "video/mp4;codecs=avc1.640033", "video/mp4", "video/webm;codecs=vp9,opus", "video/webm"];
     const mime = types.find(t => window.MediaRecorder && MediaRecorder.isTypeSupported(t));
-    if (!mime) { this.setState({ status: "Este navegador no puede grabar video." }); return; }
+    if (!mime) { this.setState({ status: "Este navegador no puede grabar video." }); return null; }
     this.setState({ exporting: true, status: "Generando… no cambies de pestaña." });
     v.pause(); v.loop = false; v.currentTime = 0; await new Promise(r => v.addEventListener("seeked", r, { once: true }));
     const stream = cv.captureStream(30);
@@ -357,12 +381,7 @@ class Component extends DCLogic {
     await new Promise(r => v.addEventListener("ended", r, { once: true }));
     rec.stop(); await done; clearInterval(prog);
     v.muted = !this.state.sound; v.loop = true; v.currentTime = 0; v.play().catch(() => {});
-    const ext = mime.indexOf("mp4") >= 0 ? "mp4" : "webm";
-    const url = URL.createObjectURL(new Blob(chunks, { type: mime.split(";")[0] }));
-    const link = document.createElement("a"); link.href = url;
-    link.download = "portada-" + this.slug(this.tit()) + "." + ext; link.click();
-    setTimeout(() => URL.revokeObjectURL(url), 5000);
-    this.setState({ exporting: false, playing: true, status: "Listo: " + ext.toUpperCase() + " descargado." + (ext === "webm" ? " Este navegador no graba MP4; Premiere puede necesitar convertirlo." : "") });
+    return { blob: new Blob(chunks, { type: mime.split(";")[0] }), ext: mime.indexOf("mp4") >= 0 ? "mp4" : "webm" };
   }
 
   slug(s) { return s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "curso"; }
