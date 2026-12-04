@@ -475,6 +475,10 @@ window.ELEMENTOS = [
 
   /* ── Marcas animadas ──────────────────────────────────── */
   { id: "logo-rrhh", nombre: "Logo Recursos Humanos", tipo: "marcas",
+    /* mismo rojo que el fondo del video, para que la caja no se distinga del video */
+    fondo: "#D62131",
+    margenes: { ocultar: true },
+    exportar: Object.assign({}, window.BASE.exportar, { destino: "", nombre: "" }),
     app: "After Effects",
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Logos animados\\Animación de logo RRHH",
     quees: "Firma animada de la Dirección de Recursos Humanos.",
@@ -515,6 +519,10 @@ window.ELEMENTOS = [
     }
   },
   { id: "aprendizaje-rrhh", nombre: "Logo Recursos Humanos Aprendizaje", tipo: "marcas",
+    /* mismo rojo que el fondo del video, para que la caja no se distinga del video */
+    fondo: "#D62131",
+    margenes: { ocultar: true },
+    exportar: Object.assign({}, window.BASE.exportar, { destino: "", nombre: "" }),
     app: "After Effects",
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Logos animados\\Animación de logo Aprendizaje RRHH",
     quees: "Firma animada de la Dirección de Recursos Humanos, sector Aprendizaje.",

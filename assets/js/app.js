@@ -111,10 +111,11 @@
 
   /* Zoom hacia un punto: centra el punto en el cuadro sin salirse de los bordes de la imagen */
   function zoomAttr(e) {
-    if (!e.zoom) return "";
+    var bg = e.fondo ? "background:" + e.fondo + ";" : "";
+    if (!e.zoom) return bg ? ' style="' + esc(bg) + '"' : "";
     var z = e.zoom, k = z.s;
     var c = function (p) { return Math.max((1 - k) * 100, Math.min(0, 50 - p * k)).toFixed(2) + "%"; };
-    return ' style="--ztx:' + c(z.x) + ';--zty:' + c(z.y) + ';--zs:' + k + '"';
+    return ' style="' + esc(bg) + '--ztx:' + c(z.x) + ';--zty:' + c(z.y) + ';--zs:' + k + '"';
   }
 
   function cardHtml(e) {
@@ -322,7 +323,7 @@
       })() +
 
       '<section class="sec" id="sec-exportar"><details class="coll" open><summary>Exportar</summary><div class="coll-body">' +
-        '<table class="ref"><tbody>' + exp + "</tbody></table>" +
+        (exp ? '<table class="ref"><tbody>' + exp + "</tbody></table>" : "") +
         (e.exportar.extra ? '<p class="muted" style="font-size:13px">' + esc(e.exportar.extra) + "</p>" : "") +
       "</div></details></section>" +
 
