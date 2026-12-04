@@ -300,6 +300,7 @@
           return '<div class="panel tipo-card"><p class="subhead">' + esc(b.campo) + '</p><dl>' +
             '<div><dt>Tipografía</dt><dd' + (b.fuente ? "" : ' class="blank"') + '>' + esc(b.fuente || "—") + "</dd></div>" +
             (b.nota ? '<div><dt>Uso</dt><dd>' + esc(b.nota) + "</dd></div>" : '<div><dt>Tamaño</dt><dd class="mono' + (b.px ? "" : " blank") + '">' + esc(b.px ? b.px + " px" : "— px") + "</dd></div>") +
+            (b.aclaracion ? '<div><dt>Nota</dt><dd>' + esc(b.aclaracion) + "</dd></div>" : "") +
             (b.alt && b.alt.length ? '<div><dt>' + esc(b.altNota || "Alternativas") + '</dt><dd class="mono">' + b.alt.map(function (v) { return esc(v) + " px"; }).join(" · ") + "</dd></div>" : "") +
             "</dl></div>";
         }).join("") + "</div>" : pasosLista(e.texto.pasos)) + "</div></details></section>" +
@@ -307,6 +308,8 @@
       (function () {
         var m = e.margenes || {}, img = m.img || "margenes-" + e.id + ".png";
         function val(v) { return v ? esc(v) + " px" : "— px"; }
+        if (m.sin) return '<section class="sec" id="sec-margenes"><details class="coll" open><summary>Márgenes</summary><div class="coll-body">' +
+          "<p class='muted' style='font-size:14px'>Este elemento no tiene márgenes.</p></div></details></section>";
         return '<section class="sec" id="sec-margenes"><details class="coll" open><summary>Márgenes</summary><div class="coll-body">' +
           '<div class="marg">' + (m.subtitulo ? '<div class="subhead" style="margin-bottom:0">' + esc(m.subtitulo) + "</div>" : "") +
             '<figure class="demo demo--img marg-img"><img src="' + esc(C.paths.img + img) + '" alt="" onerror="this.remove()">' +

@@ -415,8 +415,30 @@ window.ELEMENTOS = [
     }) },
 
   { id: "anotador", nombre: "Anotador", tipo: "templates-videos",
+    img: "img-anotador.png",
+    /* El video se muestra sobre violeta, pero la pieza real se exporta sin fondo (alfa) */
+    anim: "anim-anotador.mp4",
+    rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Portadas",
     quees: "Pieza tipo bloc de notas para ideas a retener.",
-    cuando: "En síntesis, recordatorios o conclusiones de un bloque." },
+    cuando: "En síntesis, recordatorios o conclusiones de un bloque.",
+    pasos: [
+      window.BASE.pasos[0],
+      { t: "Cambiá colores y textos", d: "En el panel Proyecto, dentro de la carpeta Otros elementos, abrí la composición Anotador (marcada en la captura). Cambiá el título y los puntos de la lista en las capas de texto, y los colores con la paleta del área.", img: "paso-anotador-02.png", nota: "El fondo violeta de la vista previa es sólo de muestra: la pieza real no tiene fondo." },
+      window.BASE.pasos[2]
+    ],
+    color: Object.assign({}, window.BASE.color, { areas: [] }),
+    margenes: { sin: true },
+    importante: [
+      window.BASE.importante[0],
+      window.BASE.importante[1],
+      { t: "Exportar con alfa", d: "Canales RGB + Alfa. Si no, la pieza sale con fondo negro y no se puede superponer al video." }
+    ],
+    texto: Object.assign({}, window.BASE.texto, {
+      bloques: [
+        { campo: "Título", fuente: "Roboto Bold", px: "32", aclaracion: "Puede variar según las necesidades del contenido." },
+        { campo: "Texto", fuente: "Roboto Regular", px: "26" }
+      ]
+    }) },
 
   { id: "botones", nombre: "Botones", tipo: "templates-videos",
     quees: "Set de botones para señalar acciones dentro de una pantalla.",
@@ -531,3 +553,35 @@ window.ELEMENTOS = [
     }
   }
 ];
+
+/* ── Exportación de los templates de video ───────────────────
+   Destino común a todos los templates de video (salvo Elementos y
+   Plantillas de texto). Los que se exportan con transparencia
+   (todos menos Intro, Outro y Fondo animado) llevan el paso de
+   export en alfa con su captura. */
+(function () {
+  var DESTINO = "Proyectos e-learning\\Area Correspondiente\\- Audiovisual\\Export";
+  var SIN_DESTINO = ["elementos", "plantillas-texto"];
+  var SIN_ALFA = ["intro", "outro", "fondo-animado"];
+  var PASO_ALFA = {
+    t: "Exportá en alfa",
+    d: "Exportá el elemento en la carpeta audiovisual del curso que estás creando. Se exporta con transparencia (alfa), sin fondo: en el módulo de salida elegí formato QuickTime y canales RGB + Alfa.",
+    img: "paso-export-alfa.png",
+    nota: "Como se ve en la captura: Formato QuickTime, Canales RGB + Alfa, Profundidad Millones de colores+ y Color Premultiplicado (con mate)."
+  };
+  window.ELEMENTOS.forEach(function (e) {
+    if (e.tipo !== "templates-videos" || SIN_DESTINO.indexOf(e.id) >= 0) return;
+    var ex = Object.assign({}, e.exportar || window.BASE.exportar);
+    ex.destino = DESTINO;
+    if (SIN_ALFA.indexOf(e.id) < 0) {
+      var p = (e.pasos || window.BASE.pasos).slice();
+      p[p.length - 1] = PASO_ALFA;
+      e.pasos = p;
+      ex.formato = "QuickTime · RGB + Alfa";
+      ex.nombre = "[curso]_[elemento]_v[nn].mov";
+      ex.extra = "Se exporta en alfa (con transparencia, sin fondo) para poder montarlo sobre el video.";
+    }
+    e.exportar = ex;
+  });
+})();
+
