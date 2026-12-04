@@ -142,7 +142,7 @@ const PORTADA_UNIDAD_REGLAS = {
     { t: "Fondo", d: "La unidad 1 usa el tono 1 (el más oscuro) y cada unidad siguiente baja un tono hacia el más claro, hasta la unidad 6 (tono 6). Desde la unidad 7 se vuelve a empezar: 7 = tono 1, 8 = tono 2, etc. La unidad 0 usa el tono 1." },
     { t: "Líneas en fondos oscuros (unidades 1 a 3)", d: "Las líneas mantienen sus tonos (oscuras en tono 4, claras en tono 6). Si un tono queda a menos de 2 posiciones del fondo, pasa a fondo + 2. Ej.: con fondo tono 3, las líneas oscuras pasan a tono 5." },
     { t: "Líneas en fondos claros (unidades 4 a 6)", d: "Las líneas pasan a los tonos oscuros para que no se pierdan: las claras van en tono 1 y las oscuras en tono 2. Se mantienen así para las tres unidades, sin cambiar en cada una." },
-    { t: "Rueda de título", d: "Contorno del título al 30 % de opacidad. En fondos oscuros (unidades 1 a 3) usa el tono 5, el segundo más claro. En fondos claros (unidades 4 a 6) usa el tono 1, el más oscuro." },
+    { t: "Rueda de título", d: "Rueda de título 1 al 50 % de opacidad (sube con el destello del título y desaparece al final); rueda de título 2 al 60 %. En fondos oscuros (unidades 1 a 3) usa el tono 5, el segundo más claro. En fondos claros (unidades 4 a 6) usa el tono 1, el más oscuro." },
     { t: "Título, «Unidad N» y logo de la rueda", d: "Siempre en blanco, en todas las unidades." }
   ]
 };
@@ -460,6 +460,7 @@ window.ELEMENTOS = [
     img: "img-subtitulos.png",
     zoom: { x: 50, y: 91, s: 2.2 },
     rutaDrive: "OneDrive - Coto Centro Integral de Comercializacion Sociedad Anonima (Coto C.I.C.S.A)\\Guía Audiovisual\\Estilo de subtítulo 1 - COTO.prtextstyle",
+    sinPaleta: true,
     margenes: { ocultar: true },
     exportar: Object.assign({}, window.BASE.exportar, { destino: "", nombre: "" }),
     pasos: [

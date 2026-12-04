@@ -191,7 +191,7 @@
     var anchors = [
       ['donde', 'Dónde está'], ['uso', 'Cómo se usa'], ['color', 'Paleta'],
       ["texto", "Cambiar texto"], ["margenes", "Márgenes"], ["exportar", "Exportar"], ["importante", "Importante"]
-    ].filter(function (a) { return !(a[0] === "margenes" && e.margenes && e.margenes.ocultar); }).map(function (a) { return '<button type="button" data-anchor="' + a[0] + '">' + a[1] + "</button>"; }).join("");
+    ].filter(function (a) { return !(a[0] === "margenes" && e.margenes && e.margenes.ocultar) && !(a[0] === "color" && e.sinPaleta); }).map(function (a) { return '<button type="button" data-anchor="' + a[0] + '">' + a[1] + "</button>"; }).join("");
 
     var pasos = e.pasos.map(function (p, i) {
       return '<li class="step"><span class="step-n">' + (i + 1) + "</span>" +
@@ -292,9 +292,9 @@
       '<section class="sec" id="sec-uso"><div class="sec-head"><h2>Cómo se usa</h2><span class="rule"></span></div>' +
         '<ol class="steps">' + pasos + "</ol></section>" +
 
-      '<section class="sec" id="sec-color"><details class="coll" open><summary>Paleta</summary><div class="coll-body">' +
+      (e.sinPaleta ? "" : '<section class="sec" id="sec-color"><details class="coll" open><summary>Paleta</summary><div class="coll-body">' +
         '<div><p class="subhead">' + esc(e.color.titulo || "Paleta de ejemplo · 6 tonos") + "</p>" + ramp + "</div>" +
-        (e.color.areas.length ? '<div><p class="subhead">Colores de elementos</p>' + annot + areas + "</div>" : "") + porUnidad + reglas + "</div></details></section>" +
+        (e.color.areas.length ? '<div><p class="subhead">Colores de elementos</p>' + annot + areas + "</div>" : "") + porUnidad + reglas + "</div></details></section>") +
 
       '<section class="sec" id="sec-texto"><details class="coll" open><summary>Cambiar texto</summary><div class="coll-body">' +
         ((e.texto.bloques || []).length ? '<div class="tipo-grid">' + e.texto.bloques.map(function (b) {
