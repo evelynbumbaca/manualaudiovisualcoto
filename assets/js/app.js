@@ -654,10 +654,11 @@
   function copyText(text, btn) {
     var done = function (ok) {
       if (!ok) return;
-      var old = btn.innerHTML;
+      /* guarda el contenido original una sola vez (un segundo clic no lo pisa) y vuelve rápido */
+      if (btn._t) clearTimeout(btn._t); else btn._old = btn.innerHTML;
       btn.classList.add("is-ok");
       btn.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-check"></use></svg>Copiado';
-      setTimeout(function () { btn.innerHTML = old; btn.classList.remove("is-ok"); }, 1600);
+      btn._t = setTimeout(function () { btn.innerHTML = btn._old; btn.classList.remove("is-ok"); btn._t = 0; }, 650);
     };
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(function () { done(true); }, function () { fallback(); });
