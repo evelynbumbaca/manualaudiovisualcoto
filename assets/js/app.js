@@ -391,28 +391,82 @@
 
   /* ── página de inicio ─────────────────────────────────── */
   function viewInicio() {
-    var tipos = TIPOS.map(function (t) {
+    var tipos = TIPOS.map(function (t, i) {
       var n = ELS.filter(function (e) { return e.tipo === t.id; }).length;
-      return '<li><span class="home-n mono">' + n + "</span><div><b>" + esc(t.nombre) + "</b><span>" + esc(t.desc) + "</span></div></li>";
+      return '<li class="rv" style="--i:' + i + '"><span class="home-n mono" data-n="' + n + '">' + n + "</span><div><b>" + esc(t.nombre) + "</b><span>" + esc(t.desc) + "</span></div></li>";
     }).join("");
     var ficha = ["Dónde está el archivo", "Cómo se usa, paso a paso", "Paleta y colores de cada área", "Tipografías y tamaños", "Márgenes", "Cómo se exporta", "Qué no se toca"]
-      .map(function (x) { return "<li>" + x + "</li>"; }).join("");
+      .map(function (x, i) { return '<li class="rv" style="--i:' + i + '">' + x + "</li>"; }).join("");
     var mosaic = ["img-intro.png", "img-zocalo.png", "img-pasos.png", "img-cartel-animado.png"]
       .map(function (f, i) { return '<figure class="home-tile home-tile--' + (i + 1) + '"><img src="' + esc(C.paths.img + f) + '" alt="" loading="lazy"></figure>'; }).join("");
     return '<section class="home">' +
+      '<div class="home-aura" aria-hidden="true"><i></i><i></i><i></i></div>' +
       '<div class="home-top"><div class="home-intro">' +
         '<p class="home-eyebrow">Aprendizaje · Recursos Humanos</p>' +
-        "<h1>Manual Audiovisual</h1>" +
+        '<h1 aria-label="Manual Audiovisual"><span class="hw" aria-hidden="true"><span style="--i:0">Manual</span></span> <span class="hw" aria-hidden="true"><span style="--i:1">Audiovisual</span></span></h1>' +
         '<p class="home-lead">Reúne los templates, presets y marcas que usa el equipo para producir el material audiovisual de los cursos. Cada elemento tiene su ficha con todo lo necesario para usarlo sin salir de la línea gráfica.</p>' +
         '<div class="home-actions"><a class="home-cta" href="#/panorama"><span>Ingresar al manual</span><span class="home-cta-ico"><svg class="ico" aria-hidden="true"><use href="#i-right"></use></svg></span></a></div>' +
-      '</div><div class="home-mosaic" aria-hidden="true"><span class="dotgrid home-dots"></span><span class="ring home-ring"></span>' + mosaic + "</div></div>" +
-      '<div class="home-grid">' +
-        '<div><h2 class="home-h">Qué contiene</h2><ul class="home-tipos">' + tipos + "</ul></div>" +
-        '<div><h2 class="home-h">Cada ficha incluye</h2><ul class="home-ficha">' + ficha + "</ul>" +
-          '<p class="home-note">Los archivos fuente están en OneDrive, en <span class="mono">Guía Audiovisual</span>. El manual indica la ruta de cada uno.</p></div>' +
+      '</div><div class="home-mosaic" aria-hidden="true"><span class="dotgrid home-dots"></span><span class="ring home-ring"></span><span class="home-orbit"></span>' + mosaic + "</div></div>" +
+      '<div class="home-grid rv-group">' +
+        '<div><h2 class="home-h rv">Qué contiene</h2><ul class="home-tipos">' + tipos + "</ul></div>" +
+        '<div><h2 class="home-h rv">Cada ficha incluye</h2><ul class="home-ficha">' + ficha + "</ul>" +
+          '<p class="home-note rv" style="--i:7">Los archivos fuente están en OneDrive, en <span class="mono">Guía Audiovisual</span>. El manual indica la ruta de cada uno.</p></div>' +
       "</div>" +
-      '<p class="home-foot"><a class="home-link" href="#/reglas">Reglas y soporte</a></p>' +
+      '<p class="home-foot rv"><a class="home-link" href="#/reglas">Reglas y soporte</a></p>' +
     "</section>";
+  }
+
+  /* ── motion de la portada: parallax suave, números que cuentan, aparición al hacer scroll ── */
+  function initHome() {
+    var home = $(".home");
+    if (!home) return;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var rvs = $$(".home .rv");
+    if (calm || !("IntersectionObserver" in window)) {
+      rvs.forEach(function (n) { n.classList.add("in"); });
+      return;
+    }
+    // aparición escalonada al entrar en pantalla + conteo de los números
+    var io = new IntersectionObserver(function (list) {
+      list.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        io.unobserve(en.target);
+        en.target.classList.add("in");
+        var num = en.target.querySelector(".home-n[data-n]");
+        if (num) countUp(num, +num.dataset.n, 260 + (parseInt(en.target.style.getPropertyValue("--i"), 10) || 0) * 90);
+      });
+    }, { threshold: .15, rootMargin: "0px 0px -6% 0px" });
+    rvs.forEach(function (n) { io.observe(n); });
+
+    // parallax del mosaico según el mouse (con inercia)
+    var box = $(".home-top");
+    var fine = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!box || !fine) return;
+    var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
+    function tick() {
+      raf = 0;
+      if (!document.body.contains(box)) return;
+      cx += (tx - cx) * .08; cy += (ty - cy) * .08;
+      box.style.setProperty("--mx", cx.toFixed(3)); box.style.setProperty("--my", cy.toFixed(3));
+      if (Math.abs(tx - cx) > .002 || Math.abs(ty - cy) > .002) raf = requestAnimationFrame(tick);
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(tick); }
+    home.addEventListener("pointermove", function (ev) {
+      tx = (ev.clientX / window.innerWidth - .5) * 2; ty = (ev.clientY / window.innerHeight - .5) * 2; kick();
+    });
+    home.addEventListener("pointerleave", function () { tx = 0; ty = 0; kick(); });
+  }
+  function countUp(el, to, delay) {
+    var t0 = 0, dur = 900;
+    el.textContent = "0";
+    function step(now) {
+      if (!document.body.contains(el)) return;
+      if (!t0) t0 = now;
+      var k = Math.min(1, (now - t0) / dur);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    setTimeout(function () { requestAnimationFrame(step); }, delay);
   }
 
   /* ── router ───────────────────────────────────────────── */
@@ -429,7 +483,7 @@
   function render() {
     var r = route(), main = $("#main"), crumbs = $("#crumbs"), actions = $("#topbar-actions");
     document.body.classList.toggle("is-home", r.view === "inicio");
-    if (r.view === "inicio") { main.innerHTML = viewInicio(); crumbs.innerHTML = ""; actions.innerHTML = ""; window.scrollTo(0, 0); closeNav(); return; }
+    if (r.view === "inicio") { main.innerHTML = viewInicio(); crumbs.innerHTML = ""; actions.innerHTML = ""; window.scrollTo(0, 0); closeNav(); initHome(); return; }
 
     if (r.view === "ficha") {
       main.innerHTML = viewFicha(r.el);
