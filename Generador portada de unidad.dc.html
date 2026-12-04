@@ -248,6 +248,8 @@ class Component extends DCLogic {
       }
       c.setTransform(1, 0, 0, 1, 0, 0); c.restore();
     };
+    // Opacidad efectiva medida contra el render de After (trazo claro sobre el fondo): rueda 1 ≈ 50 % de capa, rueda 2 ≈ 60 % de capa
+    const A1 = 0.33, A2 = 0.31;
     // RUEDA 1 (de costado): centro 1080 px a la izquierda del título, 48 copias del mismo tamaño que el título.
     // La copia de las 3 en punto recorre exactamente el lugar del título; gira 0,513 rad/s y calza con él a 0,98 s y 2,0 s. Corte seco a 2,04 s.
     if (t < 2.04) {
@@ -257,11 +259,10 @@ class Component extends DCLogic {
       let fade = t >= 0.24 ? 1 : 0; for (let i = 1; i < fk.length; i++) if (t < fk[i][0] && t >= fk[i - 1][0]) fade = fk[i - 1][1] + (fk[i][1] - fk[i - 1][1]) * (t - fk[i - 1][0]) / (fk[i][0] - fk[i - 1][0]);
       if (t < 0.2) {
         const s = 0.1 + 0.9 * ease(t / 0.2), x0 = 420 + (cx - R1 - 420) * ease(t / 0.2);
-        for (let j = 0; j < 2; j++) spokes(x0, cy, R1 * s * (1 - 0.07 * j), tSize * s, rot1, 0.5 * fade * (1 - j * 0.3), N1);
+        for (let j = 0; j < 2; j++) spokes(x0, cy, R1 * s * (1 - 0.07 * j), tSize * s, rot1, A1 * fade * (1 - j * 0.3), N1);
       } else {
-        // opacidad 50 %; con el destello del título (cuadros 28-29, 33-34…) sube
-        const f1 = Math.floor(t * 25 + 1e-4), flash = f1 >= 25 && f1 <= 45 && (f1 - 25) % 5 >= 3;
-        spokes(cx - R1, cy, R1, tSize, rot1, (flash ? 1 : 0.5) * fade, N1);
+        // en After la rueda NO destella (el que destella es el título): opacidad fija
+        spokes(cx - R1, cy, R1, tSize, rot1, A1 * fade, N1);
       }
     }
     // RUEDA 2 (alrededor del título): 36 copias al 56 % del título, radio 385; crece con rebote y se asienta a 3,0 s; gira 0,28 rad/s
@@ -271,7 +272,7 @@ class Component extends DCLogic {
       let S = 1; if (u0 < K.length - 1) { const i = Math.floor(u0), f = u0 - i, p = j => K[Math.max(0, Math.min(K.length - 1, j))];
         const p0 = p(i - 1), p1 = p(i), p2 = p(i + 1), p3 = p(i + 2);
         S = Math.max(0, 0.5 * (2 * p1 + (-p0 + p2) * f + (2 * p0 - 5 * p1 + 4 * p2 - p3) * f * f + (-p0 + 3 * p1 - 3 * p2 + p3) * f * f * f)); }
-      spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, 0.6, 36);
+      spokes(cx, cy, 385 * S, 72 * tSize / 129 * S, 0.28 * t, A2, 36);
     }
 
     // aro de colores en su lugar nuevo: queda POR ENCIMA de las ruedas de título (que pasan por debajo).
