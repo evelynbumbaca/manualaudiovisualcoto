@@ -622,7 +622,20 @@
   function openNav() { document.body.classList.add("nav-open"); $("#scrim").hidden = false; }
   function closeNav() { document.body.classList.remove("nav-open"); $("#scrim").hidden = true; }
 
+  /* Capturas de los pasos: clic para verlas a tamaño completo */
+  function closeLightbox() { var l = document.querySelector(".lightbox"); if (l) l.remove(); }
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") closeLightbox(); });
+
   document.addEventListener("click", function (ev) {
+    var zi = ev.target.closest(".demo--img img");
+    if (zi) {
+      var lb = document.createElement("div"); lb.className = "lightbox"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-label", "Imagen ampliada");
+      lb.innerHTML = '<img alt=""><button type="button" aria-label="Cerrar">×</button>';
+      lb.firstChild.src = zi.currentSrc || zi.src;
+      lb.addEventListener("click", closeLightbox);
+      document.body.appendChild(lb);
+      return;
+    }
     if (ev.target.closest("#theme-btn")) {
       setTheme(document.documentElement.getAttribute("data-theme") === "light" ? "dark" : "light");
       return;
