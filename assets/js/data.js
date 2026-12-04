@@ -571,15 +571,15 @@ window.ELEMENTOS = [
    (todos menos Intro, Outro y Fondo animado) llevan el paso de
    export en alfa con su captura. */
 (function () {
-  var DESTINO = "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\_Audiovisual\\Export";
+  var DESTINO = "Proyectos e-learning\\Area Correspondiente\\Curso correspondiente\\- Audiovisual\\Export";
   var SIN_DESTINO = ["elementos", "plantillas-texto"];
   var SIN_ALFA = ["intro", "outro", "fondo-animado"];
   /* Paso 1 común a todos los templates de video: viven en el mismo proyecto de After, «Intro y elementos» */
   var PASO_COPIA = {
     t: "Copiá y pegá",
-    d: "Copiá el archivo «Intro y elementos» de la carpeta Guía Audiovisual \\ Intro y elementos (en OneDrive - Coto Centro Integral de Comercialización) y pegalo dentro de la carpeta audiovisual del área correspondiente.",
+    d: "Copiá el archivo «Intro y elementos» de la carpeta Guía Audiovisual \\ Intro y elementos (en OneDrive - Coto Centro Integral de Comercialización) y pegalo dentro de la carpeta audiovisual del curso que estás creando (no la del área).",
     img: "paso-templates-01.png",
-    nota: "En la captura está marcado en rojo el archivo del proyecto."
+    nota: "En la captura está marcado en rojo el archivo del proyecto. Los videos exportados después van en la carpeta Export de esa misma carpeta audiovisual."
   };
   var PASO_ALFA = {
     t: "Exportá en alfa",
